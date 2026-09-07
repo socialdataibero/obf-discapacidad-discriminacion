@@ -135,6 +135,18 @@ export const FUENTES = {
     comparaciones: ["sexo", "disc-mujeres", "disc-sexo", "disc-extremo"],
     nota: "Muestra ampliada del Censo; única fuente con nivel municipal.",
   },
+  endutih: {
+    nombre: "ENDUTIH",
+    anios: [2025],
+    // Estatal: los cuatro grupos tienen mediana de 74 casos por entidad. No
+    // baja a municipio aunque la tabla traiga CVEGEO — el diseño no lo
+    // sostiene.
+    nivel: "estatal",
+    comparaciones: ["sexo", "disc-mujeres", "disc-sexo", "disc-extremo"],
+    nota: "La pregunta de discapacidad existe desde 2025: antes solo se " +
+          "registraba como razón para no usar internet, lo que captaba " +
+          "0.29 % de la población contra el 6 % real. Sin serie histórica.",
+  },
   endireh: {
     nombre: "ENDIREH",
     anios: [2016, 2021],

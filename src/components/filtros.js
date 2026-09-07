@@ -64,6 +64,15 @@ export const TODOS_DECIL = "Todos";
 export const ETIQUETA_DECIL_TODOS = "Todos los deciles";
 export const ETIQUETA_DECIL_COMPARAR = "Comparar deciles";
 
+// Modo mapa: es una opción del selector de entidad, no un control aparte.
+// La razón es que el mapa ES una forma de mirar la dimensión geográfica, la
+// misma que ya gobierna ese selector: "Todas" las agrega, una entidad recorta
+// a una, y "Ver mapa" las despliega en el territorio. Tenerlo como sección
+// suelta al final de la página dejaba el mapa disponible solo para el
+// indicador principal, y desconectado del filtro que en realidad lo manda.
+export const VER_MAPA = "__mapa__";
+export const ETIQUETA_VER_MAPA = "Ver mapa";
+
 // El orden ordinal de los rangos de edad vive en comparacion.js (módulo base).
 // Se importa arriba y se reexporta para no romper a quien ya lo tomaba de este
 // módulo; el reexport por sí solo no crearía el binding que usa este archivo.
@@ -76,8 +85,8 @@ export {ORDEN_EDAD};
 // hallazgo (paradoja de Simpson), así que ahí el desglose es el estado inicial
 // y no algo que el lector tenga que descubrir.
 export function panelFiltros(datos, {fuente, mostrarEntidad = null,
-    mostrarEdad = true, mostrarDecil = true, comparacionInicial = null,
-    edadInicial = AGREGADO} = {}) {
+    mostrarEdad = true, mostrarDecil = true, mostrarMapa = false,
+    comparacionInicial = null, edadInicial = AGREGADO} = {}) {
   const meta = FUENTES[fuente] ?? {};
   const compsValidas = comparacionesDe(fuente);
 
@@ -95,6 +104,11 @@ export function panelFiltros(datos, {fuente, mostrarEntidad = null,
   // la salvaguarda de ENADIS: aunque hay casos suficientes por estado, su
   // diseño muestral no sostiene la estimación.
   const puedeEntidad = mostrarEntidad ?? admiteNivel(fuente, "estatal");
+
+  // El mapa exige dos cosas: que la fuente llegue a nivel estatal (ENADIS no)
+  // y que la página haya pasado el geojson. Lo segundo lo decide quien llama;
+  // sin él no hay nada que dibujar.
+  const puedeMapa = mostrarMapa && puedeEntidad && entidades.length > 1;
 
   const comparacion = Inputs.select(
     compsValidas.map((c) => c.clave),
@@ -116,8 +130,18 @@ export function panelFiltros(datos, {fuente, mostrarEntidad = null,
       })
     : null;
 
+  // "Ver mapa" va justo debajo de "Todas" porque es su pariente: las dos
+  // trabajan con las 32 entidades a la vez, una agregándolas y la otra
+  // desplegándolas. Solo se ofrece si la fuente llega a nivel estatal y hay
+  // un geojson para dibujar.
+  const opcionesEntidad = puedeMapa
+    ? [TODAS, VER_MAPA, ...entidades]
+    : [TODAS, ...entidades];
   const entidad = puedeEntidad && entidades.length > 1
-    ? Inputs.select([TODAS, ...entidades], {label: "Entidad", value: TODAS})
+    ? Inputs.select(opcionesEntidad, {
+        label: "Entidad", value: TODAS,
+        format: (k) => k === VER_MAPA ? ETIQUETA_VER_MAPA : k,
+      })
     : null;
 
   // Edad: agregada (una barra con toda la población), por separado (una
@@ -226,12 +250,23 @@ export function panelFiltros(datos, {fuente, mostrarEntidad = null,
     return decilInput && decilInput.value === ETIQUETA_DECIL_COMPARAR;
   }
 
+  function viendoMapa() {
+    return entidad && entidad.value === VER_MAPA;
+  }
+
   cont.value = valor();
   actualizarVisibilidadTipo();
   for (const c of controles) {
     c.addEventListener("input", () => {
       actualizarVisibilidadTipo();
-      if (c === decilInput && comparandoDeciles()) {
+      // El mapa usa el territorio como dimensión principal, así que compite
+      // con decil por la misma plaza y con año/edad por el número de
+      // paneles: un mapa por año y por rango de edad serían dieciséis.
+      if (c === entidad && viendoMapa()) {
+        if (anio && anio.value === POR_SEPARADO) anio.value = anios.at(-1);
+        if (edad) edad.value = AGREGADO;
+        if (decilInput) decilInput.value = TODOS_DECIL;
+      } else if (c === decilInput && comparandoDeciles()) {
         // Solo se pisa el año si estaba en "comparar años" (facetas): ahí
         // sí hay que fijarlo a alguno concreto porque decil ocupa el eje X.
         // Si el usuario ya tenía un año concreto elegido, se respeta — no
@@ -239,8 +274,13 @@ export function panelFiltros(datos, {fuente, mostrarEntidad = null,
         // está viendo sin que lo haya pedido.
         if (anio && anio.value === POR_SEPARADO) anio.value = anios.at(-1);
         if (edad) edad.value = AGREGADO;
+        if (viendoMapa()) entidad.value = TODAS;
       } else if ((c === anio || c === edad) && comparandoDeciles()) {
         decilInput.value = TODOS_DECIL;
+      } else if ((c === anio || c === edad) && viendoMapa()) {
+        // Pedir facetas mientras el mapa está activo lo desactiva, igual que
+        // pasa con decil: no se dibujan dieciséis mapas en silencio.
+        entidad.value = TODAS;
       }
       cont.value = valor();
       cont.dispatchEvent(new Event("input", {bubbles: true}));
@@ -266,8 +306,12 @@ export function panelFiltros(datos, {fuente, mostrarEntidad = null,
 export function filtrar(datos, {indicador = null, anio = POR_SEPARADO,
     entidad = TODAS, rangoEdad = AGREGADO, tipoDiscapacidad = TODOS_TIPO_DISC,
     decil = TODOS_DECIL} = {}) {
+  // VER_MAPA no recorta, igual que los centinelas de facetas: el mapa
+  // necesita las 32 entidades. Lo que cambia con esa opción es cómo se
+  // dibuja el resultado, no qué filas entran.
   const abierto = (v) => v === TODOS || v === TODAS ||
-                         v === POR_SEPARADO || v === AGREGADO;
+                         v === POR_SEPARADO || v === AGREGADO ||
+                         v === VER_MAPA;
   // `decil` en `filtrar()` es "Todos" (sin recortar) o "Comparar deciles"
   // (tampoco recorta: entran todas las filas reales, el desglose lo hace
   // geometria()/dimX, no este filtro) — nunca un decil concreto, porque el
@@ -289,6 +333,13 @@ export function filtrar(datos, {indicador = null, anio = POR_SEPARADO,
 // Devuelve {dimX, facetaCol, facetaFila}. `dimX` es lo que separa las barras
 // dentro de cada panel; las facetas multiplican paneles.
 export function geometria(v, {aniosDisponibles = []} = {}) {
+  // El mapa manda sobre todo lo demás: ya usa el territorio como dimensión
+  // principal, y sumarle facetas de año o edad multiplicaría los mapas hasta
+  // volverlos ilegibles. Quien llama decide qué hacer con `mapa: true`.
+  if (v.entidad === VER_MAPA) {
+    return {facetaCol: null, facetaFila: null, dimX: null, mapa: true};
+  }
+
   const comparaDeciles = v.decil === ETIQUETA_DECIL_COMPARAR;
 
   // Comparar deciles sustituye el eje X y excluye año/edad como facetas —

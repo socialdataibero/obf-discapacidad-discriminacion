@@ -66,10 +66,8 @@ export const CATALOGO = {
     encuesta: "enigh",
     titulo: "Trabajo e ingreso",
     kicker: "Trabajo e ingreso",
-    entrada: `La participación en el trabajo remunerado es donde la brecha
-      entre mujeres y hombres es más ancha y más estable en el tiempo. Al
-      cruzarla con discapacidad, las dos desventajas no se suman: se
-      multiplican.`,
+    entrada: `Participación en el trabajo remunerado, jornada y condiciones de
+      empleo, en tres ediciones de la ENIGH y con desagregación estatal.`,
     fuentePrincipal: "enigh",
     indicadorPrincipal: "Participación en el trabajo remunerado",
     formato: "pct",
@@ -113,10 +111,9 @@ export const CATALOGO = {
     encuesta: "enigh",
     titulo: "Tecnología y conectividad",
     kicker: "Tecnología y conectividad",
-    entrada: `El acceso a internet condiciona a las demás desigualdades: sin
-      conexión no hay trámite en línea, ni empleo remoto, ni escuela a
-      distancia. Aquí la brecha por discapacidad es casi nueve veces más ancha
-      que la de género.`,
+    entrada: `Conexión, aparatos y servicios de comunicación del HOGAR, no de
+      la persona: la ENIGH pregunta si la vivienda cuenta con ellos. El uso
+      personal de internet se mide con la ENDUTIH, en sus propias páginas.`,
     fuentePrincipal: "enigh",
     indicadorPrincipal: "Hogar con conexión a internet",
     formato: "pct",
@@ -157,8 +154,8 @@ export const CATALOGO = {
     kicker: "Educación",
     entrada: `La ENIGH mide escolaridad en tres ediciones y con
       representatividad estatal, así que permite seguir el rezago en el tiempo.
-      La brecha por discapacidad duplica a la de género: entre las personas con
-      discapacidad, solo una de cada cuatro terminó la preparatoria.`,
+      Conviene leerla junto al rango de edad: el nivel alcanzado habla de la
+      escuela a la que se pudo entrar hace décadas, no de la de hoy.`,
     fuentePrincipal: "enigh",
     indicadorPrincipal: "Educación media superior o más",
     formato: "pct",
@@ -219,10 +216,10 @@ export const CATALOGO = {
     encuesta: "enigh",
     titulo: "Jefatura del hogar",
     kicker: "Jefatura del hogar",
-    entrada: `Quién encabeza el hogar es una posición, no una carencia: una
-      jefatura femenina alta no es en sí misma buena ni mala señal. Lo que sí
-      llama la atención es que entre las mujeres con discapacidad la jefatura
-      casi duplica a la de las mujeres sin discapacidad.`,
+    entrada: `Quién encabeza el hogar es una posición declarada en la
+      encuesta, no una carencia: una jefatura femenina alta no es en sí misma
+      buena ni mala señal. En México suele corresponder a hogares sin cónyuge
+      varón.`,
     fuentePrincipal: "enigh",
     indicadorPrincipal: "Es jefa o jefe del hogar",
     formato: "pct",
@@ -734,6 +731,202 @@ export const CATALOGO = {
       {encuesta: "enadis", indicador: "Se dedica a los quehaceres del hogar", formato: "pct",
        explica: `Porcentaje de personas cuya actividad principal declarada son
          los quehaceres del hogar.`},
+    ],
+  },
+
+  // --- ENDUTIH 2025 --------------------------------------------------------
+  // Tres páginas, no una: la ENDUTIH aporta 26 indicadores de USO personal
+  // —qué hace la gente con internet— frente a los 5 de ACCESO en el hogar que
+  // ya trae la ENIGH. Juntarlos en una sola página daría una lista de 26
+  // tarjetas donde el argumento se pierde.
+  //
+  // El reparto no es temático por comodidad: cada página sostiene una
+  // afirmación distinta y medible.
+
+  "uso-digital": {
+    encuesta: "endutih",
+    titulo: "Quién usa internet y con qué",
+    kicker: "Acceso y uso personal",
+    entrada: `La ENIGH mide si el hogar tiene conexión; la ENDUTIH, si la
+      persona la usa. Esta página reúne los indicadores de acceso personal:
+      internet, computadora y celular, y con qué tipo de equipo.`,
+    fuentePrincipal: "endutih",
+    indicadorPrincipal: "Usa internet",
+    formato: "pct",
+    explica: `Porcentaje de personas de 18 años o más que declaró haber usado
+      internet en los últimos tres meses, en cualquier lugar. A diferencia del
+      indicador de la ENIGH, mide el uso de la persona y no la conexión de su
+      vivienda.`,
+    bloques: [
+      {
+        titulo: "Con qué dispositivo",
+        indicadores: [
+      {encuesta: "endutih", indicador: "Usa computadora, laptop o tablet", formato: "pct",
+       nota: `Es el indicador donde la desventaja se acumula más: entre
+         hombres sin discapacidad la usan cuatro de cada diez, y entre mujeres
+         con discapacidad menos de dos.`,
+       explica: `Porcentaje de personas que usó computadora, laptop o tablet
+         en los últimos tres meses, en cualquier lugar.`},
+      {encuesta: "endutih", indicador: "Dispone de celular", formato: "pct",
+       explica: `Porcentaje de personas que declara disponer de un teléfono
+         celular propio, común o inteligente.`},
+      {encuesta: "endutih", indicador: "Usa celular inteligente", formato: "pct",
+       explica: `Entre quienes usan celular, porcentaje cuyo equipo es un
+         teléfono inteligente y no uno básico. Un celular común no da acceso
+         a las aplicaciones donde hoy vive el trámite y el pago.`},
+      {encuesta: "endutih", indicador: "Se conecta solo desde el celular", formato: "pct",
+       nota: `Depender del celular como única vía no es lo mismo que tener
+         conexión: limita lo que se puede hacer, sobre todo trabajar o
+         estudiar.`,
+       explica: `Entre quienes usan celular, porcentaje que se conecta a
+         internet por la red de datos del teléfono.`},
+        ],
+      },
+      {
+        titulo: "Cuánto cuesta estar conectado",
+        indicadores: [
+      {encuesta: "endutih", indicador: "Gasto mensual en servicio de celular", formato: "pesos",
+       nota: `Las cuatro cifras son casi iguales: se paga lo mismo por un
+         servicio que se aprovecha de forma muy desigual.`,
+       explica: `Promedio de pesos al mes declarados por el servicio de
+         celular, entre quienes reportan algún gasto. No incluye el costo del
+         equipo.`},
+        ],
+      },
+    ],
+  },
+
+  "trabajo-digital": {
+    encuesta: "endutih",
+    titulo: "Internet para trabajar y capacitarse",
+    kicker: "Trabajo y capacitación en línea",
+    entrada: `Qué tanto se usa internet como herramienta de trabajo y de
+      formación. Todos los indicadores de esta página se calculan entre
+      quienes ya usan internet, así que miden aprovechamiento y no acceso.`,
+    fuentePrincipal: "endutih",
+    indicadorPrincipal: "Usa internet para capacitarse para el trabajo",
+    formato: "pct",
+    explica: `Entre quienes usan internet, porcentaje que lo utilizó en los
+      últimos tres meses para capacitarse laboralmente. El denominador son
+      personas que YA usan internet, así que la brecha que se ve aquí es de
+      aprovechamiento y no de acceso.`,
+    bloques: [
+      {
+        titulo: "Internet como herramienta de trabajo",
+        indicadores: [
+      {encuesta: "endutih", indicador: "Usa internet para actividades laborales", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que lo utiliza para
+         actividades de su trabajo.`},
+      {encuesta: "endutih", indicador: "Usa internet en el trabajo", formato: "pct",
+       nota: `Distinto del anterior: aquí se pregunta por el LUGAR. Un empleo
+         que da acceso a internet suele ser también un empleo formal.`,
+       explica: `Entre quienes usan internet, porcentaje que se conecta desde
+         su lugar de trabajo.`},
+        ],
+      },
+      {
+        titulo: "Buscar empleo y aprender",
+        indicadores: [
+      {encuesta: "endutih", indicador: "Buscó empleo por internet", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que buscó información
+         sobre empleos o bolsas de trabajo en los últimos tres meses.`},
+      {encuesta: "endutih", indicador: "Buscó cursos en línea", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que buscó información
+         sobre cursos en línea en los últimos tres meses.`},
+        ],
+      },
+    ],
+  },
+
+  "autonomia-digital": {
+    encuesta: "endutih",
+    titulo: "Dinero, trámites y riesgos en línea",
+    kicker: "Autonomía digital",
+    entrada: `Manejar dinero, hacer trámites y buscar información por internet
+      son formas de autonomía que dependen de la conexión. El último bloque
+      reúne los riesgos de estar en línea: fraude, privacidad y calidad del
+      servicio.`,
+    fuentePrincipal: "endutih",
+    indicadorPrincipal: "Usó banca electrónica",
+    formato: "pct",
+    explica: `Entre quienes usan internet, porcentaje que utilizó banca
+      electrónica en los últimos tres meses. Es la puerta de entrada al
+      sistema financiero sin depender de una sucursal.`,
+    bloques: [
+      {
+        titulo: "Manejar dinero por internet",
+        indicadores: [
+      {encuesta: "endutih", indicador: "Usó banca móvil desde una app", formato: "pct",
+       nota: `Separa más que la banca web: la aplicación del banco es hoy la
+         vía principal, y ahí la distancia entre grupos se ensancha.`,
+       explica: `Entre quienes usan celular, porcentaje que utilizó una
+         aplicación de banca móvil en los últimos tres meses.`},
+      {encuesta: "endutih", indicador: "Realizó pagos por internet", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que realizó algún
+         pago en línea en los últimos doce meses, por compras o servicios.`},
+      {encuesta: "endutih", indicador: "Compró por internet", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que compró algún bien
+         o servicio en línea en los últimos doce meses, sin contar compras de
+         trabajo.`},
+      {encuesta: "endutih", indicador: "Vendió por internet", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que vendió algo en
+         línea en los últimos doce meses.`},
+        ],
+      },
+      {
+        titulo: "Qué tanto se domina la herramienta",
+        indicadores: [
+      {encuesta: "endutih", indicador: "Usa servicios en la nube", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que usó servicios de
+         almacenamiento en la nube. Distingue a quien usa internet de quien lo
+         domina.`},
+      {encuesta: "endutih", indicador: "Instaló aplicaciones en su celular", formato: "pct",
+       explica: `Entre quienes usan celular, porcentaje que instaló alguna
+         aplicación en los últimos tres meses.`},
+      {encuesta: "endutih", indicador: "Descargó software o aplicaciones", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que descargó software
+         o aplicaciones en los últimos tres meses.`},
+      {encuesta: "endutih", indicador: "Creó sitios de internet o blogs", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que creó o desarrolló
+         un sitio o blog. Es el uso más avanzado que mide la encuesta, y por
+         eso el menos frecuente en todos los grupos.`},
+        ],
+      },
+      {
+        titulo: "Gobierno y salud",
+        indicadores: [
+      {encuesta: "endutih", indicador: "Se comunicó con el gobierno por internet", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que lo usó para
+         comunicarse con alguna instancia de gobierno en los últimos doce
+         meses.`},
+      {encuesta: "endutih", indicador: "Buscó información de salud", formato: "pct",
+       nota: `El único indicador donde la brecha de género se invierte: las
+         mujeres buscan información de salud diez puntos más que los hombres,
+         tengan o no discapacidad.`,
+       explica: `Entre quienes usan internet, porcentaje que buscó información
+         sobre salud en los últimos tres meses.`},
+        ],
+      },
+      {
+        titulo: "Riesgos de estar en línea",
+        indicadores: [
+      {encuesta: "endutih", indicador: "Sufrió fraude o suplantación", formato: "pct",
+       nota: `Aquí la desventaja se invierte: los grupos que usan menos
+         internet reportan MÁS incidentes, no menos.`,
+       explica: `Entre quienes usan internet, porcentaje cuyo equipo presentó
+         fraudes o suplantación de identidad en los últimos tres meses.`},
+      {encuesta: "endutih", indicador: "Sufrió violación a su privacidad", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que reportó violación
+         a su privacidad en los últimos tres meses.`},
+      {encuesta: "endutih", indicador: "Recibió mensajes de desconocidos", formato: "pct",
+       explica: `Entre quienes usan internet, porcentaje que recibió mensajes
+         de personas desconocidas en los últimos tres meses.`},
+      {encuesta: "endutih", indicador: "Está insatisfecha o insatisfecho con el servicio de datos", formato: "pct",
+       explica: `Entre quienes usan celular, porcentaje que se declara
+         insatisfecho con el servicio de datos. Mide calidad percibida, no
+         solo disponibilidad.`},
+        ],
+      },
     ],
   },
 };

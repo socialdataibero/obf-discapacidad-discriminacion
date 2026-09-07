@@ -69,6 +69,15 @@ export default {
       ],
     },
     {
+      name: "ENDUTIH",
+      open: true,
+      pages: [
+        {name: "Quién usa internet y con qué", path: "/encuestas/endutih/uso-digital"},
+        {name: "Trabajo y capacitación", path: "/encuestas/endutih/trabajo-digital"},
+        {name: "Dinero, trámites y riesgos", path: "/encuestas/endutih/autonomia-digital"},
+      ],
+    },
+    {
       name: "ENADIS",
       open: true,
       pages: [

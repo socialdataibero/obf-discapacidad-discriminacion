@@ -53,19 +53,28 @@ total, pero no admite el corte por discapacidad, y mezclar un año con corte y
 otro sin él en la misma gráfica sería un error de lectura.
 
 **ENDUTIH, Encuesta Nacional sobre Disponibilidad y Uso de Tecnologías de la
-Información en los Hogares.** Se descargó y se descartó, y vale la pena decir
-por qué. Es la fuente natural para hablar de brecha digital y tiene muchas
-ediciones, pero **no identifica la discapacidad de la persona**: solo la
-registra cuando alguien la señala como la razón principal para no usar
-internet, computadora o celular. Ese proxy capta al 1.4% de la población,
-contra el 9.2% que reporta la ENIGH, porque deja fuera a quien tiene
-discapacidad y no usa internet por falta de dinero, y porque solo se pregunta
-a quien ya declaró no usar la tecnología.
+Información en los Hogares (2025).** Entró al tablero hasta esa edición, y la
+razón importa para leer sus cifras. Hasta 2024 la encuesta **no identificaba la
+discapacidad de la persona**: solo la registraba cuando alguien la señalaba
+como la razón principal para no usar internet, computadora o celular. Ese proxy
+capta al 0.29% de la población, contra el 6% que reportan las demás fuentes,
+porque deja fuera a quien tiene discapacidad y no usa internet por falta de
+dinero, y porque solo se pregunta a quien ya declaró no usar la tecnología.
 
-Con ese instrumento no se pueden hacer las comparaciones del tablero. El tema
-de tecnología se construyó con la **ENIGH**, cuya tabla de hogares trae las
-variables de conectividad y se une sin pérdida con la de población, que sí
-identifica sexo y discapacidad a nivel persona.
+En 2025 el INEGI incorporó el módulo 6.A con las preguntas del Grupo de
+Washington, el mismo instrumento que usa el Censo. Con él la prevalencia en
+población de 18 años o más queda en 10.8%, del orden de las demás fuentes, y
+las cuatro comparaciones del tablero se sostienen.
+
+Es una sola edición, así que **no hay serie**: las tres páginas de la ENDUTIH
+son un corte de 2025. Lo que aporta y ninguna otra fuente tiene es el uso
+personal —qué hace la gente con internet, no solo si lo tiene—, además de
+gasto en celular, incidentes de seguridad y satisfacción con el servicio.
+
+El tema de **Tecnología y conectividad** se mantiene con la ENIGH y mide otra
+cosa: el acceso en la vivienda, en tres ediciones comparables. Las dos fuentes
+se complementan, no se sustituyen. Alguien con conexión en casa puede no
+usarla, y alguien sin conexión puede usar internet en el trabajo.
 
 <span class="kicker">02 · Qué se puede comparar con qué</span>
 
@@ -75,6 +84,7 @@ identifica sexo y discapacidad a nivel persona.
 | ENIGH | 2020, 2022, 2024 | Estatal | sí | sí | sí |
 | Censo ampliado | 2020 | Municipal | sí | sí | sí |
 | ENDIREH | 2021 | Estatal | no | sí | no |
+| ENDUTIH | 2025 | Estatal | sí | sí | sí |
 
 Las prevalencias de discapacidad **no son comparables entre encuestas**. ENDIREH
 reporta 12.6% y las demás alrededor de 6%, y la diferencia no es un error: el

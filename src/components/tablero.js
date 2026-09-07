@@ -13,11 +13,11 @@ import {
 import {
   barrasComparadas, avisoMuestra, kpis,
   tablaDatos, formatear, heatmapEdadAnio,
-  mapasMultiples, barrasPorEntidad, heatmapEntidades, explicacion,
+  mapasMultiples, barrasPorEntidad, explicacion,
   rankingComparado, heatmapBrecha,
 } from "./graficas.js";
 import {
-  COMPARACION_POR_CLAVE, FUENTES, admiteNivel, ORDEN_EDAD,
+  COMPARACION_POR_CLAVE, FUENTES, ORDEN_EDAD,
 } from "./comparacion.js";
 import {CATALOGO, ENCUESTAS, ENCUESTA_POR_CLAVE} from "./catalogo.js";
 
@@ -33,9 +33,20 @@ const ETIQUETA_DIM = {
 
 // Arma una gráfica completa: barras + aviso de muestra + tabla de respaldo,
 // dentro de una tarjeta. `geo` trae la geometría de facetas del panel.
+//
+// Con `geo.mapa` la misma tarjeta dibuja mapas en vez de barras: es la opción
+// "Ver mapa" del selector de entidad. La sustitución ocurre aquí y no en cada
+// llamada porque TODAS las gráficas del tablero pasan por esta función, así
+// que cualquier indicador queda disponible en mapa sin tocar su sección.
 function bloqueGrafica(filas, {comparacion, geo, formato, titulo,
-    fuente, explica = null}) {
+    fuente, explica = null, geoEntidades = null}) {
   const dims = [geo.facetaCol, geo.facetaFila, geo.dimX].filter(Boolean);
+
+  if (geo.mapa) {
+    return bloqueMapa(filas, {comparacion, formato, titulo, fuente, explica,
+                              geoEntidades});
+  }
+
   const series = prepararSeries(filas, {comparacion, dim: dims, formato});
   if (!series.length) {
     return html`<div class="card"><p class="aviso-muestra">Sin datos para esta
@@ -86,10 +97,75 @@ function bloqueGrafica(filas, {comparacion, geo, formato, titulo,
   </div>`;
 }
 
+// Dibuja el indicador en el territorio: un mapa por serie de la comparación,
+// con escala compartida para que un tono signifique lo mismo en todos.
+//
+// Va en la misma tarjeta que la gráfica de barras y con la misma tabla de
+// respaldo, porque es la misma información vista de otra forma — no una
+// sección aparte.
+function bloqueMapa(filas, {comparacion, formato, titulo, fuente,
+    explica = null, geoEntidades = null}) {
+  if (!geoEntidades) {
+    return html`<div class="card"><p class="aviso-muestra">El mapa no está
+      disponible en esta página.</p></div>`;
+  }
+
+  const comp = COMPARACION_POR_CLAVE[comparacion];
+  const series = prepararSeries(filas, {comparacion, dim: "entidad", formato});
+  if (!series.length) {
+    return html`<div class="card"><p class="aviso-muestra">Sin datos para esta
+      combinación de filtros.</p></div>`;
+  }
+
+  const etiquetaValor = formato === "pesos" ? "Ingreso"
+    : formato === "conteo" ? "Personas" : "Porcentaje";
+
+  // prepararSeries devuelve el valor en `pct` sea cual sea el formato: en
+  // "pesos" son pesos y en "conteo" personas, pese al nombre. Leer `valor`
+  // aquí daría undefined y los mapas saldrían en blanco sin error alguno.
+  const grupos = (comp?.series ?? []).map((s) => {
+    const foco = series.filter((d) => d.serie === s);
+    return {
+      etiqueta: s,
+      valores: new Map(foco.map((d) => [d.entidad, d.pct])),
+      // `num`, no `den`: quienes cumplen la condición, ya expandido. Solo
+      // tiene sentido como población en porcentajes — en pesos u horas
+      // sería masa de dinero o de tiempo.
+      poblacion: formato === "pct"
+        ? new Map(foco.map((d) => [d.entidad, d.num])) : null,
+      foco,
+    };
+    // Con menos de dos entidades no hay mapa que leer, solo manchas sueltas.
+  }).filter((g) => g.foco.length >= 2);
+
+  if (!grupos.length) {
+    return html`<div class="card"><p class="aviso-muestra">No hay suficientes
+      entidades con dato para dibujar el mapa.</p></div>`;
+  }
+
+  // Las barras por entidad acompañan a los mapas porque resuelven lo que un
+  // mapa no: comparar dos series estado por estado sin saltar la vista entre
+  // dos figuras. El mapa da la forma geográfica; las barras, el orden exacto
+  // y el tamaño de la brecha.
+  return html`<div class="card">
+    ${resize((width) => mapasMultiples(geoEntidades, grupos, {
+      titulo, fuente, formato, etiquetaValor, width,
+    }))}
+    ${resize((width) => barrasPorEntidad(series, {
+      comparacion, formato, width,
+      titulo: `${titulo} · por entidad`,
+      fuente: "",
+    }))}
+    ${avisoMuestra(series)}
+    ${explicacion(explica)}
+    ${tablaDatos(series, {dim: "entidad", dimLabel: "Entidad", formato})}
+  </div>`;
+}
+
 // Renderiza la página completa de un tema. `datos` son TODAS las filas del
 // archivo de indicadores; aquí se recortan por encuesta e indicador.
-// `geoEntidades` es el FeatureCollection de los estados. Es opcional: si no se
-// pasa, la sección de territorio muestra solo el ranking.
+// `geoEntidades` es el FeatureCollection de los estados. Es opcional: sin él
+// no se ofrece la opción "Ver mapa" en el selector de entidad.
 // --- Secciones con filtros propios ------------------------------------------
 // Cada sección de la página tiene su propio panel y se repinta sola. Antes un
 // único panel gobernaba las tres, y como las fuentes no comparten ediciones
@@ -97,12 +173,13 @@ function bloqueGrafica(filas, {comparacion, geo, formato, titulo,
 // válido para una sección producía geometrías imposibles en otra. Con paneles
 // independientes cada bloque solo ofrece lo que sus datos sostienen.
 function seccion({titulo, datos, fuente, construir, edadInicial = AGREGADO,
-    conEntidad = null, conDecil = true, extras = []}) {
+    conEntidad = null, conDecil = true, conMapa = false, extras = []}) {
   if (!datos.length) return null;
 
   const panel = panelFiltros(datos, {fuente, edadInicial,
                                      mostrarEntidad: conEntidad,
-                                     mostrarDecil: conDecil});
+                                     mostrarDecil: conDecil,
+                                     mostrarMapa: conMapa});
   // Controles propios de la sección (por ejemplo, el selector de ámbito del
   // ranking). Viven junto al panel y repintan igual que sus filtros.
   for (const ex of extras) {
@@ -158,6 +235,7 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
     titulo: null,
     datos: principales,
     fuente,
+    conMapa: Boolean(geoEntidades),
     edadInicial: tema.abrePorEdad ? POR_SEPARADO : AGREGADO,
     construir: ({v, geo, anios}) => {
       const filas = filtrar(datosFuente, {
@@ -197,6 +275,7 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
           titulo: tema.indicadorPrincipal,
           fuente: filas[0]?.fuente ?? "",
           explica: tema.explica,
+          geoEntidades,
         }),
       ];
     },
@@ -225,6 +304,7 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
       // para no ofrecer un filtro que alguna de las gráficas no pueda
       // cumplir.
       fuente: lista[0]?.encuesta ?? fuente,
+      conMapa: Boolean(geoEntidades),
       construir: ({v}) => {
         const tarjetas = [];
         for (const sec of lista) {
@@ -256,6 +336,7 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
             titulo: sec.indicador,
             fuente: ffil[0]?.fuente ?? "",
             explica: sec.explica,
+            geoEntidades,
           }));
         }
         if (!tarjetas.length) {
@@ -449,205 +530,8 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
     });
   })() : null;
 
-  // --- Sección 3: territorio, con su propio panel ------------------------
-  // Solo existe si la fuente tiene representatividad estatal. Su panel oculta
-  // el selector de entidad: la vista ES la desagregación por entidad, y
-  // filtrar a una sola la dejaría sin sentido. También oculta decil
-  // (conDecil: false): seriesDeCombo de abajo agrega por entidad nada más
-  // (dim: "entidad", sin "decil"), así que "Comparar deciles" aquí mezclaría
-  // la fila agregada "Todos" con las 10 filas por decil dentro del mismo
-  // grupo entidad+serie — doble conteo silencioso en vez de una vista real.
-  const seccionTerritorio = admiteNivel(fuente, "estatal")
-    ? seccion({
-        titulo: "Territorio",
-        datos: principales,
-        fuente,
-        conEntidad: false,
-        conDecil: false,
-        construir: ({v, anios}) => {
-          const comp = COMPARACION_POR_CLAVE[v.comparacion];
-          const etiquetaValor = tema.formato === "pesos" ? "Ingreso"
-            : tema.formato === "conteo" ? "Personas" : "Porcentaje";
-
-          // Qué dimensiones están abiertas en esta vista. El territorio ya usa
-          // una dimensión completa (las 32 entidades), así que cada dimensión
-          // extra multiplica el número de mapas.
-          const comparaAnios = v.anio === POR_SEPARADO && anios.length > 1;
-          const separaEdad = v.rangoEdad === POR_SEPARADO;
-          const edades = ORDEN_EDAD.filter((r) =>
-            datosFuente.some((d) => d.rango_edad === r));
-
-          // Las combinaciones de año y edad que hay que dibujar.
-          const combos = [];
-          for (const a of comparaAnios ? anios : [v.anio === POR_SEPARADO ? anios.at(-1) : v.anio]) {
-            for (const e of separaEdad ? edades : [v.rangoEdad]) {
-              combos.push({anio: a, edad: e});
-            }
-          }
-
-          const etiquetaCombo = ({anio, edad}) => {
-            const partes = [];
-            if (comparaAnios) partes.push(String(anio));
-            if (separaEdad) partes.push(`${edad} años`);
-            return partes.join(" · ") || String(anio);
-          };
-
-          // Serie completa (las dos de la comparación, no solo la primera)
-          // por entidad, para la gráfica de barras que encabeza la sección.
-          const seriesDeCombo = (c) => {
-            const filas = filtrar(datosFuente, {
-              indicador: tema.indicadorPrincipal, anio: c.anio, rangoEdad: c.edad,
-              tipoDiscapacidad: v.tipoDiscapacidad,
-              decil: v.decil,
-            });
-            return {
-              filas,
-              porEnt: prepararSeries(filas, {
-                comparacion: v.comparacion, dim: "entidad", formato: tema.formato,
-              }),
-            };
-          };
-
-          // --- Comparar ediciones: heatmap, no mapas ----------------------
-          // Un mapa por edición obliga a saltar de uno a otro para ver si una
-          // entidad subió o bajó, que es justo la pregunta que se hace al
-          // comparar años. En un heatmap la entidad es una fila y su
-          // evolución se lee de corrido.
-          if (comparaAnios) {
-            // Un heatmap por serie de la comparación, no solo por la primera.
-            // Mostrar únicamente a las mujeres en una vista rotulada "Mujeres
-            // vs Hombres" deja al lector sin el término de comparación: la
-            // pregunta de la sección es la brecha, y una sola serie no la
-            // responde. Los dos comparten escala de color, así que los tonos
-            // son comparables entre cuadrículas.
-            const seriesComp = comp?.series ?? [];
-            const paneles = [];
-            for (const s of seriesComp) {
-              const celdas = [];
-              for (const c of combos) {
-                const {porEnt} = seriesDeCombo(c);
-                for (const d of porEnt.filter((x) => x.serie === s)) {
-                  // `grupo` rotula arriba (el año) y `sub` abajo (la edad).
-                  // Separarlos evita la etiqueta "2020 · 18-29" que no cabe.
-                  celdas.push({...d, grupo: String(c.anio),
-                               sub: separaEdad ? c.edad : String(c.anio)});
-                }
-              }
-              if (!celdas.length) continue;
-              paneles.push(html`<div class="card matriz-alta">
-                ${resize((width) => heatmapEntidades(celdas, {
-                  titulo: s,
-                  fuente: datosFuente[0]?.fuente ?? "",
-                  formato: tema.formato, width,
-                  // El eje de dos niveles solo hace falta cuando hay año Y
-                  // edad; con solo el año, una fila de rótulos basta.
-                  jerarquia: separaEdad,
-                  etiquetaGrupo: "Año", etiquetaSub: "Rango de edad",
-                }))}
-                ${avisoMuestra(celdas)}
-              </div>`);
-            }
-            if (!paneles.length) return [];
-
-            return [
-              html`<p class="nota-indicador">${tema.indicadorPrincipal} por
-                entidad. Las dos cuadrículas comparten la escala de color, así
-                que un mismo tono significa lo mismo en ambas.</p>`,
-              html`<div class="grid ${
-                paneles.length > 1 ? "grid-cols-2" : ""}">${paneles}</div>`,
-            ];
-          }
-
-          const bloques = [];
-
-          // --- Un año, edad por separado: una gráfica de barras por rango ---
-          // Sin mapas. Con la edad abierta serían ocho mapas (cuatro rangos
-          // por dos series) de 32 entidades, y a ese tamaño el tono deja de
-          // distinguirse. Las barras conservan las dos series y las 32
-          // entidades en cada rango, que es lo que se quiere comparar.
-          if (separaEdad) {
-            for (const c of combos) {
-              const {filas, porEnt} = seriesDeCombo(c);
-              if (porEnt.length < 2) continue;
-              bloques.push(html`<div class="card">
-                ${resize((width) => barrasPorEntidad(porEnt, {
-                  comparacion: v.comparacion,
-                  titulo: `${c.edad} años`,
-                  fuente: filas[0]?.fuente ?? "",
-                  formato: tema.formato, width,
-                }))}
-                ${avisoMuestra(porEnt)}
-              </div>`);
-            }
-            if (!bloques.length) return [];
-            return [
-              html`<p class="nota-indicador">${tema.indicadorPrincipal} por
-                entidad, un panel por rango de edad. Las entidades se ordenan
-                por la brecha entre los dos grupos, así que el orden cambia
-                de un rango a otro.</p>`,
-              ...bloques,
-            ];
-          }
-
-          // --- Un año, sin desglose de edad: barras arriba, mapas abajo ---
-          // Las barras dan la comparación entidad por entidad (la brecha se
-          // lee directo, sin saltar entre mapas); los mapas dan la forma
-          // geográfica de cada grupo. Se complementan.
-          const comboBarras = combos[0];
-          const {filas: filasB, porEnt} = seriesDeCombo(comboBarras);
-          if (porEnt.length >= 2) {
-            bloques.push(html`<div class="card">
-              ${resize((width) => barrasPorEntidad(porEnt, {
-                comparacion: v.comparacion,
-                titulo: `${tema.indicadorPrincipal} por entidad · ${etiquetaCombo(comboBarras)}`,
-                fuente: filasB[0]?.fuente ?? "",
-                formato: tema.formato, width,
-              }))}
-              ${avisoMuestra(porEnt)}
-            </div>`);
-          }
-
-          // Mapas: uno por serie de la comparación (Mujeres, Hombres...), con
-          // escala compartida para que los tonos sean comparables entre ellos.
-          const seriesComp = comp?.series ?? [];
-          for (const c of combos) {
-            const {filas, porEnt: pe} = seriesDeCombo(c);
-            const grupos = seriesComp.map((s) => {
-              const foco = pe.filter((d) => d.serie === s);
-              return {
-                etiqueta: s,
-                valores: new Map(foco.map((d) => [d.entidad, d.pct])),
-                // `num`, no `den`: es la cuenta de quienes cumplen la
-                // condición, ya expandida. Solo tiene sentido como
-                // "población" en indicadores de porcentaje — en pesos u
-                // horas sería masa de dinero o de tiempo.
-                poblacion: tema.formato === "pct"
-                  ? new Map(foco.map((d) => [d.entidad, d.num]))
-                  : null,
-                foco,
-              };
-            }).filter((g) => g.foco.length >= 2);
-            if (!grupos.length) continue;
-
-            bloques.push(html`<div class="card">
-              ${geoEntidades
-                ? resize((width) => mapasMultiples(geoEntidades, grupos, {
-                    titulo: `Mapas por grupo · ${etiquetaCombo(c)}`,
-                    fuente: filas[0]?.fuente ?? "",
-                    formato: tema.formato, etiquetaValor, width,
-                  }))
-                : html`<p class="nota-indicador">Mapa no disponible.</p>`}
-            </div>`);
-          }
-
-          return bloques;
-        },
-      })
-    : null;
-
   return html`<div class="tablero-tema">
     <p class="entrada-tema">${tema.entrada}</p>
-    ${[seccionPrincipal, ...seccionesSecundarias, seccionRanking,
-       seccionCruce, seccionTerritorio].filter(Boolean)}
+    ${[seccionPrincipal, ...seccionesSecundarias, seccionRanking, seccionCruce].filter(Boolean)}
   </div>`;
 }
