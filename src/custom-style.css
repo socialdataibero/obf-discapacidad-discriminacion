@@ -349,9 +349,16 @@ hr {
   margin-top: 0.15rem;
 }
 
-/* 12g. Búsqueda */
+/* 12g. Búsqueda
+
+   OJO CON EL PADDING DEL CONTENEDOR. La lupa es un ::before de
+   #observablehq-search posicionado en `left: 0.5rem` respecto a ese
+   contenedor, y el input lleva `padding-left: 2.2em` para dejarle hueco.
+   Si el contenedor recibe padding lateral propio, el input se corre y la
+   lupa no: quedan desalineados y el hueco del texto cae en otro sitio.
+   Por eso aquí el padding lateral es CERO y solo se ajusta el vertical. */
 #observablehq-search {
-  padding: 0.5rem 0.25rem 0.25rem 0.25rem;
+  padding: 0.5rem 0 0.25rem 0;
 }
 
 #observablehq-search input {
@@ -385,7 +392,30 @@ hr {
   color: var(--brand-red);
 }
 
-/* 12h. Resultados de búsqueda */
+/* 12h. Resultados de búsqueda
+
+   POR QUÉ ESTE BLOQUE EXISTE. La lista de resultados es `position: absolute`
+   respecto al SIDEBAR (no al input), y Framework la ancla con `top: 6.5rem`
+   —la altura de SU cabecera: una línea de título—. La marca de Social Data
+   es un logo de 72px más título y subtítulo, así que los resultados nacían
+   dentro de la marca y se encimaban con ella y con el propio buscador.
+
+   La cabecera del sidebar (`> ol:first-child`) es `position: sticky`, o sea
+   que se queda visible al hacer scroll: los resultados NO pueden empezar
+   arriba de ella, tienen que empezar debajo. Bajarlos al ras del input, que
+   fue el primer intento, los mete justo debajo de la marca sticky y se
+   encima todo.
+
+   La altura no se puede calcular en CSS —depende de cuánto ocupe el SVG del
+   logo, del texto y del ancho de la ventana—, así que la mide un script en
+   `head` (ver observablehq.config.js) y la publica en --alto-cabecera. El
+   respaldo de 10.5rem solo aplica si ese script no llegó a correr. */
+#observablehq-search-results {
+  /* La variable ya incluye el margen entre la cabecera y el buscador, así
+     que aquí solo se separa un poco del borde inferior del input. */
+  top: calc(var(--alto-cabecera, 15rem) + 0.5rem);
+}
+
 #observablehq-search-results .observablehq-link-active a {
   background: color-mix(in srgb, var(--brand-red) 8%, transparent);
 }

@@ -106,7 +106,46 @@ export default {
   head: `<link rel="icon" href="/images/social_data_original.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<meta name="author" content="Social Data Ibero">`,
+<meta name="author" content="Social Data Ibero">
+<script>
+// Mide la cabecera del sidebar y la publica como --alto-cabecera.
+//
+// La lista de resultados de búsqueda es position:absolute respecto al
+// sidebar, y Framework la ancla con un top fijo pensado para SU cabecera de
+// una línea. La marca de Social Data (logo + título + subtítulo) mide mucho
+// más, así que los resultados nacían encimados con ella.
+//
+// La altura depende del SVG, de la fuente y del ancho de la ventana, cosas
+// que CSS no puede sumar: por eso se mide aquí. Se observa el tamaño para
+// que siga siendo correcto si el logo tarda en pintar o cambia el zoom.
+(() => {
+  const medir = () => {
+    const sidebar = document.querySelector("#observablehq-sidebar");
+    const buscador = document.querySelector("#observablehq-search");
+    if (!sidebar || !buscador) return;
+    // offsetTop + offsetHeight, no la suma de alturas: entre la cabecera y
+    // el buscador hay margen (6px), y sumar alturas lo perdía, dejando la
+    // lista 2px encimada con el input. offsetTop ya lo incluye porque es la
+    // distancia real desde el borde del sidebar, que es el ancestro
+    // posicionado al que la lista se ancla.
+    const alto = buscador.offsetTop + buscador.offsetHeight;
+    sidebar.style.setProperty("--alto-cabecera", alto + "px");
+  };
+  const arrancar = () => {
+    medir();
+    // Se observa la cabecera porque es la que cambia de alto: el SVG del
+    // logo puede pintar tarde y el texto refluye según el ancho.
+    const cabecera = document.querySelector("#observablehq-sidebar > ol:first-child");
+    if (cabecera && window.ResizeObserver) new ResizeObserver(medir).observe(cabecera);
+    addEventListener("resize", medir);
+  };
+  if (document.readyState === "loading") {
+    addEventListener("DOMContentLoaded", arrancar);
+  } else {
+    arrancar();
+  }
+})();
+</script>`,
 
   // Sin header: solo contenía un enlace a Social Data que ya vive en el pie y
   // en la marca del sidebar, y robaba alto a las gráficas en cada página.
