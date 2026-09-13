@@ -13,11 +13,11 @@
 // gráfica.
 
 import {html} from "npm:htl";
-import {ROJO} from "./base.js";
+import {ROJO} from "./comparacion.js";
 
 // Crédito al pie de la imagen. Vive aquí y no en cada página para que una
 // sola edición cambie todas las descargas.
-const CREDITO = "Social Data IBERO Educación, Universidad Iberoamericana";
+const CREDITO = "Social Data Ibero, Universidad Iberoamericana";
 
 // Nombre de archivo a partir del título, sin acentos ni signos.
 function nombreArchivo(titulo, ext) {
@@ -131,36 +131,6 @@ function figuraASvg(figura, {fondo, tinta, tenue}) {
   // La leyenda del mapa bivariado es HTML (una rejilla de nueve celdas con
   // sus cortes), no un SVG: sin este bloque la descarga traía el mapa sin
   // forma de leer el color. Se redibuja como rectángulos y texto.
-  const ley = figura.querySelector(".leyenda-bivariada");
-  if (ley) {
-    const F = 'font-family="Inter, system-ui, sans-serif"';
-    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const texto = (x, yy, t, {tam = 10, peso = 400, color = tenue, ancla = "start"} = {}) =>
-      piezas.push(`<text x="${x}" y="${yy.toFixed(1)}" ${F} font-size="${tam}" font-weight="${peso}" fill="${color}" text-anchor="${ancla}">${esc(t)}</text>`);
-    const celdas = [...ley.querySelectorAll(".leyenda-biv-celda")];
-    const escA = [...ley.querySelectorAll(".leyenda-biv-escalaA span")].map((e) => e.textContent.trim());
-    const escB = [...ley.querySelectorAll(".leyenda-biv-escalaB span")].map((e) => e.textContent.trim());
-    const ejeA = ley.querySelector(".leyenda-biv-ejeA")?.textContent?.trim() ?? "";
-    const ejeB = ley.querySelector(".leyenda-biv-ejeB")?.textContent?.trim() ?? "";
-    const LADO = 24, ANCHO = 56, X0 = MARGEN;
-    y += 8;
-    texto(MARGEN, y + 10, "Cómo leer el color", {tam: 11, peso: 600, color: tinta});
-    y += 18;
-    texto(MARGEN, y + 10, ejeB);
-    y += 16;
-    celdas.forEach((c, i) => {
-      const col = i % 3, fila = Math.floor(i / 3);
-      const color = getComputedStyle(c).backgroundColor;
-      piezas.push(`<rect x="${X0 + col * ANCHO}" y="${y + fila * LADO}" width="${ANCHO - 2}" height="${LADO - 2}" fill="${color}"/>`);
-      if (col === 2 && escB[fila]) texto(X0 + 3 * ANCHO + 6, y + fila * LADO + LADO * 0.68, escB[fila]);
-    });
-    y += 3 * LADO + 2;
-    escA.forEach((t, i) => texto(X0 + i * ANCHO + ANCHO / 2 - 1, y + 10, t, {tam: 9, ancla: "middle"}));
-    y += 14;
-    texto(MARGEN, y + 10, ejeA);
-    y += 16;
-  }
-
   y += 4;
   escribir(figura.querySelector("figcaption")?.textContent?.replace(/\s+/g, " ").trim(),
            {tam: 11, peso: 400, color: tenue, anchoMax: anchoTexto});

@@ -41,46 +41,27 @@ const TIPOS = {
 // dibuja hoy, para que el script detecte un desplome y no una variación de un
 // país que dejó de participar.
 const PAGINAS = [
-  {
-    ruta: "/panorama/panorama",
-    esperado: [
-      // Los conteos son de la PÁGINA completa, no por sección: los componentes
-      // no exponen un identificador estable por gráfica. Cada mínimo se fija
-      // por debajo de lo que dibuja hoy, para detectar un desplome (una
-      // sección que dejó de pintar) y no la variación normal de un país que no
-      // participó en un ciclo.
-      {nombre: "celdas de la matriz (sección 02)", sel: 'g[aria-label="cell"] rect', minimo: 200},
-      {nombre: "líneas de país (secciones 03 y 07)", sel: 'g[aria-label="line"] path', minimo: 100},
-      {nombre: "puntos (secciones 01, 04, 05 y 06)", sel: 'g[aria-label="dot"] circle', minimo: 300},
-      {nombre: "enlaces del ranking (sección 05)", sel: 'g[aria-label="link"] path', minimo: 50},
-    ],
-  },
-  {
-    ruta: "/panorama/mapa",
-    esperado: [
-      {nombre: "mapa (polígonos)", sel: 'g[aria-label="geo"] path', minimo: 150},
-      {nombre: "mapa (participantes sin polígono)", sel: 'g[aria-label="dot"] circle', minimo: 4},
-    ],
-  },
-  // Páginas de análisis. Los mínimos se fijan por debajo de lo que dibujan hoy
-  // (una fila por país en las listas, un punto por grupo en los perfiles).
-  {ruta: "/analisis/niveles", esperado: [
-    {nombre: "barras de la apilada divergente", sel: 'g[aria-label="bar"] rect', minimo: 150},
-  ]},
-  {ruta: "/analisis/equidad", esperado: [
-    {nombre: "puntos de cuadrantes y dumbbell", sel: 'g[aria-label="dot"] circle', minimo: 200},
-    {nombre: "celdas interseccionales", sel: 'g[aria-label="cell"] rect', minimo: 20},
-  ]},
-  {ruta: "/analisis/distribucion", esperado: [
-    {nombre: "segmentos de rangos", sel: 'g[aria-label="link"] path', minimo: 60},
-    {nombre: "curvas por percentil y paralelas", sel: 'g[aria-label="line"] path', minimo: 100},
-  ]},
-  {ruta: "/analisis/bajo", esperado: [
-    {nombre: "puntos de riesgo-composición y dumbbell", sel: 'g[aria-label="dot"] circle', minimo: 100},
-  ]},
-  {ruta: "/analisis/ia", esperado: [
-    {nombre: "puntos del dumbbell y forest", sel: 'g[aria-label="dot"] circle', minimo: 100},
-  ]},
+  // Censo 2020 es un solo corte y la comparación son dos series: dos barras
+  // es el dibujo completo, no un dibujo a medias.
+  {ruta: "/encuestas/censo/numeralia-censo", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 2}]},
+  {ruta: "/encuestas/censo/trabajo-censo", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/censo/educacion-censo", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enigh/trabajo", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enigh/educacion-enigh", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enigh/hogar", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enigh/ingreso", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enigh/gastos", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enigh/tecnologia", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/endireh/autonomia", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/endireh/agresor", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/endutih/uso-digital", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/endutih/trabajo-digital", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/endutih/autonomia-digital", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enadis/discriminacion", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enadis/educacion", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/encuestas/enadis/trabajo-enadis", esperado: [{nombre: "marcas de las gráficas", sel: 'g[aria-label="bar"] rect, g[aria-label="dot"] circle, g[aria-label="cell"] rect, g[aria-label="geo"] path', minimo: 4}]},
+  {ruta: "/metodologia/fuentes", esperado: []},
+  {ruta: "/metodologia/definiciones", esperado: []},
   {ruta: "/index", esperado: []},
 ];
 
@@ -105,7 +86,14 @@ function servidor() {
 
 // Espera a que la página deje de agregar marcas: las gráficas se pintan tras
 // cargar el CSV, así que un conteo inmediato siempre da cero.
-async function esperarDibujo(page) {
+// Espera a que la página dibuje. Las páginas de solo texto (metodología, la
+// portada sin gráficas) no tienen SVG nunca: ahí no se falla por tiempo, se
+// sigue y el conteo esperado ya es cero.
+async function esperarDibujo(page, {conGraficas = true} = {}) {
+  if (!conGraficas) {
+    await page.waitForTimeout(800);
+    return;
+  }
   await page.waitForFunction(
     () => document.querySelectorAll("#observablehq-main svg").length > 0,
     null, {timeout: 30000}
@@ -141,7 +129,7 @@ async function contexto(modo, ancho, alto) {
   });
   await ctx.addInitScript((m) => {
     try {
-      localStorage.setItem("pisa-tema", m);
+      localStorage.setItem("sdi-tema", m);
     } catch (e) {
       /* sin almacenamiento: la página caerá al claro por omisión */
     }
@@ -163,7 +151,7 @@ for (const modo of ["claro", "oscuro"]) {
     });
 
     await page.goto(`http://127.0.0.1:${PUERTO}${pag.ruta}`, {waitUntil: "networkidle"});
-    await esperarDibujo(page);
+    await esperarDibujo(page, {conGraficas: pag.esperado.length > 0});
 
     // Conteo global por tipo de marca. Se cuenta sobre TODA la página y no por
     // sección, porque los componentes no exponen un identificador estable por
@@ -172,6 +160,9 @@ for (const modo of ["claro", "oscuro"]) {
       const q = (s) => document.querySelectorAll(`#observablehq-main ${s}`).length;
       return {
         svg: q("svg"),
+        // Este tablero dibuja sobre todo barras: sin contarlas, una página
+        // llena de gráficas correctas se reportaba como vacía.
+        barras: q('g[aria-label="bar"] rect'),
         celdas: q('g[aria-label="cell"] rect'),
         puntos: q('g[aria-label="dot"] circle'),
         lineas: q('g[aria-label="line"] path'),
@@ -182,11 +173,11 @@ for (const modo of ["claro", "oscuro"]) {
       };
     });
 
-    const marcas = conteo.celdas + conteo.puntos + conteo.lineas + conteo.geo + conteo.enlaces;
+    const marcas = conteo.barras + conteo.celdas + conteo.puntos + conteo.lineas + conteo.geo + conteo.enlaces;
     const ok = pag.esperado.length === 0 || marcas > 0;
     console.log(
-      `${ok ? "ok " : "FALLA"} ${pag.ruta.padEnd(24)} svg=${String(conteo.svg).padStart(3)} ` +
-      `celdas=${String(conteo.celdas).padStart(4)} puntos=${String(conteo.puntos).padStart(4)} ` +
+      `${ok ? "ok " : "FALLA"} ${pag.ruta.padEnd(34)} svg=${String(conteo.svg).padStart(3)} ` +
+      `barras=${String(conteo.barras).padStart(4)} celdas=${String(conteo.celdas).padStart(4)} puntos=${String(conteo.puntos).padStart(4)} ` +
       `lineas=${String(conteo.lineas).padStart(4)} geo=${String(conteo.geo).padStart(4)} ` +
       `vacios=${conteo.vacios}`
     );
@@ -248,7 +239,9 @@ const muestras = {};
 for (const modo of ["claro", "oscuro"]) {
   const ctx = await contexto(modo, 1500, 1000);
   const page = await ctx.newPage();
-  await page.goto(`http://127.0.0.1:${PUERTO}/panorama/panorama`, {waitUntil: "networkidle"});
+  // Una página con gráficas de las dos series y varias ediciones: es donde
+  // se ve si el modo oscuro cambió de verdad la paleta y la superficie.
+  await page.goto(`http://127.0.0.1:${PUERTO}/encuestas/enigh/trabajo`, {waitUntil: "networkidle"});
   await esperarDibujo(page);
   muestras[modo] = await page.evaluate(() => {
     const cuerpo = getComputedStyle(document.body);

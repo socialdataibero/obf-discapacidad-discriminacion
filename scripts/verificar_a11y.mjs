@@ -23,8 +23,28 @@ const AXE = readFileSync(path.join(import.meta.dirname, "..", "node_modules", "a
 const TIPOS = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
                ".json": "application/json; charset=utf-8", ".csv": "text/csv; charset=utf-8", ".svg": "image/svg+xml"};
 
-const PAGINAS = ["/index", "/panorama/panorama", "/panorama/mapa", "/analisis/niveles", "/analisis/equidad",
-                 "/analisis/distribucion", "/analisis/bajo", "/analisis/ia"];
+const PAGINAS = [
+  "/encuestas/censo/numeralia-censo",
+  "/encuestas/censo/trabajo-censo",
+  "/encuestas/censo/educacion-censo",
+  "/encuestas/enigh/trabajo",
+  "/encuestas/enigh/educacion-enigh",
+  "/encuestas/enigh/hogar",
+  "/encuestas/enigh/ingreso",
+  "/encuestas/enigh/gastos",
+  "/encuestas/enigh/tecnologia",
+  "/encuestas/endireh/autonomia",
+  "/encuestas/endireh/agresor",
+  "/encuestas/endutih/uso-digital",
+  "/encuestas/endutih/trabajo-digital",
+  "/encuestas/endutih/autonomia-digital",
+  "/encuestas/enadis/discriminacion",
+  "/encuestas/enadis/educacion",
+  "/encuestas/enadis/trabajo-enadis",
+  "/metodologia/fuentes",
+  "/metodologia/definiciones",
+  "/index",
+];
 
 function servidor() {
   return new Promise((res) => {
@@ -51,7 +71,7 @@ const resumen = [];
 
 for (const modo of ["claro", "oscuro"]) {
   const ctx = await navegador.newContext({viewport: {width: 1400, height: 1000}});
-  await ctx.addInitScript((m) => { try { localStorage.setItem("pisa-tema", m); } catch {} }, modo);
+  await ctx.addInitScript((m) => { try { localStorage.setItem("sdi-tema", m); } catch {} }, modo);
   for (const ruta of PAGINAS) {
     const page = await ctx.newPage();
     await page.goto(`http://127.0.0.1:${PUERTO}${ruta}`, {waitUntil: "networkidle"});

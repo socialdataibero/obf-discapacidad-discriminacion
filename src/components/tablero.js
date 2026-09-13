@@ -1,17 +1,24 @@
 // src/components/tablero.js
 // El renderer de las páginas temáticas. Las páginas son cascarones de unas
-// pocas líneas que llaman a `dashboardTema(clave, datos)`; toda la lógica de
-// armado vive aquí, para que N páginas compartan un solo renderer y el texto
-// viva en un catálogo en vez de repartido por los archivos .md.
+// pocas líneas que piden `seccionesTema(clave, datos)` y muestran cada sección
+// después de su ancla de índice; toda la lógica de armado vive aquí, para que
+// N páginas compartan un solo renderer y el texto viva en un catálogo en vez
+// de repartido por los archivos .md.
+//
+// Anatomía de cada sección (la misma del Observatorio PISA): cabecera con
+// número y título igual al del índice, panel de filtros propio, figura con
+// título en rojo, subtítulo que dice qué selección se ve, pie de una frase y
+// botón de descarga; y debajo, en este orden, «¿Qué quiere decir este
+// análisis?», «Fuentes y verificación» y «Ver los datos».
 
 import {html} from "npm:htl";
 import {resize} from "observablehq:stdlib";
 import {
   panelFiltros, filtrar, prepararSeries, brechaDe, geometria,
-  TODAS, POR_SEPARADO, AGREGADO,
+  TODAS, POR_SEPARADO, AGREGADO, TODOS_TIPO_DISC, TODOS_DECIL, VER_MAPA,
 } from "./filtros.js";
 import {
-  barrasComparadas, avisoMuestra, kpis,
+  barrasComparadas, avisoMuestra, kpis, seccion, figura,
   tablaDatos, formatear, heatmapEdadAnio,
   mapasMultiples, barrasPorEntidad, explicacion,
   rankingComparado, heatmapBrecha,
@@ -20,6 +27,8 @@ import {
   COMPARACION_POR_CLAVE, FUENTES, ORDEN_EDAD,
 } from "./comparacion.js";
 import {CATALOGO, ENCUESTAS, ENCUESTA_POR_CLAVE} from "./catalogo.js";
+import {verificado} from "./fuentes.js";
+import {conDescarga} from "./descargar.js";
 
 export {CATALOGO, ENCUESTAS, ENCUESTA_POR_CLAVE};
 
@@ -31,33 +40,85 @@ const ETIQUETA_DIM = {
   decil: "Decil de ingreso",
 };
 
-// Arma una gráfica completa: barras + aviso de muestra + tabla de respaldo,
-// dentro de una tarjeta. `geo` trae la geometría de facetas del panel.
-//
-// Con `geo.mapa` la misma tarjeta dibuja mapas en vez de barras: es la opción
-// "Ver mapa" del selector de entidad. La sustitución ocurre aquí y no en cada
-// llamada porque TODAS las gráficas del tablero pasan por esta función, así
-// que cualquier indicador queda disponible en mapa sin tocar su sección.
-function bloqueGrafica(filas, {comparacion, geo, formato, titulo,
-    fuente, explica = null, geoEntidades = null}) {
+// Referencias del pie de fuentes por encuesta (ids de src/data/fuentes.csv).
+// `datos` es de dónde salen las cifras; `referencia` es la tabla oficial
+// más cercana cuando no hay una con el mismo corte; `lectura` amplía. Un
+// tema puede sobreescribirlas con `tema.fuentes`, y una cifra verificada de
+// verdad lleva `verificadoCon` con el resultado de la comprobación.
+const FUENTES_POR_ENCUESTA = {
+  enigh: {datos: ["D-ENIGH-2020", "D-ENIGH-2022", "D-ENIGH-2024"], referencia: ["R-ENIGH-2024-TAB"], lectura: ["R-INEGI-DISC"]},
+  censo: {datos: ["D-CENSO-2020"], referencia: ["R-CENSO-2020-TAB"], lectura: ["R-INEGI-DISC"]},
+  endireh: {datos: ["D-ENDIREH-2016", "D-ENDIREH-2021"], referencia: ["R-ENDIREH-2021-TAB"], lectura: ["R-INEGI-DISC"]},
+  endutih: {datos: ["D-ENDUTIH-2025"], referencia: ["R-ENDUTIH-2025-TAB"], lectura: ["R-INEGI-DISC"]},
+  enadis: {datos: ["D-ENADIS-2017", "D-ENADIS-2022"], referencia: ["R-ENADIS-2022-TAB"], lectura: ["R-INEGI-DISC"]},
+};
+
+// Frase del subtítulo con la selección vigente, para que la figura diga qué
+// se está viendo sin volver al panel.
+function notaSeleccion(v, anios) {
+  const partes = [];
+  const comp = COMPARACION_POR_CLAVE[v.comparacion];
+  if (comp) partes.push(comp.etiqueta + ".");
+  if (v.anio === POR_SEPARADO && anios.length > 1) partes.push(`Ediciones ${anios[0]} a ${anios.at(-1)}.`);
+  else if (v.anio && v.anio !== POR_SEPARADO) partes.push(`Edición ${v.anio}.`);
+  if (v.entidad && v.entidad !== TODAS && v.entidad !== VER_MAPA) partes.push(`${v.entidad}.`);
+  if (v.rangoEdad === POR_SEPARADO) partes.push("Por rango de edad.");
+  else if (v.rangoEdad && v.rangoEdad !== AGREGADO) partes.push(`Personas de ${v.rangoEdad} años.`);
+  if (v.tipoDiscapacidad && v.tipoDiscapacidad !== TODOS_TIPO_DISC) partes.push(`Dificultad para ${String(v.tipoDiscapacidad).toLowerCase()}.`);
+  if (v.decil && v.decil !== TODOS_DECIL) partes.push("Por decil de ingreso del hogar.");
+  return partes.join(" ");
+}
+
+// Pie de una frase: fuente y qué es cada marca.
+function pieDe(fuente, {formato, mapa = false}) {
+  const que = mapa
+    ? "cada entidad toma el color de su valor y las barras la ordenan"
+    : formato === "pesos" ? "cada barra es el ingreso promedio del grupo y el bigote su intervalo de confianza al 95 %"
+    : formato === "horas" ? "cada barra son las horas promedio a la semana del grupo y el bigote su intervalo de confianza al 95 %"
+    : formato === "conteo" ? "cada barra es el total de personas del grupo, ya expandido con el factor de la encuesta"
+    : "cada barra es la proporción dentro de su propio grupo y el bigote su intervalo de confianza al 95 %";
+  return `${fuente || "INEGI"}: ${que}.`;
+}
+
+// Bloque de fuentes de una sección: lo que declare el tema (o el indicador
+// secundario) sobre lo que tiene la encuesta por omisión.
+function bloqueFuentes(fuentes, encuesta, propio = null) {
+  if (!fuentes) return document.createDocumentFragment();
+  const base = FUENTES_POR_ENCUESTA[encuesta] ?? {};
+  const f = {...base, ...(propio ?? {})};
+  return verificado(fuentes, {
+    datos: f.datos ?? [],
+    verificadoCon: f.verificadoCon ?? [],
+    resultado: f.resultado ?? "",
+    referencia: f.referencia ?? [],
+    lectura: f.lectura ?? [],
+  });
+}
+
+// Arma una gráfica completa con su anatomía. `geo` trae la geometría de
+// facetas del panel. Con `geo.mapa` la misma figura dibuja mapas en vez de
+// barras: es la opción "Ver mapa" del selector de entidad. La sustitución
+// ocurre aquí y no en cada llamada porque TODAS las gráficas del tablero pasan
+// por esta función, así que cualquier indicador queda disponible en mapa sin
+// tocar su sección.
+function bloqueGrafica(filas, {comparacion, geo, formato, titulo, subtitulo,
+    fuente, explica = null, geoEntidades = null, fuentesBloque = null}) {
   const dims = [geo.facetaCol, geo.facetaFila, geo.dimX].filter(Boolean);
 
   if (geo.mapa) {
-    return bloqueMapa(filas, {comparacion, formato, titulo, fuente, explica,
-                              geoEntidades});
+    return bloqueMapa(filas, {comparacion, formato, titulo, subtitulo, fuente, explica,
+                              geoEntidades, fuentesBloque});
   }
 
   const series = prepararSeries(filas, {comparacion, dim: dims, formato});
   if (!series.length) {
-    return html`<div class="card"><p class="aviso-muestra">Sin datos para esta
-      combinación de filtros. Prueba con otro año o quita el filtro de
-      entidad.</p></div>`;
+    return html`<p class="aviso-vacio">Sin datos para esta combinación de
+      filtros. Prueba con otro año o quita el filtro de entidad.</p>`;
   }
 
   // Facetar por una dimensión con un solo valor no despliega nada y sí parte
-  // la gráfica en una columna angosta. Le pasa a los indicadores del Censo,
-  // que solo tienen 2020: con "comparar años" quedaban en una tira de barras
-  // diminutas. Si la dimensión no varía en ESTOS datos, se deja plana.
+  // la gráfica en una columna angosta (los indicadores del Censo solo tienen
+  // 2020). Si la dimensión no varía en ESTOS datos, se deja plana.
   const nCol = geo.facetaCol
     ? new Set(series.map((d) => d[geo.facetaCol])).size : 0;
   const nFila = geo.facetaFila
@@ -66,113 +127,93 @@ function bloqueGrafica(filas, {comparacion, geo, formato, titulo,
   const facetaFila = nFila > 1 ? geo.facetaFila : null;
 
   // Cuando se cruzan las dos dimensiones (año y rango de edad), la rejilla de
-  // barras produce doce paneles que no caben en una pantalla. La misma
-  // información entra en un heatmap de año por edad, con una cuadrícula por
-  // serie, y además deja ver el gradiente de un vistazo.
+  // barras produce doce paneles que no caben en una pantalla; la misma
+  // información entra en un heatmap de año por edad.
   const cruzaAnioYEdad = Boolean(facetaCol && facetaFila);
 
   // Sin faceta de columna pero con desglose por edad, la edad se lee mejor en
-  // el eje x que como filas apiladas: son cuatro barras por serie, no cuatro
-  // paneles de una barra.
+  // el eje x que como filas apiladas.
   const dimX = (!facetaCol && facetaFila === "rango_edad")
     ? "rango_edad" : geo.dimX;
   const facetaFilaFinal = dimX === "rango_edad" ? null : facetaFila;
 
+  // Plot ya no escribe título ni pie: los pone la figura, que es lo que la
+  // descarga y el índice conocen.
   const grafica = resize((width) => cruzaAnioYEdad
-    ? heatmapEdadAnio(series, {comparacion, formato, titulo, fuente, width})
+    ? heatmapEdadAnio(series, {comparacion, formato, titulo: "", fuente: "", width})
     : barrasComparadas(series, {
         dim: dimX, dimLabel: ETIQUETA_DIM[dimX] ?? "",
         facetaCol, facetaFila: facetaFilaFinal,
-        comparacion, formato, titulo, fuente, width,
+        comparacion, formato, titulo: "", fuente: "", width,
       }));
 
-  return html`<div class="card">
-    ${grafica}
-    ${avisoMuestra(series)}
-    ${explicacion(explica)}
-    ${tablaDatos(series, {
+  return [
+    conDescarga(figura({titulo, subtitulo, pie: pieDe(fuente, {formato})}, [grafica, avisoMuestra(series)])),
+    explicacion(explica),
+    fuentesBloque,
+    tablaDatos(series, {
       dim: dims[0] ?? "serie",
       dimLabel: ETIQUETA_DIM[dims[0]] ?? "Grupo", formato,
-    })}
-  </div>`;
+    }),
+  ];
 }
 
 // Dibuja el indicador en el territorio: un mapa por serie de la comparación,
-// con escala compartida para que un tono signifique lo mismo en todos.
-//
-// Va en la misma tarjeta que la gráfica de barras y con la misma tabla de
-// respaldo, porque es la misma información vista de otra forma — no una
-// sección aparte.
-function bloqueMapa(filas, {comparacion, formato, titulo, fuente,
-    explica = null, geoEntidades = null}) {
+// con escala compartida, y las barras por entidad que resuelven lo que un
+// mapa no: comparar dos series estado por estado.
+function bloqueMapa(filas, {comparacion, formato, titulo, subtitulo, fuente,
+    explica = null, geoEntidades = null, fuentesBloque = null}) {
   if (!geoEntidades) {
-    return html`<div class="card"><p class="aviso-muestra">El mapa no está
-      disponible en esta página.</p></div>`;
+    return html`<p class="aviso-vacio">El mapa no está disponible en esta página.</p>`;
   }
 
   const comp = COMPARACION_POR_CLAVE[comparacion];
   const series = prepararSeries(filas, {comparacion, dim: "entidad", formato});
   if (!series.length) {
-    return html`<div class="card"><p class="aviso-muestra">Sin datos para esta
-      combinación de filtros.</p></div>`;
+    return html`<p class="aviso-vacio">Sin datos para esta combinación de filtros.</p>`;
   }
 
   const etiquetaValor = formato === "pesos" ? "Ingreso"
     : formato === "conteo" ? "Personas" : "Porcentaje";
 
-  // prepararSeries devuelve el valor en `pct` sea cual sea el formato: en
-  // "pesos" son pesos y en "conteo" personas, pese al nombre. Leer `valor`
-  // aquí daría undefined y los mapas saldrían en blanco sin error alguno.
+  // prepararSeries devuelve el valor en `pct` sea cual sea el formato.
   const grupos = (comp?.series ?? []).map((s) => {
     const foco = series.filter((d) => d.serie === s);
     return {
       etiqueta: s,
       valores: new Map(foco.map((d) => [d.entidad, d.pct])),
-      // `num`, no `den`: quienes cumplen la condición, ya expandido. Solo
-      // tiene sentido como población en porcentajes — en pesos u horas
-      // sería masa de dinero o de tiempo.
+      // `num`, no `den`: quienes cumplen la condición, ya expandido.
       poblacion: formato === "pct"
         ? new Map(foco.map((d) => [d.entidad, d.num])) : null,
       foco,
     };
-    // Con menos de dos entidades no hay mapa que leer, solo manchas sueltas.
   }).filter((g) => g.foco.length >= 2);
 
   if (!grupos.length) {
-    return html`<div class="card"><p class="aviso-muestra">No hay suficientes
-      entidades con dato para dibujar el mapa.</p></div>`;
+    return html`<p class="aviso-vacio">No hay suficientes entidades con dato para dibujar el mapa.</p>`;
   }
 
-  // Las barras por entidad acompañan a los mapas porque resuelven lo que un
-  // mapa no: comparar dos series estado por estado sin saltar la vista entre
-  // dos figuras. El mapa da la forma geográfica; las barras, el orden exacto
-  // y el tamaño de la brecha.
-  return html`<div class="card">
-    ${resize((width) => mapasMultiples(geoEntidades, grupos, {
-      titulo, fuente, formato, etiquetaValor, width,
-    }))}
-    ${resize((width) => barrasPorEntidad(series, {
-      comparacion, formato, width,
-      titulo: `${titulo} · por entidad`,
-      fuente: "",
-    }))}
-    ${avisoMuestra(series)}
-    ${explicacion(explica)}
-    ${tablaDatos(series, {dim: "entidad", dimLabel: "Entidad", formato})}
-  </div>`;
+  return [
+    conDescarga(figura({titulo, subtitulo, pie: pieDe(fuente, {formato, mapa: true})}, [
+      resize((width) => mapasMultiples(geoEntidades, grupos, {
+        titulo: "", fuente: "", formato, etiquetaValor, width,
+      })),
+      resize((width) => barrasPorEntidad(series, {
+        comparacion, formato, width, titulo: "", fuente: "",
+      })),
+      avisoMuestra(series),
+    ])),
+    explicacion(explica),
+    fuentesBloque,
+    tablaDatos(series, {dim: "entidad", dimLabel: "Entidad", formato}),
+  ];
 }
 
-// Renderiza la página completa de un tema. `datos` son TODAS las filas del
-// archivo de indicadores; aquí se recortan por encuesta e indicador.
-// `geoEntidades` es el FeatureCollection de los estados. Es opcional: sin él
-// no se ofrece la opción "Ver mapa" en el selector de entidad.
 // --- Secciones con filtros propios ------------------------------------------
-// Cada sección de la página tiene su propio panel y se repinta sola. Antes un
-// único panel gobernaba las tres, y como las fuentes no comparten ediciones
-// (ENIGH trae 2020-2024, el Censo solo 2020, ENDIREH solo 2021), un estado
-// válido para una sección producía geometrías imposibles en otra. Con paneles
-// independientes cada bloque solo ofrece lo que sus datos sostienen.
-function seccion({titulo, datos, fuente, construir, edadInicial = AGREGADO,
+// Cada sección tiene su propio panel y se repinta sola: las fuentes no
+// comparten ediciones (ENIGH 2020-2024, Censo solo 2020, ENDIREH 2021) y un
+// estado válido para una sección producía geometrías imposibles en otra.
+function seccionConPanel({numero, titulo, datos, fuente, construir, edadInicial = AGREGADO,
     conEntidad = null, conDecil = true, conMapa = false, extras = []}) {
   if (!datos.length) return null;
 
@@ -180,8 +221,6 @@ function seccion({titulo, datos, fuente, construir, edadInicial = AGREGADO,
                                      mostrarEntidad: conEntidad,
                                      mostrarDecil: conDecil,
                                      mostrarMapa: conMapa});
-  // Controles propios de la sección (por ejemplo, el selector de ámbito del
-  // ranking). Viven junto al panel y repintan igual que sus filtros.
   for (const ex of extras) {
     ex.addEventListener("input", () => pintar());
   }
@@ -192,47 +231,56 @@ function seccion({titulo, datos, fuente, construir, edadInicial = AGREGADO,
     const v = panel.value;
     const geo = geometria(v, {aniosDisponibles: anios});
     const nodos = construir({v, geo, anios});
-    cuerpo.replaceChildren(...nodos.filter(Boolean));
+    cuerpo.replaceChildren(...nodos.flat(Infinity).filter(Boolean));
   }
   panel.addEventListener("input", pintar);
   pintar();
 
   return html`<section class="seccion-tablero">
-    ${titulo ? html`<span class="kicker">${titulo}</span>` : ""}
+    ${seccion({numero, titulo})}
     ${panel}
     ${extras.length ? html`<div class="panel-filtros">${extras}</div>` : ""}
     ${cuerpo}
   </section>`;
 }
 
-// `datosTipoDisc`/`datosDecil` son opcionales y vienen de archivos APARTE
-// (indicadores_tipo_disc.csv, indicadores_decil.csv): ambos multiplican el
-// tamaño de los datos, y la mayoría de las páginas no activan ninguno de
-// los dos filtros. Separarlos evita que las páginas que no los usan paguen
-// su peso de descarga. Solo Trabajo/Apoyos/Educación (ENIGH) pasan
-// `datosDecil` por ahora; el selector de decil solo aparece si hay más de
-// un valor real en los datos, así que si esto no se pasa el filtro
-// simplemente no se ofrece (mismo criterio que ya usa datosTipoDisc).
-export function dashboardTema(clave, datos, {geoEntidades = null,
-    datosTipoDisc = null, datosDecil = null} = {}) {
+const numero = (i) => String(i + 1).padStart(2, "0");
+
+// Títulos de las secciones de un tema, en el orden en que se dibujan. Los
+// usa el generador de cascarones para escribir las anclas del índice con el
+// MISMO texto que la cabecera de cada sección.
+export function titulosDeSecciones(clave) {
   const tema = CATALOGO[clave];
-  if (!tema) return html`<p>Tema desconocido: ${clave}</p>`;
+  if (!tema) return [];
+  const t = [tema.indicadorPrincipal];
+  if (tema.bloques) t.push(...tema.bloques.map((b) => b.titulo));
+  else if (tema.secundarios?.length) t.push("Indicadores relacionados");
+  if (tema.ranking) t.push(tema.ranking.titulo ?? "Ranking");
+  if (tema.cruce) t.push(tema.cruce.titulo ?? "Cruce");
+  return t;
+}
+
+// Secciones de un tema, cada una un nodo listo para `display`. `datos` son
+// TODAS las filas del archivo de indicadores; aquí se recortan por encuesta e
+// indicador. `datosTipoDisc`/`datosDecil` vienen de archivos aparte porque
+// multiplican el tamaño de los datos y la mayoría de las páginas no los usa.
+// `fuentes` es el catálogo de src/data/fuentes.csv para el pie de fuentes.
+export function seccionesTema(clave, datos, {geoEntidades = null,
+    datosTipoDisc = null, datosDecil = null, fuentes = null} = {}) {
+  const tema = CATALOGO[clave];
+  if (!tema) return [html`<p>Tema desconocido: ${clave}</p>`];
 
   const fuente = tema.fuentePrincipal;
-  // `todo` reúne el archivo principal con los dos de desglose SIN filtrar por
-  // encuesta, porque los indicadores secundarios de un tema pueden venir de
-  // otra (por ejemplo, un tema de ENIGH que contrasta con una cifra del
-  // Censo). Filtrar por la fuente principal aquí dejaba a la sección de
-  // secundarios leyendo solo `datos` —el archivo principal, que no trae las
-  // columnas de dominio ni de decil—, y por eso su panel nunca ofrecía esos
-  // dos filtros aunque los datos existieran.
   const todo = datos.concat(datosTipoDisc ?? [], datosDecil ?? []);
   const datosFuente = todo.filter((d) => d.encuesta === fuente);
   const principales = datosFuente.filter((d) => d.indicador === tema.indicadorPrincipal);
+  const titulos = titulosDeSecciones(clave);
+  let n = 0;
 
   // --- Sección 1: el indicador principal, con sus KPIs -------------------
-  const seccionPrincipal = seccion({
-    titulo: null,
+  const seccionPrincipal = seccionConPanel({
+    numero: numero(n++),
+    titulo: titulos[0],
     datos: principales,
     fuente,
     conMapa: Boolean(geoEntidades),
@@ -245,9 +293,8 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
         decil: v.decil,
       });
 
-      // Las tarjetas resumen SIEMPRE una sola edición. Mezclar años contaría
-      // a la misma población varias veces, así que al comparar ediciones se
-      // toma la más reciente y la tarjeta lo dice.
+      // Las tarjetas resumen SIEMPRE una sola edición: al comparar ediciones
+      // se toma la más reciente y la tarjeta lo dice.
       const anioKpi = v.anio === POR_SEPARADO ? anios.at(-1) : v.anio;
       const filasKpi = filas.filter((d) => String(d.anio) === String(anioKpi));
       const total = prepararSeries(filasKpi, {
@@ -264,7 +311,7 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
         tarjetas.push({
           etiqueta: s.serie,
           cifra: formatear(s.pct, tema.formato),
-          nota: `${s.casos.toLocaleString("es-MX")} casos · ${anioKpi}`,
+          nota: `${s.casos.toLocaleString("es-MX")} casos en muestra, ${anioKpi}`,
         });
       }
 
@@ -273,53 +320,43 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
         bloqueGrafica(filas, {
           comparacion: v.comparacion, geo, formato: tema.formato,
           titulo: tema.indicadorPrincipal,
+          subtitulo: notaSeleccion(v, anios),
           fuente: filas[0]?.fuente ?? "",
           explica: tema.explica,
           geoEntidades,
+          fuentesBloque: bloqueFuentes(fuentes, fuente, tema.fuentes),
         }),
       ];
     },
   });
 
-  // --- Sección 2: indicadores relacionados, con su propio panel ----------
-  // Una sección por BLOQUE de indicadores. Antes todos los secundarios caían
-  // en una sola llamada "Indicadores relacionados", y en las páginas con diez
-  // o catorce quedaban revueltos: las cinco fuentes de ingreso mezcladas con
-  // sus montos y con las becas, los siete niveles educativos entre el
-  // alfabetismo y la asistencia escolar.
-  //
-  // `tema.bloques` agrupa por familia y le da a cada una su encabezado y su
-  // propio panel de filtros, igual que ya hacía Territorio. Un tema que no
-  // declare bloques sigue con la sección única de siempre.
+  // --- Secciones de indicadores relacionados, una por bloque -------------
   const construirSeccion = (titulo, lista) => {
     const datosB = lista.flatMap((sec) =>
       todo.filter((d) => d.encuesta === sec.encuesta &&
                          d.indicador === sec.indicador));
     if (!datosB.length) return null;
 
-    return seccion({
+    return seccionConPanel({
+      numero: numero(n++),
       titulo,
       datos: datosB,
-      // El panel se rige por la fuente menos permisiva de las involucradas,
-      // para no ofrecer un filtro que alguna de las gráficas no pueda
-      // cumplir.
+      // El panel se rige por la fuente menos permisiva de las involucradas.
       fuente: lista[0]?.encuesta ?? fuente,
       conMapa: Boolean(geoEntidades),
       construir: ({v}) => {
         const tarjetas = [];
+        const aniosB = [...new Set(datosB.map((d) => String(d.anio)))].sort();
         for (const sec of lista) {
           const fsec = todo.filter(
             (d) => d.encuesta === sec.encuesta && d.indicador === sec.indicador
           );
           const compsOk = FUENTES[sec.encuesta]?.comparaciones ?? [];
-          // Si la comparación activa no aplica a la fuente del secundario (el
-          // caso de ENDIREH con los pares que incluyen hombres), se omite en
-          // vez de dibujar una gráfica vacía.
+          // Si la comparación activa no aplica a la fuente del secundario, se
+          // omite en vez de dibujar una gráfica vacía.
           if (!compsOk.includes(v.comparacion)) continue;
 
-          // Cada indicador resuelve su propia geometría con SUS años: es lo
-          // que evita que un indicador de un solo año (Censo) quede partido
-          // en una columna vacía por comparar ediciones que no tiene.
+          // Cada indicador resuelve su propia geometría con SUS años.
           const aniosSec = [...new Set(fsec.map((d) => String(d.anio)))].sort();
           const geoSec = geometria(v, {aniosDisponibles: aniosSec});
 
@@ -330,29 +367,23 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
           });
           if (!ffil.length) continue;
 
-          tarjetas.push(bloqueGrafica(ffil, {
+          tarjetas.push(html`<div class="bloque-indicador">${bloqueGrafica(ffil, {
             comparacion: v.comparacion, geo: geoSec,
             formato: sec.formato ?? "pct",
             titulo: sec.indicador,
+            subtitulo: [sec.nota ? String(sec.nota).replace(/\s+/g, " ").trim() : "", notaSeleccion(v, aniosSec)].filter(Boolean).join(" "),
             fuente: ffil[0]?.fuente ?? "",
             explica: sec.explica,
             geoEntidades,
-          }));
+            fuentesBloque: bloqueFuentes(fuentes, sec.encuesta, sec.fuentes ?? tema.fuentes),
+          })}</div>`);
         }
         if (!tarjetas.length) {
-          return [html`<p class="nota-indicador">Ningún indicador de esta
+          return [html`<p class="aviso-vacio">Ningún indicador de esta
             sección admite esta combinación de filtros.</p>`];
         }
         // Rejilla de dos columnas, con la primera gráfica a ancho completo
-        // cuando el total es impar. Así nunca queda una tarjeta suelta
-        // ocupando media fila:
-        //
-        //   1 -> 1              4 -> 2 + 2
-        //   2 -> 2              5 -> 1 + 2 + 2
-        //   3 -> 1 + 2
-        //
-        // El impar se resuelve promoviendo la primera, que es la más
-        // importante de la sección, en vez de dejar un hueco al final.
+        // cuando el total es impar: 1 → 1; 3 → 1 + 2; 5 → 1 + 2 + 2.
         if (tarjetas.length === 1) {
           return [html`<div class="grid">${tarjetas}</div>`];
         }
@@ -370,19 +401,11 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
 
   const seccionesSecundarias = tema.bloques
     ? tema.bloques.map((b) => construirSeccion(b.titulo, b.indicadores))
-    : [construirSeccion("Indicadores relacionados", tema.secundarios ?? [])];
+    : tema.secundarios?.length
+      ? [construirSeccion("Indicadores relacionados", tema.secundarios)]
+      : [];
 
-  // --- Sección de ranking, con su propio panel ---------------------------
-  // Para temas con MUCHAS categorías de pocos datos cada una (los treinta
-  // agresores de la ENDIREH): en vez de treinta gráficas de dos barras, una
-  // por grupo de indicadores, con barras horizontales ordenadas por brecha.
-  // Un tema la activa declarando `tema.ranking`; los demás no pagan nada.
-  //
-  // Los grupos se muestran TODOS, apilados a ancho completo, sin selector:
-  // son tres, tienen distinto número de filas (13, 8 y 9 agresores) y la
-  // gracia está en compararlos de un vistazo. Un selector obligaría a
-  // recordar la gráfica anterior para contrastarla con la siguiente, y a
-  // ancho completo las etiquetas —que son frases— caben sin cortarse.
+  // --- Ranking: muchas categorías de pocos datos cada una -----------------
   const seccionRanking = tema.ranking ? (() => {
     const grupos = tema.ranking.grupos ?? [];
     const indicadoresRanking = grupos.flatMap((g) => g.indicadores);
@@ -391,14 +414,14 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
              indicadoresRanking.includes(d.indicador));
     if (!datosRank.length) return null;
 
-    return seccion({
+    return seccionConPanel({
+      numero: numero(n++),
       titulo: tema.ranking.titulo ?? "Ranking",
       datos: datosRank,
       fuente: tema.ranking.encuesta ?? fuente,
-      // El ranking ya usa el eje vertical para las categorías: desplegar
-      // además año o edad como facetas lo partiría en rejillas ilegibles.
+      // El ranking ya usa el eje vertical para las categorías.
       conDecil: false,
-      construir: ({v}) => {
+      construir: ({v, anios}) => {
         const tarjetas = [];
         for (const grupo of grupos) {
           const fdat = filtrar(
@@ -408,9 +431,6 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
             });
           if (!fdat.length) continue;
 
-          // `dim: "indicador"` en vez de una columna de dimensión propia:
-          // cada agresor es un indicador distinto en el CSV, y la etiqueta
-          // legible se recorta del nombre completo del indicador.
           const series = prepararSeries(fdat, {
             comparacion: v.comparacion, dim: "indicador",
             formato: tema.formato ?? "pct",
@@ -418,41 +438,35 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
             ? d.indicador.replace(grupo.recorta, "").replace(/ en los últimos 12 meses$/, "")
             : d.indicador}));
 
-          tarjetas.push(html`<div class="card">
-            ${resize((width) => rankingComparado(series, {
-              dim: "indicador", dimLabel: grupo.dimLabel ?? "Agresor",
-              comparacion: v.comparacion, formato: tema.formato ?? "pct",
-              titulo: grupo.nombre, fuente: fdat[0]?.fuente ?? "",
-              limite: tema.ranking.limite ?? 20, width,
-            }))}
-            ${avisoMuestra(series)}
+          tarjetas.push(html`<div class="bloque-indicador">
+            ${conDescarga(figura({titulo: grupo.nombre, subtitulo: notaSeleccion(v, anios),
+                pie: `${fdat[0]?.fuente ?? "INEGI"}: cada barra es la proporción dentro de su grupo, ordenada por la brecha entre las dos series.`}, [
+              resize((width) => rankingComparado(series, {
+                dim: "indicador", dimLabel: grupo.dimLabel ?? "Agresor",
+                comparacion: v.comparacion, formato: tema.formato ?? "pct",
+                titulo: "", fuente: "",
+                limite: tema.ranking.limite ?? 20, width,
+              })),
+              avisoMuestra(series),
+            ]))}
             ${explicacion(grupo.explica ?? tema.ranking.explica)}
+            ${bloqueFuentes(fuentes, tema.ranking.encuesta ?? fuente, tema.fuentes)}
             ${tablaDatos(series, {dim: "indicador",
                                   dimLabel: grupo.dimLabel ?? "Agresor",
                                   formato: tema.formato ?? "pct"})}
           </div>`);
         }
         if (!tarjetas.length) {
-          return [html`<p class="nota-indicador">Sin datos para esta
-            combinación de filtros.</p>`];
+          return [html`<p class="aviso-vacio">Sin datos para esta combinación de filtros.</p>`];
         }
-        // Uno debajo de otro a ancho completo, no en rejilla de dos: los
-        // grupos tienen distinto número de filas y en dos columnas la más
-        // corta quedaría con un hueco al lado de la más larga.
+        // Uno debajo de otro a ancho completo: los grupos tienen distinto
+        // número de filas y en dos columnas quedaría un hueco.
         return tarjetas.map((t) => html`<div class="grid">${t}</div>`);
       },
     });
   })() : null;
 
-  // --- Sección de cruce, con su propio panel -----------------------------
-  // Matriz de dos dimensiones categóricas donde el color es la BRECHA entre
-  // las dos series (agresor × tipo de violencia). Responde una pregunta que
-  // ni el ranking ni los ámbitos contestan: no solo quién agrede más, sino
-  // QUÉ TIPO de violencia ejerce cada quien.
-  //
-  // Se arma desde indicadores cuyo nombre codifica las dos dimensiones, así
-  // que el tema declara cómo extraerlas (`fila` y `col` reciben el nombre
-  // del indicador y devuelven la etiqueta de cada eje).
+  // --- Cruce: matriz de dos dimensiones donde el color es la brecha -------
   const seccionCruce = tema.cruce ? (() => {
     const grupos = tema.cruce.grupos ?? [];
     const todosInd = grupos.flatMap((g) => g.indicadores ?? []);
@@ -461,14 +475,13 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
              todosInd.includes(d.indicador));
     if (!datosCruce.length) return null;
 
-    return seccion({
+    return seccionConPanel({
+      numero: numero(n++),
       titulo: tema.cruce.titulo ?? "Cruce",
       datos: datosCruce,
       fuente: tema.cruce.encuesta ?? fuente,
-      // La matriz ya ocupa sus dos ejes con las dimensiones del cruce: no
-      // queda eje libre para facetar por decil.
       conDecil: false,
-      construir: ({v}) => {
+      construir: ({v, anios}) => {
         const comp = COMPARACION_POR_CLAVE[v.comparacion];
         const series = comp?.series ?? [];
         const tarjetas = [];
@@ -485,7 +498,6 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
             comparacion: v.comparacion, dim: "indicador", formato: "pct",
           });
 
-          // Una celda por (fila, columna) con las dos series enfrentadas.
           const celdas = new Map();
           for (const d of preparadas) {
             const fila = grupo.fila(d.indicador);
@@ -502,36 +514,43 @@ export function dashboardTema(clave, datos, {geoEntidades = null,
           }
           const lista = [...celdas.values()].map((c) => ({
             ...c,
-            // Sin las dos series no hay brecha que calcular: la celda queda
-            // en blanco en vez de inventar un 1.
+            // Sin las dos series no hay brecha que calcular.
             razon: (c.a > 0 && c.b > 0) ? c.a / c.b : NaN,
           }));
           if (!lista.length) continue;
 
-          tarjetas.push(html`<div class="card">
-            ${resize((width) => heatmapBrecha(lista, {
-              titulo: grupo.nombre,
-              subtitulo: grupo.subtitulo ?? "",
-              fuente: fdat[0]?.fuente ?? "",
-              filaLabel: grupo.filaLabel ?? "Agresor",
-              colLabel: grupo.colLabel ?? "Tipo de violencia",
-              width,
-            }))}
+          tarjetas.push(html`<div class="bloque-indicador">
+            ${conDescarga(figura({titulo: grupo.nombre,
+                subtitulo: [grupo.subtitulo ?? "", notaSeleccion(v, anios)].filter(Boolean).join(" "),
+                pie: `${fdat[0]?.fuente ?? "INEGI"}: cada celda es la razón entre las dos series; más de 1 es más frecuente en la primera.`}, [
+              resize((width) => heatmapBrecha(lista, {
+                titulo: "", subtitulo: "", fuente: "",
+                filaLabel: grupo.filaLabel ?? "Agresor",
+                colLabel: grupo.colLabel ?? "Tipo de violencia",
+                width,
+              })),
+            ]))}
             ${explicacion(grupo.explica ?? tema.cruce.explica)}
+            ${bloqueFuentes(fuentes, tema.cruce.encuesta ?? fuente, tema.fuentes)}
           </div>`);
         }
 
         if (!tarjetas.length) {
-          return [html`<p class="nota-indicador">Sin datos para esta
-            combinación de filtros.</p>`];
+          return [html`<p class="aviso-vacio">Sin datos para esta combinación de filtros.</p>`];
         }
         return tarjetas.map((t) => html`<div class="grid">${t}</div>`);
       },
     });
   })() : null;
 
-  return html`<div class="tablero-tema">
-    <p class="entrada-tema">${tema.entrada}</p>
-    ${[seccionPrincipal, ...seccionesSecundarias, seccionRanking, seccionCruce].filter(Boolean)}
-  </div>`;
+  return [seccionPrincipal, ...seccionesSecundarias, seccionRanking, seccionCruce]
+    .map((s) => s ?? document.createDocumentFragment());
+}
+
+// Compatibilidad: la página entera en un solo nodo, para quien no use las
+// anclas de índice.
+export function dashboardTema(clave, datos, opciones = {}) {
+  const tema = CATALOGO[clave];
+  if (!tema) return html`<p>Tema desconocido: ${clave}</p>`;
+  return html`<div class="tablero-tema">${seccionesTema(clave, datos, opciones)}</div>`;
 }

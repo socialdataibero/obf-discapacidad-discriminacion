@@ -15,6 +15,8 @@ src/data/raw/
 # siguen escribiendo en local porque son la fuente de las particiones y lo
 # que conviene abrir para un análisis que cruce temas.
 !src/data/inpc.csv
+!src/data/fuentes.csv
+!src/data/verificaciones.csv
 # Las particiones por tema y por encuesta: son lo que cada página carga en
 # realidad, y sin ellas el sitio queda sin datos aunque los archivos
 # completos estén versionados.

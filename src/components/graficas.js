@@ -14,7 +14,7 @@
 
 import * as Plot from "npm:@observablehq/plot";
 import {html} from "npm:htl";
-import {COMPARACION_POR_CLAVE, escalaColor, ROJO, ORDEN_EDAD} from "./comparacion.js";
+import {COMPARACION_POR_CLAVE, escalaColor, ROJO, GRIS, ORDEN_EDAD, alCambiarModo} from "./comparacion.js";
 import {MIN_CASOS} from "./agregar.js";
 
 // Envuelve una gráfica para la animación de entrada y el escalonado de barras
@@ -100,6 +100,12 @@ function ejeValor(formato) {
             tickFormat: (d) => d.toLocaleString("es-MX")};
   }
   return {label: "%", grid: true, tickFormat: (d) => `${d}%`};
+}
+
+// Las etiquetas de faceta son categorías, no cantidades: un año tipado como
+// número salía como «2,020» con el separador de miles de es-MX.
+function fmtCategoria(d) {
+  return String(d);
 }
 
 // Etiqueta directa al final de la barra. Marca con asterisco las celdas
@@ -206,7 +212,7 @@ export function barrasComparadas(datos, {dim = null, dimLabel = "", comparacion,
     : {x: "serie"};
 
   const marcas = [
-    Plot.ruleY([0], {stroke: "#e2e8f0"}),
+    Plot.ruleY([0], {stroke: GRIS.regla}),
     Plot.barY(datos, {
       ...posicion, y: "pct", fill: "serie",
       // Hueco de superficie entre barras vecinas: es lo que deja leerlas
@@ -228,7 +234,7 @@ export function barrasComparadas(datos, {dim = null, dimLabel = "", comparacion,
     // nada, que es más honesto que la trama sola.
     Plot.ruleY(datos.filter((d) => d.ic), {
       ...posicion, y1: (d) => d.ic.lo, y2: (d) => d.ic.hi,
-      stroke: "#1D1D1B", strokeWidth: 1.4, strokeOpacity: 0.75,
+      stroke: GRIS.tinta, strokeWidth: 1.4, strokeOpacity: 0.75,
     }),
     // Contorno bajo el puntero: Plot.pointerX porque `x` (la serie) es SIEMPRE
     // la dimensión categórica que separa una barra de otra, sin importar si
@@ -236,7 +242,7 @@ export function barrasComparadas(datos, {dim = null, dimLabel = "", comparacion,
     // eje fijo) empareja por distancia a la punta de la barra y puede
     // resaltar la barra vecina en vez de la que está bajo el cursor.
     Plot.barY(datos, Plot.pointerX({
-      ...posicion, y: "pct", fill: "none", stroke: "#1D1D1B", strokeWidth: 1.8,
+      ...posicion, y: "pct", fill: "none", stroke: GRIS.tinta, strokeWidth: 1.8,
       insetLeft: 1, insetRight: 1, pointerEvents: "none",
       maxRadius: Infinity,
     })),
@@ -283,9 +289,9 @@ export function barrasComparadas(datos, {dim = null, dimLabel = "", comparacion,
       : {label: dimLabel || null,
          ...(dominioDim ? {domain: dominioDim} : {})},
     ...(agrupaPorDim
-      ? {fx: {label: dimLabel || null,
+      ? {fx: {label: dimLabel || null, tickFormat: fmtCategoria,
               ...(dominioDim ? {domain: dominioDim} : {})}}
-      : facetaCol ? {fx: {label: null}} : {}),
+      : facetaCol ? {fx: {label: null, tickFormat: fmtCategoria}} : {}),
     ...(facetaFila ? {fy: {label: null, ...(dominioFila ? {domain: dominioFila} : {})}} : {}),
     y: {...ejeValor(formato), domain: [0, techo]},
     color,
@@ -315,7 +321,7 @@ export function serieTemporal(datos, {comparacion, titulo = "", subtitulo = "",
     y: ejeValor(formato),
     color,
     marks: [
-      Plot.ruleY([0], {stroke: "#e2e8f0"}),
+      Plot.ruleY([0], {stroke: GRIS.regla}),
       Plot.lineY(datos, {
         x: "anio", y: "pct", stroke: "serie", strokeWidth: 2, marker: "circle",
         channels: {"Grupo": (d) => d.serie,
@@ -390,7 +396,7 @@ export function rankingComparado(datos, {dim, dimLabel = "", comparacion,
     fy: {label: null, domain: categorias},
     color,
     marks: [
-      Plot.ruleX([0], {stroke: "#e2e8f0"}),
+      Plot.ruleX([0], {stroke: GRIS.regla}),
       Plot.barX(orden, {
         x: "pct", y: "serie", fy: dim, fill: "serie",
         insetTop: 1, insetBottom: 1,
@@ -416,7 +422,7 @@ export function rankingComparado(datos, {dim, dimLabel = "", comparacion,
       // cuando dos barras difieren mucho en longitud.
       Plot.barX(orden, Plot.pointerY({
         x: "pct", y: "serie", fy: dim, fill: "none",
-        stroke: "#1D1D1B", strokeWidth: 1.8,
+        stroke: GRIS.tinta, strokeWidth: 1.8,
         insetTop: 1, insetBottom: 1, pointerEvents: "none",
         maxRadius: Infinity,
       })),
@@ -443,7 +449,7 @@ export function rankingEntidades(datos, {titulo = "", subtitulo = "",
     x: {...ejeValor(formato), label: null},
     y: {label: null, domain: orden.map((d) => d.entidad)},
     marks: [
-      Plot.ruleX([0], {stroke: "#e2e8f0"}),
+      Plot.ruleX([0], {stroke: GRIS.regla}),
       Plot.barX(orden, {
         x: "pct", y: "entidad", fill: ROJO, fillOpacity: 0.85,
         // Extremo redondeado del lado del dato.
@@ -468,7 +474,7 @@ export function rankingEntidades(datos, {titulo = "", subtitulo = "",
       // punta de la barra y puede resaltar la fila equivocada cuando hay
       // barras muy distintas en longitud.
       Plot.barX(orden, Plot.pointerY({
-        x: "pct", y: "entidad", fill: "none", stroke: "#1D1D1B", strokeWidth: 1.8,
+        x: "pct", y: "entidad", fill: "none", stroke: GRIS.tinta, strokeWidth: 1.8,
         insetTop: 1, insetBottom: 1, pointerEvents: "none",
         maxRadius: Infinity,
       })),
@@ -509,6 +515,42 @@ export function kpis(tarjetas) {
       ${t.nota ? html`<span class="kpi-nota" title=${t.nota}>${t.nota}</span>` : ""}
     </div>`)}
   </div>`;
+}
+
+// --- Anatomía de una figura -------------------------------------------------
+// Título en rojo, subtítulo que dice qué selección se está viendo, la gráfica
+// y un pie de una frase. Plot ya NO escribe título ni caption: los pone esta
+// función, que es lo que leen el botón de descarga (h3, .grafica-sub,
+// figcaption) y el CSS del tablero.
+export function figura({titulo = "", subtitulo = "", pie = ""}, hijos = []) {
+  return html`<figure class="grafica-tablero">
+    ${titulo ? html`<h3>${titulo}</h3>` : ""}
+    ${subtitulo ? html`<p class="grafica-sub">${subtitulo}</p>` : ""}
+    ${hijos}
+    ${pie ? html`<figcaption>${pie}</figcaption>` : ""}
+  </figure>`;
+}
+
+// Cabecera de sección con número y título. El título es EL MISMO texto que el
+// ancla del índice de la página: el TOC se arma en el build estático y este
+// encabezado lo pinta el JS, así que divergen solos si se escriben aparte.
+export function seccion({numero, titulo, entrada}) {
+  return html`<header class="seccion-cabeza">
+    <span class="kicker"><span class="kicker-num">${numero}</span> ${titulo}</span>
+    ${entrada ? html`<p class="seccion-entrada">${entrada}</p>` : ""}
+  </header>`;
+}
+
+// Repinta las gráficas al cambiar de tema: son SVG ya pintado y Plot escribe
+// los colores dentro, así que ninguna regla CSS las alcanza. Cada panel de
+// filtros vuelve a emitir su evento `input`, que es lo que ya dispara el
+// redibujo normal.
+if (typeof document !== "undefined") {
+  alCambiarModo(() => {
+    for (const panel of document.querySelectorAll(".panel-filtros")) {
+      panel.dispatchEvent(new Event("input", {bubbles: true}));
+    }
+  });
 }
 
 // --- Tabla de respaldo ------------------------------------------------------
@@ -709,7 +751,7 @@ export function heatmapEdadAnio(datos, {comparacion, titulo = "",
         fill: (d) => {
           const [lo, hi] = dominio;
           const t = hi > lo ? ((d.pct ?? 0) - lo) / (hi - lo) : 0;
-          return t > 0.6 ? "#fff" : "#1D1D1B";
+          return t > 0.6 ? "var(--theme-background, #fff)" : GRIS.tinta;
         },
       }),
       // Ambos ejes (año, rango de edad) son categóricos: Plot.pointer a
@@ -717,7 +759,7 @@ export function heatmapEdadAnio(datos, {comparacion, titulo = "",
       // de la skill observableframework — heatmaps son la excepción).
       Plot.cell(datos, Plot.pointer({
         x: (d) => String(d.anio), y: "rango_edad", fx: "serie",
-        fill: "none", stroke: "#1D1D1B", strokeWidth: 2, inset: 1,
+        fill: "none", stroke: GRIS.tinta, strokeWidth: 2, inset: 1,
         pointerEvents: "none", maxRadius: Infinity,
       })),
     ],
@@ -829,7 +871,7 @@ export function barrasPorEntidad(datos, {comparacion, titulo = "",
     y: {...ejeValor(formato), domain: [0, techo]},
     color,
     marks: [
-      Plot.ruleY([0], {stroke: "#e2e8f0"}),
+      Plot.ruleY([0], {stroke: GRIS.regla}),
       Plot.barY(datos, {
         fx: "entidad", x: "serie", y: "pct", fill: "serie",
         insetLeft: 0.5, insetRight: 0.5,
@@ -850,7 +892,7 @@ export function barrasPorEntidad(datos, {comparacion, titulo = "",
       // cruzar la banda de una entidad vecina cuando las barras son cortas.
       Plot.barY(datos, Plot.pointerX({
         fx: "entidad", x: "serie", y: "pct", fill: "none",
-        stroke: "#1D1D1B", strokeWidth: 1.8,
+        stroke: GRIS.tinta, strokeWidth: 1.8,
         insetLeft: 0.5, insetRight: 0.5, pointerEvents: "none",
         maxRadius: Infinity,
       })),
@@ -1021,7 +1063,7 @@ export function heatmapEntidades(celdas, {titulo = "", fuente = "",
       // Ambos ejes son categóricos (sub, entidad): Plot.pointer a secas.
       Plot.cell(celdas, Plot.pointer({
         ...(jerarquia ? {fx: "grupo"} : {}),
-        x: "sub", y: "entidad", fill: "none", stroke: "#1D1D1B",
+        x: "sub", y: "entidad", fill: "none", stroke: GRIS.tinta,
         strokeWidth: 2, inset: 0.5, pointerEvents: "none", maxRadius: Infinity,
       })),
     ],

@@ -19,20 +19,69 @@
 // Validado con dataviz/scripts/validate_palette.js --pairs all, ambos modos.
 // El tono identifica el SEXO. La discapacidad se codifica con intensidad +
 // textura, nunca solo con color.
-export const COLOR_SEXO = {
+const SEXO_CLARO = {
   Mujeres: "#E8930C",  // naranja: evita el estereotipo rosa
   Hombres: "#2166AC",  // azul
 };
 
 // Versiones para modo oscuro (escalones propios, no un volteo automático:
 // el naranja claro y el rojo de marca se salen de la banda L 0.48-0.67).
-export const COLOR_SEXO_OSCURO = {
-  Mujeres: "#C97D08",
+const SEXO_OSCURO = {
+  Mujeres: "#E8A83A",
   Hombres: "#4A90D9",
 };
 
-// Rojo de marca del dashboard (kickers, bordes de acento, KPI destacado).
-export const ROJO = "#C4101B";
+// Objeto MUTABLE: `aplicarModo()` reescribe sus llaves en sitio. Un
+// `export const` reasignado no se propaga a quien ya lo importó, y estos
+// colores se leen en una docena de lugares de graficas.js.
+export const COLOR_SEXO = {...SEXO_CLARO};
+export const COLOR_SEXO_OSCURO = {...SEXO_OSCURO};
+
+// Rojo de marca del dashboard (kickers, títulos de figura, cifra destacada).
+// Sobre superficie oscura el rojo pleno queda en 3.2:1 y vibra, así que ahí
+// se usa el mismo escalón que el CSS (--brand-red en su bloque oscuro).
+const ROJO_CLARO = "#C4101B";
+const ROJO_OSCURO = "#E8474F";
+export let ROJO = ROJO_CLARO;
+
+// Tinta y trazo de las marcas que no llevan color de serie: el contorno bajo
+// el puntero, el bigote del intervalo y la regla del cero. En claro son casi
+// negro y gris claro; en oscuro se invierten, o desaparecen contra el fondo.
+const TINTA_CLARO = "#1D1D1B", TINTA_OSCURO = "#ECEBE8";
+const REGLA_CLARO = "#E2E8F0", REGLA_OSCURO = "#2E2E2B";
+export const GRIS = {tinta: TINTA_CLARO, regla: REGLA_CLARO};
+
+// Los cuatro grupos con su color efectivo, también mutable.
+const GRUPOS_CLARO = [
+  {clave: "M-CD", color: "#E8930C"}, {clave: "M-SD", color: "#F5C376"},
+  {clave: "H-CD", color: "#2166AC"}, {clave: "H-SD", color: "#8FB8DA"},
+];
+const GRUPOS_OSCURO = [
+  {clave: "M-CD", color: "#E8A83A"}, {clave: "M-SD", color: "#8A6520"},
+  {clave: "H-CD", color: "#4A90D9"}, {clave: "H-SD", color: "#2C5C8C"},
+];
+
+// Quien quiera repintar al cambiar de modo se suscribe aquí. Un Set y no un
+// evento del DOM porque los componentes no comparten un nodo común.
+const suscriptores = new Set();
+export function alCambiarModo(fn) {
+  suscriptores.add(fn);
+  return () => suscriptores.delete(fn);
+}
+
+export function aplicarModo(oscuro) {
+  const sexo = oscuro ? SEXO_OSCURO : SEXO_CLARO;
+  for (const k of Object.keys(COLOR_SEXO)) COLOR_SEXO[k] = sexo[k];
+  const grupos = oscuro ? GRUPOS_OSCURO : GRUPOS_CLARO;
+  for (const g of grupos) {
+    const destino = GRUPOS.find((x) => x.clave === g.clave);
+    if (destino) destino.color = g.color;
+  }
+  ROJO = oscuro ? ROJO_OSCURO : ROJO_CLARO;
+  GRIS.tinta = oscuro ? TINTA_OSCURO : TINTA_CLARO;
+  GRIS.regla = oscuro ? REGLA_OSCURO : REGLA_CLARO;
+  for (const fn of suscriptores) fn(oscuro);
+}
 
 // Orden ordinal de los rangos de edad. Vive aquí, en el módulo base sin
 // dependencias, porque lo necesitan tanto las gráficas como los filtros y
@@ -194,4 +243,12 @@ export function serieDe(fila, comparacion) {
   if (c.llaveSerie === "sexo") return fila.sexo;
   return `${fila.sexo === "Mujeres" ? "Mujeres" : "Hombres"} ${
     fila.disc === "Con discapacidad" ? "con" : "sin"} discapacidad`;
+}
+
+// Arranque: lee el tema que el script del `head` ya dejó en <html> y escucha
+// el evento del botón. Va al FINAL del módulo porque aplicarModo() toca
+// GRUPOS, que se declara más arriba.
+if (typeof document !== "undefined") {
+  aplicarModo(document.documentElement.getAttribute("data-tema") === "oscuro");
+  addEventListener("sdi:tema", (e) => aplicarModo(Boolean(e.detail?.oscuro)));
 }

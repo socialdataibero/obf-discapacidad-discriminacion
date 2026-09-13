@@ -50,7 +50,7 @@ const HUELLA = (s) => {
 };
 
 const fallos=[];
-for (const ruta of ["/panorama/panorama","/panorama/mapa","/analisis/niveles","/analisis/equidad","/analisis/distribucion","/analisis/bajo","/analisis/ia"]) {
+for (const ruta of ["/encuestas/censo/numeralia-censo","/encuestas/censo/trabajo-censo","/encuestas/censo/educacion-censo","/encuestas/enigh/trabajo","/encuestas/enigh/educacion-enigh","/encuestas/enigh/hogar","/encuestas/enigh/ingreso","/encuestas/enigh/gastos","/encuestas/enigh/tecnologia","/encuestas/endireh/autonomia","/encuestas/endireh/agresor","/encuestas/endutih/uso-digital","/encuestas/endutih/trabajo-digital","/encuestas/endutih/autonomia-digital","/encuestas/enadis/discriminacion","/encuestas/enadis/educacion","/encuestas/enadis/trabajo-enadis"]) {
   await pg.goto(`http://127.0.0.1:8838${ruta}`,{waitUntil:"networkidle"});
   await pg.waitForTimeout(5000);
   const secs = await pg.$$("section.seccion-tablero");

@@ -1,0 +1,7 @@
+clave,encuesta,anio,indicador,grupo,valor_oficial,unidad,fuente_id,consultado,nota
+ENDIREH-2021-violencia-total,endireh,2021,Violencia total en los últimos 12 meses,Total,42.8,%,R-ENDIREH-2021-EJE,2026-09-13,"lámina «Prevalencia de violencia en los últimos 12 meses», total nacional"
+ENDIREH-2021-violencia-psicologica,endireh,2021,Violencia psicológica en los últimos 12 meses,Total,29.4,%,R-ENDIREH-2021-EJE,2026-09-13,"misma lámina, desglose por tipo"
+ENDIREH-2021-violencia-fisica,endireh,2021,Violencia física en los últimos 12 meses,Total,10.2,%,R-ENDIREH-2021-EJE,2026-09-13,"misma lámina, desglose por tipo"
+ENDIREH-2021-violencia-sexual,endireh,2021,Violencia sexual en los últimos 12 meses,Total,23.3,%,R-ENDIREH-2021-EJE,2026-09-13,"misma lámina, desglose por tipo"
+ENDIREH-2021-violencia-economica,endireh,2021,Violencia económica o patrimonial en los últimos 12 meses,Total,16.2,%,R-ENDIREH-2021-EJE,2026-09-13,"la cifra oficial agrupa violencia económica, patrimonial y discriminación; el tablero no incluye discriminación"
+ENDIREH-2021-prevalencia-discapacidad,endireh,2021,__prevalencia_discapacidad__,Total,11.9,%,R-ENDIREH-2021-EJE,2026-09-13,"lámina «Distribución de las mujeres de 15 años y más por condición de discapacidad o limitación»: 6,019,082 mujeres con discapacidad"

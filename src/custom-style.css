@@ -3534,7 +3534,9 @@ input:focus-visible,
   margin: 0.2rem 0 0;
   font-size: 0.78rem;
   line-height: 1.45;
-  color: #5c5c5c;
+  /* Token del tema y no un gris fijo: #5c5c5c queda en 2.49:1 sobre la
+     superficie oscura, por debajo del mínimo de WCAG para texto pequeño. */
+  color: var(--text-muted);
 }
 
 /* --- Aviso de muestra insuficiente: pegado a la gráfica, no al pie --- */
@@ -3731,4 +3733,53 @@ input:focus-visible,
    necesitan las 32 filas completas. */
 .tablero-tema .grid-cols-2 .matriz-alta .grafica-anim svg {
   max-height: none;
+}
+
+/* --- Figura del tablero --------------------------------------------------- */
+/* Misma tarjeta que las figuras del Observatorio PISA: costado sutil, título
+   en rojo de marca, subtítulo con la selección vigente y pie de una frase.
+   Se declara aparte de `figure[class^="grafica-"]` porque aquí la clase es
+   una sola y no una familia que crezca con cada función de la librería. */
+.grafica-tablero {
+  margin: 1.1rem 0 0.6rem;
+  padding: 0.9rem 1rem 0.7rem;
+  border: 1px solid var(--tablero-borde);
+  border-left: 4px solid var(--tablero-borde);
+  border-radius: 10px;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  box-shadow: var(--sombra-1);
+  overflow-x: auto;
+}
+#observablehq-main .grafica-tablero > h3 {
+  margin: 0 0 0.15rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--brand-red);
+}
+.grafica-tablero > .grafica-sub {
+  margin: 0 0 0.5rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+.grafica-tablero > figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+/* Plot escribe su propio <figure> dentro; el de fuera ya pone el marco. */
+.grafica-tablero figure {
+  margin: 0;
+}
+/* Cada indicador secundario es una columna de la rejilla: figura, explicación,
+   fuentes y tabla van juntos y no se parten entre columnas. */
+.bloque-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.bloque-indicador .grafica-tablero {
+  margin-top: 0;
 }
