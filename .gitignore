@@ -34,3 +34,11 @@ reportes/
 
 # Worktrees de desarrollo aislado (superpowers:using-git-worktrees).
 .worktrees/
+
+# Cuadernos y salidas de un análisis en curso (Transporte): no forman parte del sitio.
+src/data/dataloader/*.ipynb
+src/data/dataloader/*.ipynb.bak
+src/data/dataloader/*.quarto_ipynb
+src/data/dataloader/*.qmd
+src/data/dataloader/*.html
+src/data/dataloader/*.pdf

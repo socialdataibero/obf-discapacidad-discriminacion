@@ -6,7 +6,12 @@
     "build": "observable build",
     "dev": "observable preview",
     "deploy": "observable deploy",
-    "observable": "observable"
+    "observable": "observable",
+    "verificar:render": "node scripts/verificar_render.mjs",
+    "verificar:filtros": "node scripts/verificar_filtros.mjs",
+    "verificar:a11y": "node scripts/verificar_a11y.mjs",
+    "verificar:paleta": "node scripts/verificar_paleta.mjs",
+    "verificar:todo": "npm run build && npm run verificar:render && npm run verificar:filtros && npm run verificar:a11y && npm run verificar:paleta"
   },
   "dependencies": {
     "@observablehq/framework": "^1.13.4",
@@ -14,6 +19,8 @@
     "d3-time-format": "^4.1.0"
   },
   "devDependencies": {
+    "axe-core": "^4.13.0",
+    "playwright-core": "^1.63.0",
     "rimraf": "^5.0.5"
   },
   "engines": {

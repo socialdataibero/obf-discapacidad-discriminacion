@@ -1,12 +1,17 @@
+---
+title: Mujeres con discapacidad en México
+toc: false
+---
+
 <div class="book-hero">
   <div class="book-hero-content">
-    <span class="book-hero-eyebrow">Tablero de datos — Social Data Ibero</span>
+    <span class="book-hero-eyebrow">Tablero de datos de Social Data Ibero</span>
     <h1 class="book-hero-title">Mujeres con discapacidad en México</h1>
     <p class="book-hero-subtitle">Qué tan distinta es su vida de la de las mujeres sin discapacidad, y de la de los hombres con discapacidad</p>
-    <p class="book-hero-abstract">Trabajo, ingreso, educación, violencia, gasto y transporte, medidos sobre los microdatos del INEGI y siempre comparando cuatro grupos, porque la desigualdad de género y la de discapacidad no se suman: se multiplican. Cada cifra se puede filtrar por año, entidad, edad, dominio de dificultad y decil de ingreso.</p>
+    <p class="book-hero-abstract">Trabajo, ingreso, educación, violencia, gasto y conectividad, medidos sobre los microdatos del INEGI y siempre comparando cuatro grupos, porque la desigualdad de género y la de discapacidad no se suman: se multiplican. Cinco fuentes (Censo 2020, ENIGH, ENDIREH, ENDUTIH y ENADIS), cada una en sus propias páginas porque una cifra solo es comparable con otra de la misma encuesta. Cada indicador se puede filtrar por edición, entidad, rango de edad, dominio de dificultad y decil de ingreso, trae su intervalo de confianza y lleva debajo la fuente contra la que se comprobó.</p>
     <div class="book-hero-ctas">
       <a class="book-cta book-cta-primary" href="./encuestas/enigh/trabajo">Empezar por Trabajo e ingreso</a>
-      <a class="book-cta" href="./metodologia/fuentes">Ver las fuentes →</a>
+      <a class="book-cta" href="./metodologia/fuentes">Ver las fuentes</a>
     </div>
   </div>
 
@@ -42,29 +47,35 @@
   </g>
   </svg>
   <div class="book-cover-text">
-  <img class="book-cover-logo" src="./images/social_data_blanco.svg" alt="Social Data Ibero">
   <span class="book-cover-eyebrow">Social Data Ibero</span>
   <span class="book-cover-title">Mujeres con discapacidad en México</span>
   <span class="book-cover-subtitle">La desigualdad de género y la de discapacidad no se suman: se multiplican</span>
 </div>
-  <span class="book-cover-year">MMXXVI · 2026</span>
+  <span class="book-cover-year">2026</span>
+  <img class="book-cover-logo" src="./images/social_data_blanco.svg" alt="Social Data Ibero">
 </div>
 </div>
 </div>
 
+<div class="instituciones-fila instituciones-fila--hero">
+  <span class="instituciones-eyebrow">Un proyecto de</span>
+  <a class="instituciones-chip instituciones-chip--ibero" href="https://ibero.mx" target="_blank" rel="noopener"><img src="./images/ibero/ibero-logo-color.webp" alt="Universidad Iberoamericana Ciudad de México"></a>
+  <a class="instituciones-chip instituciones-chip--sdie" href="https://socialdata.ibero.mx" target="_blank" rel="noopener"><img src="./images/social_data_original.svg" alt="Social Data Ibero"></a>
+</div>
+
 <section class="book-meta-grid" aria-label="Información editorial">
   <div class="book-meta-field book-meta-field--wide">
-    <span class="book-meta-label">Autores</span>
+    <span class="book-meta-label">Equipo</span>
     <ul class="book-authors">
-      <li>Mtra. Andrea Moctezuma Mendoza <a href="https://orcid.org/0000-0001-7181-3699" target="_blank" rel="noopener" aria-label="ORCID de Andrea Moctezuma Mendoza"><img class="orcid-icon" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt=""></a></li>
+      <li>Andrea Moctezuma Mendoza <a href="https://orcid.org/0000-0001-7181-3699" target="_blank" rel="noopener" aria-label="ORCID de Andrea Moctezuma Mendoza"><img class="orcid-icon" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt=""></a></li>
       <li>Misael Saúl Avila López <a href="https://orcid.org/0009-0003-9606-354X" target="_blank" rel="noopener" aria-label="ORCID de Misael Saúl Avila López"><img class="orcid-icon" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt=""></a></li>
-      <li>Dr. Wilfrido Gómez Arias <a href="https://orcid.org/0009-0002-2406-8555" target="_blank" rel="noopener" aria-label="ORCID de Wilfrido Gómez Arias"><img class="orcid-icon" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt=""></a> <a href="mailto:wilfrido.gomez@ibero.mx" aria-label="Correo de Wilfrido Gómez Arias (autor de correspondencia)"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><polyline points="22,7 12,14 2,7"/></svg></a></li>
+      <li>Wilfrido A. Gómez-Arias <a href="https://orcid.org/0009-0002-2406-8555" target="_blank" rel="noopener" aria-label="ORCID de Wilfrido A. Gómez-Arias"><img class="orcid-icon" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt=""></a> <a href="mailto:wilfrido.gomez@ibero.mx" aria-label="Correo de Wilfrido A. Gómez-Arias (autor de correspondencia)"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><polyline points="22,7 12,14 2,7"/></svg></a></li>
     </ul>
   </div>
   <div class="book-meta-field">
     <span class="book-meta-label">Afiliación</span>
     <span class="book-meta-value">Social Data Ibero</span>
-    <span class="book-meta-sub">Universidad Iberoamericana — Ciudad de México</span>
+    <span class="book-meta-sub">Universidad Iberoamericana, Ciudad de México</span>
   </div>
   <div class="book-meta-field">
     <span class="book-meta-label">Año</span>
@@ -73,7 +84,7 @@
   <div class="book-meta-field">
     <span class="book-meta-label">Fuentes</span>
     <span class="book-meta-value">INEGI</span>
-    <span class="book-meta-sub">ENIGH · ENDIREH · ENADIS · Censo</span>
+    <span class="book-meta-sub">Censo 2020 · ENIGH · ENDIREH · ENDUTIH · ENADIS</span>
   </div>
   <div class="book-meta-field">
     <span class="book-meta-label">DOI</span>
@@ -98,24 +109,24 @@
   </div>
 
   <div class="book-citation-panel is-active" id="cite-apa" role="tabpanel" aria-labelledby="tab-apa">
-    <div class="book-citation-text">Moctezuma Mendoza, A., Avila López, M. S., &amp; Gómez Arias, W. (2026). <em>Mujeres con discapacidad en México: tablero de indicadores</em>. Social Data Ibero, Universidad Iberoamericana.</div>
+    <div class="book-citation-text">Moctezuma Mendoza, A., Avila López, M. S., &amp; Gómez-Arias, W. A. (2026). <em>Mujeres con discapacidad en México: tablero de indicadores</em>. Social Data Ibero, Universidad Iberoamericana.</div>
     <button type="button" class="book-citation-copy" data-copy-target="#cite-apa .book-citation-text" aria-label="Copiar cita en formato APA 7">Copiar</button>
   </div>
 
   <div class="book-citation-panel" id="cite-chicago" role="tabpanel" aria-labelledby="tab-chicago" hidden>
-    <div class="book-citation-text">Moctezuma Mendoza, Andrea, Misael Saúl Avila López y Wilfrido Gómez Arias. <em>Mujeres con discapacidad en México: tablero de indicadores</em>. Ciudad de México: Social Data Ibero, Universidad Iberoamericana, 2026.</div>
+    <div class="book-citation-text">Moctezuma Mendoza, Andrea, Misael Saúl Avila López y Wilfrido A. Gómez-Arias. <em>Mujeres con discapacidad en México: tablero de indicadores</em>. Ciudad de México: Social Data Ibero, Universidad Iberoamericana, 2026.</div>
     <button type="button" class="book-citation-copy" data-copy-target="#cite-chicago .book-citation-text" aria-label="Copiar cita en formato Chicago">Copiar</button>
   </div>
 
   <div class="book-citation-panel" id="cite-ieee" role="tabpanel" aria-labelledby="tab-ieee" hidden>
-    <div class="book-citation-text">A. Moctezuma Mendoza, M. S. Avila López y W. Gómez Arias, <em>Mujeres con discapacidad en México: tablero de indicadores</em>. Ciudad de México: Social Data Ibero, Universidad Iberoamericana, 2026. [En línea].</div>
+    <div class="book-citation-text">A. Moctezuma Mendoza, M. S. Avila López y W. A. Gómez-Arias, <em>Mujeres con discapacidad en México: tablero de indicadores</em>. Ciudad de México: Social Data Ibero, Universidad Iberoamericana, 2026. [En línea].</div>
     <button type="button" class="book-citation-copy" data-copy-target="#cite-ieee .book-citation-text" aria-label="Copiar cita en formato IEEE">Copiar</button>
   </div>
 
   <div class="book-citation-panel book-citation-panel--code" id="cite-bibtex" role="tabpanel" aria-labelledby="tab-bibtex" hidden>
     <pre class="book-citation-bibtex"><code>@misc{moctezuma2026mujeres,
   title     = {Mujeres con discapacidad en M{\'e}xico: tablero de indicadores},
-  author    = {Moctezuma Mendoza, Andrea and Avila L{\'o}pez, Misael Sa{\'u}l and G{\'o}mez Arias, Wilfrido},
+  author    = {Moctezuma Mendoza, Andrea and Avila L{\'o}pez, Misael Sa{\'u}l and G{\'o}mez-Arias, Wilfrido A.},
   year      = {2026},
   publisher = {Social Data Ibero, Universidad Iberoamericana},
   address   = {Ciudad de M{\'e}xico},
@@ -129,12 +140,7 @@
 
 ---
 
-## Distribución de la población
-
-<p class="subtitulo-portada">
-Cuántas personas hay en cada grupo del tablero: mujeres y hombres, con y sin
-discapacidad, por rango de edad y entidad.
-</p>
+## Qué hay en este tablero
 
 ```js
 import {kpis, formatear, barrasComparadas, mapaEntidades} from "./components/graficas.js";
@@ -147,11 +153,9 @@ const geoEntidades = await FileAttachment("./data/mx_entidades.json").json();
 ```
 
 ```js
-// Todo en esta página sale del tema "distribucion", que a diferencia del resto
-// del tablero emite conteos de población en vez de tasas.
-// Censo 2020 es un solo corte: no hay edición que comparar, así que el año
-// se fija en vez de tomarlo de los datos (antes venía de ENIGH, que sí
-// tiene tres ediciones).
+// Todo en esta página sale del tema "distribucion" del Censo 2020, que a
+// diferencia del resto del tablero emite conteos de población en vez de
+// tasas. Es un solo corte: el año se fija en vez de tomarlo de los datos.
 const anio = 2020;
 const pobl = indicadores.filter(
   (d) => d.tema === "distribucion" && d.indicador === "Población" && d.anio === anio
@@ -178,22 +182,62 @@ const millones = (n) => (n / 1e6).toFixed(2) + " M";
 ```js
 display(kpis([
   {
-    etiqueta: `Personas con discapacidad · ${anio}`,
+    etiqueta: `Personas con discapacidad, ${anio}`,
     cifra: millones(conDisc),
-    nota: `${(conDisc / total * 100).toFixed(1)}% de la población de 18 años o más`,
+    nota: `${(conDisc / total * 100).toFixed(1)} % de la población de 18 años o más`,
   },
   {
     etiqueta: "Son mujeres",
-    cifra: `${(mujeresCD / conDisc * 100).toFixed(1)}%`,
+    cifra: `${(mujeresCD / conDisc * 100).toFixed(1)} %`,
     nota: `${millones(mujeresCD)} de mujeres con discapacidad`,
   },
   {
     etiqueta: "Población adulta total",
     cifra: millones(total),
-    nota: "Personas de 18 años o más",
+    nota: "Personas de 18 años o más, Censo 2020",
+  },
+  {
+    etiqueta: "Fuentes",
+    cifra: "5",
+    nota: "Censo 2020, ENIGH, ENDIREH, ENDUTIH y ENADIS",
   },
 ]));
 ```
+
+<div class="grid grid-cols-2">
+  <div class="card">
+    <h3><span class="card-numero" aria-hidden="true">01</span>Censo 2020</h3>
+    <p>Cuántas personas hay en cada grupo, y trabajo y escolaridad con la única fuente que llega a nivel <strong>municipal</strong>.</p>
+    <p><a href="./encuestas/censo/numeralia-censo">Ir al Censo</a></p>
+  </div>
+  <div class="card">
+    <h3><span class="card-numero" aria-hidden="true">02</span>ENIGH</h3>
+    <p>Trabajo, ingreso, educación, jefatura del hogar, gastos por discapacidad y conectividad en <strong>tres ediciones</strong> con desagregación estatal.</p>
+    <p><a href="./encuestas/enigh/trabajo">Ir a la ENIGH</a></p>
+  </div>
+  <div class="card">
+    <h3><span class="card-numero" aria-hidden="true">03</span>ENDIREH</h3>
+    <p>Tipos de violencia contra las mujeres de 15 años o más y <strong>quién la ejerce</strong>, comparando mujeres con y sin discapacidad.</p>
+    <p><a href="./encuestas/endireh/autonomia">Ir a la ENDIREH</a></p>
+  </div>
+  <div class="card">
+    <h3><span class="card-numero" aria-hidden="true">04</span>ENDUTIH</h3>
+    <p>Quién usa internet y con qué equipo, internet para trabajar y capacitarse, y dinero, trámites y riesgos en línea, en <strong>2025</strong>.</p>
+    <p><a href="./encuestas/endutih/uso-digital">Ir a la ENDUTIH</a></p>
+  </div>
+  <div class="card">
+    <h3><span class="card-numero" aria-hidden="true">05</span>ENADIS</h3>
+    <p>A quién le <strong>negaron un derecho</strong>, y educación y trabajo según la única encuesta diseñada para medir discriminación.</p>
+    <p><a href="./encuestas/enadis/discriminacion">Ir a la ENADIS</a></p>
+  </div>
+  <div class="card">
+    <h3><span class="card-numero" aria-hidden="true">06</span>Metodología</h3>
+    <p>Qué aporta cada encuesta, hasta dónde llega su representatividad y cómo se define cada indicador y cada grupo.</p>
+    <p><a href="./metodologia/fuentes">Ir a las fuentes</a></p>
+  </div>
+</div>
+
+## Distribución de la población
 
 <span class="kicker">01 · Los cuatro grupos</span>
 
@@ -211,7 +255,7 @@ const datosGrupos = [...grupo.entries()]
   })
   .sort((a, b) => b.pct - a.pct);
 
-display(resize((width) => Plot.plot({
+display(html`<div class="card">${resize((width) => Plot.plot({
   width,
   height: 260,
   style: {fontSize: "13px"},
@@ -220,7 +264,7 @@ display(resize((width) => Plot.plot({
   x: {label: "millones de personas", grid: true},
   y: {label: null, domain: datosGrupos.map((d) => d.serie)},
   marks: [
-    Plot.ruleX([0], {stroke: "#e2e8f0"}),
+    Plot.ruleX([0], {stroke: "var(--tablero-borde, #e2e8f0)"}),
     Plot.barX(datosGrupos, {
       x: "pct", y: "serie",
       fill: (d) => d.sexo === "Mujeres" ? "#E8930C" : "#2166AC",
@@ -231,19 +275,19 @@ display(resize((width) => Plot.plot({
     }),
     Plot.text(datosGrupos, {
       x: "pct", y: "serie", text: (d) => `${d.pct.toFixed(2)} M`,
-      textAnchor: "start", dx: 5, fontSize: 12.5,
+      textAnchor: "start", dx: 5, fontSize: 12.5, fill: "var(--theme-foreground)",
     }),
   ],
-})));
+}))}</div>`);
 ```
 
 <span class="kicker">02 · La discapacidad crece con la edad</span>
 
-Esta es la cifra que explica buena parte del tablero. La prevalencia de
-discapacidad se multiplica por diez entre las personas de 18 a 29 años y las de
-60 y más. Cualquier comparación que mezcle edades arrastra ese efecto: los
-grupos con discapacidad son, en promedio, mucho mayores que los grupos sin
-discapacidad, y eso basta para invertir el signo de algunos indicadores.
+La prevalencia de discapacidad se multiplica por diez entre las personas de
+18 a 29 años y las de 60 y más. Cualquier comparación que mezcle edades
+arrastra ese efecto: los grupos con discapacidad son, en promedio, mucho
+mayores que los grupos sin discapacidad, y eso basta para invertir el signo de
+algunos indicadores.
 
 ```js
 const datosPrev = ORDEN_EDAD.flatMap((edad) =>
@@ -255,11 +299,11 @@ const datosPrev = ORDEN_EDAD.flatMap((edad) =>
   })
 );
 
-display(resize((width) => barrasComparadas(datosPrev, {
+display(html`<div class="card">${resize((width) => barrasComparadas(datosPrev, {
   dim: "rango_edad", dimLabel: "Rango de edad", comparacion: "sexo",
-  titulo: `Prevalencia de discapacidad por edad · ${anio}`,
-  fuente: "Censo de Población y Vivienda, cuestionario ampliado (INEGI)", formato: "pct", width,
-})));
+  titulo: `Prevalencia de discapacidad por edad, ${anio}`,
+  fuente: "Censo de Población y Vivienda 2020, cuestionario ampliado (INEGI)", formato: "pct", width,
+}))}</div>`);
 ```
 
 <span class="kicker">03 · Dónde vive la población con discapacidad</span>
@@ -273,33 +317,33 @@ const totalEnt = d3.rollups(pobl, (v) => d3.sum(v, (d) => d.num), (d) => d.entid
 const totalPorEnt = new Map(totalEnt);
 const valores = new Map(porEnt.map(([ent, n]) => [ent, n / totalPorEnt.get(ent) * 100]));
 // Población: personas con discapacidad por entidad (el numerador), no el
-// total de adultos — es la cuenta real detrás del porcentaje de prevalencia.
+// total de adultos: es la cuenta real detrás del porcentaje de prevalencia.
 const poblacionPorEnt = new Map(porEnt);
 
-display(resize((width) => mapaEntidades(geoEntidades, valores, {
-  titulo: `Porcentaje de población adulta con discapacidad · ${anio}`,
-  fuente: "Censo de Población y Vivienda, cuestionario ampliado (INEGI)",
+display(html`<div class="card">${resize((width) => mapaEntidades(geoEntidades, valores, {
+  titulo: `Porcentaje de población adulta con discapacidad, ${anio}`,
+  fuente: "Censo de Población y Vivienda 2020, cuestionario ampliado (INEGI)",
   formato: "pct", etiquetaValor: "Prevalencia",
   poblacion: poblacionPorEnt, width,
-})));
+}))}</div>`);
 ```
 
-<div class="nota-portada">
+## De dónde salen las cifras
 
-**Sobre estas cifras.** Provienen del Censo de Población y Vivienda 2020,
-cuestionario ampliado, y están expandidas con el factor de la muestra. La
-condición de discapacidad se define como declarar mucha dificultad o no
-poder hacer al menos una de siete actividades básicas; la categoría
-intermedia de "lo hace con dificultad" queda fuera, siguiendo el criterio
-del INEGI. Los detalles están en
-[Definiciones](/metodologia/definiciones).
-
-</div>
+Las cifras provienen de los microdatos públicos del INEGI y están expandidas
+con el factor de cada encuesta; los errores estándar se calculan con el diseño
+muestral (unidades primarias y estratos), nunca con la fórmula binomial. La
+condición de discapacidad se define como declarar mucha dificultad o no poder
+hacer al menos una de las actividades básicas del cuestionario, siguiendo el
+criterio del INEGI; la categoría intermedia de «lo hace con dificultad» queda
+fuera. Cada encuesta tiene su propio universo y sus propias ediciones, y por
+eso cada una vive en sus propias páginas: los detalles están en
+[Fuentes y cobertura](./metodologia/fuentes) y en
+[Definiciones](./metodologia/definiciones).
 
 ```js
 // Pestañas del bloque de citación y botón de copiar. Es DOM directo y no
-// Inputs porque son controles de presentación, no filtros de datos: nada de
-// esto alimenta una gráfica.
+// Inputs porque son controles de presentación, no filtros de datos.
 {
   const tabs = document.querySelectorAll(".book-citation-tab");
   const panels = document.querySelectorAll(".book-citation-panel");
@@ -328,7 +372,7 @@ del INEGI. Los detalles están en
       const text = (target.innerText || target.textContent || "").trim();
       try {
         await navigator.clipboard.writeText(text);
-        btn.textContent = "¡Copiado!";
+        btn.textContent = "Copiado";
         if (feedback) feedback.textContent = "Cita copiada al portapapeles.";
       } catch {
         btn.textContent = "Error al copiar";
