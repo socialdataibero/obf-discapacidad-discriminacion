@@ -632,16 +632,26 @@ tt {
 
 /* --- 17. Index / Home — portada, metadata editorial y citación --- */
 
-/* Hero principal: contenido + portada animada lado a lado */
+/* Hero principal: contenido + portada lado a lado. Misma rejilla que la
+   portada del libro de discapacidad (.portada de su estilo.css): una columna
+   hasta 1000 px y, desde ahí, texto 1.3fr y libro 0.9fr a todo el ancho de
+   figura. Antes el hero se topaba en 1100 px y la columna del libro en
+   280 px, así que la tapa salía un 18 % más chica que la de discapacidad. */
 .book-hero {
   display: grid;
-  grid-template-columns: minmax(0, 640px) clamp(220px, 22vw, 280px);
-  column-gap: clamp(1.5rem, 3vw, 3rem);
-  row-gap: 2rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.4rem;
   align-items: center;
-  justify-content: space-between;
-  max-width: 1100px;
-  margin: 1.5rem 0 2.5rem;
+  max-width: var(--ancho-figura);
+  /* Sin margen arriba: en discapacidad el margen de .portada colapsa con el
+     de la celda que la contiene y el hero arranca al ras del main. */
+  margin: 0 0 2.6rem;
+}
+
+@media (min-width: 1000px) {
+  .book-hero {
+    grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 0.9fr);
+  }
 }
 
 .book-hero-content {
@@ -742,15 +752,18 @@ a.book-cta-primary:focus-visible {
    --tinta-portada) y solo su sombra y su canto se ajustan de noche.
    Las medidas internas van en cqw de la tapa, que mide 100 de ancho y 143 de
    alto, para que título, figura y pie escalen juntos con el libro. */
+/* El libro mide lo mismo que el de discapacidad (.lugar-libro y .libro de su
+   estilo.css): hasta 340 px o 78vw, centrado en su columna, y se encoge con
+   ella cuando la columna es más angosta. */
 .book-cover {
-  align-self: center;
-  justify-self: start;
-  width: 100%;
-  max-width: 280px;
+  display: flex;
+  justify-content: center;
+  padding: 0.6rem 0 1.2rem;
+  min-width: 0;
 }
 
 .book-cover .libro {
-  width: 100%;
+  width: min(340px, 78vw);
   aspect-ratio: 0.7;
   perspective: 1600px;
 }
@@ -921,26 +934,14 @@ a.book-cta-primary:focus-visible {
   }
 }
 
+/* En una columna, el texto va primero y el libro debajo, como en la portada
+   de discapacidad. */
 @media (max-width: 720px) {
-  .book-hero {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  .book-hero-content {
-    order: 2;
-    text-align: left;
-  }
   .book-hero-title {
     font-size: clamp(1.75rem, 7vw, 2.4rem);
   }
   .book-hero-ctas {
     justify-content: flex-start;
-  }
-  .book-cover {
-    order: 1;
-    max-width: 220px;
-    margin: 0 auto;
-    justify-self: center;
   }
 }
 
