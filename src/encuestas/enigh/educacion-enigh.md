@@ -2,6 +2,8 @@
 title: Educación
 ---
 
+<p class="capitulo-antetitulo">ENIGH</p>
+
 # Educación
 
 <p class="hero-entrada">La ENIGH mide escolaridad en tres ediciones y con representatividad estatal, así que permite seguir el rezago en el tiempo. Conviene leerla junto al rango de edad: el nivel alcanzado habla de la escuela a la que se pudo entrar hace décadas, no de la de hoy.</p>

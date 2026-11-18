@@ -2,6 +2,8 @@
 title: Internet para trabajar y capacitarse
 ---
 
+<p class="capitulo-antetitulo">ENDUTIH</p>
+
 # Internet para trabajar y capacitarse
 
 <p class="hero-entrada">Qué tanto se usa internet como herramienta de trabajo y de formación. Todos los indicadores de esta página se calculan entre quienes ya usan internet, así que miden aprovechamiento y no acceso.</p>

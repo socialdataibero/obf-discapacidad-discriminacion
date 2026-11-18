@@ -2,6 +2,8 @@
 title: Numeralia
 ---
 
+<p class="capitulo-antetitulo">Censo 2020</p>
+
 # Numeralia
 
 <p class="hero-entrada">La misma cifra de la portada, pero con filtros: cuántas personas hay en cada grupo, y cómo cambia la prevalencia de discapacidad por edad, entidad y dominio de dificultad.</p>

@@ -2,17 +2,18 @@
 // El pie "Verificado con fuente" que lleva cada gráfica del tablero.
 //
 // Cada análisis publica de dónde sale y contra qué se comprobó, con enlace:
-// las referencias del Atlas PISA 2026 (src/data/fuentes.csv, 115 entradas) y
-// las comprobaciones concretas de la batería de verificación. No es adorno:
+// las referencias de src/data/fuentes.csv (microdatos y tabulados del INEGI)
+// y las comprobaciones concretas de la batería de verificación. No es adorno:
 // es la parte del tablero que permite a quien lee llegar al documento donde
-// la OCDE publicó la cifra, o al estudio que motivó el análisis.
+// el INEGI publicó la cifra.
 //
 // Dos niveles, y se distinguen a propósito:
-//   - "Fuente": de dónde salen los datos que se dibujan (la base de la OCDE).
+//   - "Fuente": de dónde salen los datos que se dibujan (microdatos del INEGI).
 //   - "Verificado": contra qué cifra INDEPENDIENTE se cotejó y con qué
 //     resultado. Solo se escribe cuando la comprobación se hizo de verdad; una
 //     resultado. Cuando no hay una tabla oficial con el mismo recorte, la
-//     línea dice dónde publica la OCDE lo más cercano, para que quien lee
+//     línea dice «Verificación pendiente» y dónde publica el INEGI lo más
+//     cercano (R136 de la Plantilla), para que quien lee
 //     pueda ir a consultarlo.
 
 import {html} from "npm:htl";
@@ -48,7 +49,7 @@ function citaCorta(f) {
 export function verificado(fuentes, {
   datos = [], verificadoCon = [], resultado = "", lectura = [],
   // Cuando no hay tabla oficial con el mismo recorte, `referencia` nombra la
-  // más cercana que sí publica la OCDE. Sin ella la línea decía solo que no
+  // más cercana que sí publica el INEGI. Sin ella la línea decía solo que no
   // existe, que es un callejón sin salida para quien quiere comprobar; con
   // ella queda a un clic la tabla contra la que se puede contrastar.
   referencia = [],
@@ -76,7 +77,7 @@ export function verificado(fuentes, {
   // la procedencia del dato, que se consulta cuando hace falta y no compite
   // con la gráfica el resto del tiempo. El resumen adelanta si la cifra tiene
   // comprobación externa, para no obligar a abrirlo solo para saberlo.
-  return html`<details class="verificado">
+  return html`<details class="desplegable verificado">
     <summary>Fuentes y verificación</summary>
     ${fd.length ? fila("", "Fuente de los datos", lista(fd)) : ""}
     ${fv.length
@@ -85,7 +86,7 @@ export function verificado(fuentes, {
           resultado ? html`<p class="verificado-resultado">${resultado}</p>` : "",
         ])
       : fila("verificado-pendiente", "Verificación", [
-          html`<p class="verificado-resultado">${resultado || "la OCDE no publica una tabla con este mismo recorte."}</p>`,
+          html`<p class="verificado-resultado">${resultado || "Verificación pendiente."}</p>`,
           fr.length ? html`<p class="verificado-citas">Referencia más cercana: ${lista(fr)}</p>` : "",
         ])}
     ${fl.length ? fila("", "Para leer más", lista(fl)) : ""}

@@ -2,6 +2,8 @@
 title: Gastos por discapacidad
 ---
 
+<p class="capitulo-antetitulo">ENIGH</p>
+
 # Gastos por discapacidad
 
 <p class="hero-entrada">El sobrecosto de vivir con discapacidad: aparatos, cuidados, educación especial y transporte que otros hogares simplemente no pagan. Ningún indicador de ingreso captura este gasto, y por eso dos hogares con el mismo ingreso no tienen el mismo margen real.</p>

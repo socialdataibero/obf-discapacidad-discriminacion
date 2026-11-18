@@ -4,8 +4,8 @@
 // Lo que se descarga es la figura COMPLETA tal como está en pantalla: título,
 // subtítulo (que dice qué filtros se aplicaron), la gráfica, la leyenda y el
 // pie de fuente, más un crédito al pie. Descargar solo el SVG del Plot daría
-// una imagen sin contexto, y una gráfica de PISA sin decir qué ciclo ni qué
-// país muestra no se puede citar.
+// una imagen sin contexto, y una gráfica sin decir qué edición, qué entidad
+// ni qué comparación muestra no se puede citar.
 //
 // Se ofrecen dos formatos y no tres: PNG para pegar en una presentación y SVG
 // para imprimir o editar. El JPG comprime con pérdida y deja halos alrededor
@@ -27,7 +27,7 @@ function nombreArchivo(titulo, ext) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 70);
-  return `pisa-${base || "grafica"}.${ext}`;
+  return `mujeres-discapacidad-${base || "grafica"}.${ext}`;
 }
 
 function descargarBlob(blob, nombre) {
@@ -93,7 +93,7 @@ function figuraASvg(figura, {fondo, tinta, tenue}) {
     for (const l of lineas) {
       y += tam * 1.35;
       piezas.push(
-        `<text x="${MARGEN}" y="${y.toFixed(1)}" font-family="Inter, system-ui, sans-serif" ` +
+        `<text x="${MARGEN}" y="${y.toFixed(1)}" font-family="Schibsted Grotesk, system-ui, sans-serif" ` +
         `font-size="${tam}" font-weight="${peso}" fill="${color}">${
           l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         }</text>`
@@ -103,8 +103,11 @@ function figuraASvg(figura, {fondo, tinta, tenue}) {
   };
 
   const anchoTexto = anchoUtil;
-  escribir(figura.querySelector("h3")?.textContent?.trim(), {tam: 16, peso: 700, color: ROJO, anchoMax: anchoTexto});
-  escribir(figura.querySelector(".grafica-sub")?.textContent?.trim(), {tam: 12, peso: 400, color: tenue, anchoMax: anchoTexto});
+  // El título va en el color con que se ve en pantalla (tinta oscura en el
+  // estilo de la Plantilla), no en un rojo fijo: la descarga copia la figura.
+  const h3 = figura.querySelector(":scope > h3");
+  escribir(h3?.textContent?.trim(), {tam: 16, peso: 700, color: h3 ? getComputedStyle(h3).color : ROJO, anchoMax: anchoTexto});
+  escribir(figura.querySelector(":scope > .grafica-sub")?.textContent?.trim(), {tam: 12, peso: 400, color: tenue, anchoMax: anchoTexto});
   y += 6;
 
   // Los SVG de la figura (la gráfica y, si existe, su leyenda), en orden y
@@ -132,7 +135,9 @@ function figuraASvg(figura, {fondo, tinta, tenue}) {
   // sus cortes), no un SVG: sin este bloque la descarga traía el mapa sin
   // forma de leer el color. Se redibuja como rectángulos y texto.
   y += 4;
-  escribir(figura.querySelector("figcaption")?.textContent?.replace(/\s+/g, " ").trim(),
+  // `:scope >`: Plot deja un <figcaption> vacío dentro de su propia figura,
+  // y la búsqueda sin él lo tomaba a él y la descarga salía sin pie.
+  escribir(figura.querySelector(":scope > figcaption")?.textContent?.replace(/\s+/g, " ").trim(),
            {tam: 11, peso: 400, color: tenue, anchoMax: anchoTexto});
 
   // Crédito, separado por una línea.
@@ -140,7 +145,7 @@ function figuraASvg(figura, {fondo, tinta, tenue}) {
   piezas.push(`<line x1="${MARGEN}" y1="${y}" x2="${ancho - MARGEN}" y2="${y}" stroke="${tenue}" stroke-opacity="0.35"/>`);
   y += ALTO_CREDITO;
   piezas.push(
-    `<text x="${MARGEN}" y="${y.toFixed(1)}" font-family="Inter, system-ui, sans-serif" ` +
+    `<text x="${MARGEN}" y="${y.toFixed(1)}" font-family="Schibsted Grotesk, system-ui, sans-serif" ` +
     `font-size="11" font-weight="600" fill="${ROJO}">${CREDITO}</text>`
   );
 

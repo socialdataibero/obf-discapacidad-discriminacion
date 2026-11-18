@@ -2,6 +2,8 @@
 title: Discriminación vivida
 ---
 
+<p class="capitulo-antetitulo">ENADIS</p>
+
 # Discriminación vivida
 
 <p class="hero-entrada">El resto del tablero mide desigualdades de resultado: quién trabaja, quién gana cuánto, quién sabe leer. Esta sección mide algo distinto y más directo: a quién le negaron un derecho.</p>

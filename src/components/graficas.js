@@ -504,27 +504,24 @@ export function avisoMuestra(filas, {umbral = MIN_CASOS} = {}) {
   </p>`;
 }
 
-// --- Tarjetas de KPI --------------------------------------------------------
-// La primera tarjeta es la destacada (borde rojo). Patrón F: los KPI arriba,
-// la gráfica principal enseguida.
-export function kpis(tarjetas) {
-  return html`<div class="kpi-fila">
-    ${tarjetas.map((t, i) => html`<div class="kpi-tarjeta ${i === 0 ? "kpi-destacado" : ""}">
-      <span class="kpi-etiqueta">${t.etiqueta}</span>
-      <span class="kpi-cifra">${t.cifra}</span>
-      ${t.nota ? html`<span class="kpi-nota" title=${t.nota}>${t.nota}</span>` : ""}
-    </div>`)}
-  </div>`;
+// --- Tarjetas de cifras: retiradas ------------------------------------------
+// Estilo de la Plantilla de Social Data IBERO (REGLAS.md, R182): la sección
+// muestra solo la gráfica, sin fila de cifras destacadas arriba. Las cifras
+// viven en la figura (rótulos directos), en el globo y en la tabla de
+// respaldo. La función se conserva para que quien la llame no falle, pero ya
+// no dibuja nada: se decide aquí, una sola vez, y no página por página.
+export function kpis() {
+  return document.createDocumentFragment();
 }
 
 // --- Anatomía de una figura -------------------------------------------------
-// Título en rojo, subtítulo que dice qué selección se está viendo, la gráfica
-// y un pie de una frase. Plot ya NO escribe título ni caption: los pone esta
+// Título en tinta oscura (el rojo queda para el número de sección), subtítulo
+// que dice qué selección se está viendo, la gráfica y un pie de una frase. Plot ya NO escribe título ni caption: los pone esta
 // función, que es lo que leen el botón de descarga (h3, .grafica-sub,
 // figcaption) y el CSS del tablero.
 export function figura({titulo = "", subtitulo = "", pie = ""}, hijos = []) {
   return html`<figure class="grafica-tablero">
-    ${titulo ? html`<h3>${titulo}</h3>` : ""}
+    ${titulo ? html`<h3 class="figura-titulo">${titulo}</h3>` : ""}
     ${subtitulo ? html`<p class="grafica-sub">${subtitulo}</p>` : ""}
     ${hijos}
     ${pie ? html`<figcaption>${pie}</figcaption>` : ""}
@@ -534,9 +531,13 @@ export function figura({titulo = "", subtitulo = "", pie = ""}, hijos = []) {
 // Cabecera de sección con número y título. El título es EL MISMO texto que el
 // ancla del índice de la página: el TOC se arma en el build estático y este
 // encabezado lo pinta el JS, así que divergen solos si se escriben aparte.
+// Anatomía de la Plantilla: número pequeño en rojo y título serif. El título
+// visible lleva aria-hidden porque el h2.toc-anchor del .md ya es el
+// encabezado real de la sección para el índice y los lectores de pantalla.
 export function seccion({numero, titulo, entrada}) {
-  return html`<header class="seccion-cabeza">
-    <span class="kicker"><span class="kicker-num">${numero}</span> ${titulo}</span>
+  return html`<header class="seccion-cabecera">
+    <span class="seccion-numero" aria-hidden="true">${numero}</span>
+    <p class="seccion-titulo" aria-hidden="true">${titulo}</p>
     ${entrada ? html`<p class="seccion-entrada">${entrada}</p>` : ""}
   </header>`;
 }
@@ -558,9 +559,9 @@ if (typeof document !== "undefined") {
 // accesibilidad para el contraste bajo y para quien lee con lector de pantalla.
 export function tablaDatos(filas, {dimLabel = "Grupo", dim = "serie",
     formato = "pct"} = {}) {
-  return html`<details class="tabla-datos">
+  return html`<details class="desplegable tabla-datos">
     <summary>Ver los datos de esta gráfica</summary>
-    <table>
+    <div class="tabla-marco"><table>
       <thead><tr>
         <th>${dimLabel}</th><th>Grupo</th>
         <th>${etiquetaMedida(formato)}</th>
@@ -582,7 +583,7 @@ export function tablaDatos(filas, {dimLabel = "Grupo", dim = "serie",
           <td>${f.casos?.toLocaleString("es-MX") ?? "s/d"}</td>
         </tr>`)}
       </tbody>
-    </table>
+    </table></div>
   </details>`;
 }
 
@@ -1076,7 +1077,7 @@ export function heatmapEntidades(celdas, {titulo = "", fuente = "",
 // la gráfica, pero está a un clic cuando la cifra no se entiende sola.
 export function explicacion(texto) {
   if (!texto) return document.createDocumentFragment();
-  return html`<details class="explica-analisis">
+  return html`<details class="desplegable explica-analisis">
     <summary>¿Qué quiere decir este análisis?</summary>
     <p>${texto}</p>
   </details>`;

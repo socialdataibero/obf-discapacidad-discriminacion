@@ -2,6 +2,8 @@
 title: Educación
 ---
 
+<p class="capitulo-antetitulo">ENADIS</p>
+
 # Educación
 
 <p class="hero-entrada">El analfabetismo es un rezago acumulado: habla de la escuela a la que estas mujeres pudieron o no entrar hace décadas, no de la de hoy. Por eso conviene leerlo junto al rango de edad.</p>

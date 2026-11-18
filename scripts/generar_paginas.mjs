@@ -58,6 +58,10 @@ const GRUPOS = {
   enadis: ["discriminacion", "educacion", "trabajo-enadis"],
 };
 
+// Antetítulo rojo del encabezado de cada página (Plantilla, R17): el nombre
+// de la encuesta, el mismo del grupo del menú lateral.
+const ANTETITULO = {censo: "Censo 2020", enigh: "ENIGH", endireh: "ENDIREH", endutih: "ENDUTIH", enadis: "ENADIS"};
+
 const existe = (rel) => {
   try {
     readFileSync(path.join(RAIZ, "src/data", rel));
@@ -128,6 +132,8 @@ for (const [clave, cfg] of Object.entries(PAGINAS)) {
     "---",
     `title: ${tema.titulo}`,
     "---",
+    "",
+    `<p class="capitulo-antetitulo">${ANTETITULO[tema.encuesta] ?? ""}</p>`,
     "",
     `# ${tema.titulo}`,
     "",

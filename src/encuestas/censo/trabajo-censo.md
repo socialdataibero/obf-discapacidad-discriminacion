@@ -2,6 +2,8 @@
 title: Trabajo según el Censo
 ---
 
+<p class="capitulo-antetitulo">Censo 2020</p>
+
 # Trabajo según el Censo
 
 <p class="hero-entrada">El Censo mide lo mismo que la ENIGH con un instrumento distinto y una muestra mil veces más grande, así que sirve de verificación. Además es la única fuente con desagregación municipal.</p>

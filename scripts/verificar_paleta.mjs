@@ -1,8 +1,8 @@
 // Comprobación de daltonismo de las paletas categóricas del tablero.
 //
 // Corre el validador de la skill `dataviz` (copiado en validate_palette.js)
-// sobre las paletas que base.js usa de verdad, en los dos modos y contra la
-// superficie real de la tarjeta (--surface-3). Un tono que se lee gris o dos
+// sobre las paletas que base.js usa de verdad, en los dos modos y contra el
+// fondo real de la figura (--surface-1, sin tarjeta). Un tono gris o dos
 // tonos que se confunden bajo deuteranopía no se notan mirando el swatch:
 // hay que calcular la separación ΔE en OKLab con visión simulada.
 //
@@ -16,15 +16,15 @@
 import {validate} from "./validate_palette.js";
 
 const PALETAS = [
-  {nombre: "Áreas (claro)",   modo: "light", superficie: "#fafaf9", pares: "adjacent", hex: ["#2166AC", "#C4101B", "#B87709"]},
-  {nombre: "Áreas (oscuro)",  modo: "dark",  superficie: "#1e1e1c", pares: "adjacent", hex: ["#4A90D9", "#EE4C7C", "#BE8700"]},
+  {nombre: "Áreas (claro)",   modo: "light", superficie: "#ffffff", pares: "adjacent", hex: ["#2166AC", "#C4101B", "#B87709"]},
+  {nombre: "Áreas (oscuro)",  modo: "dark",  superficie: "#0f0f0e", pares: "adjacent", hex: ["#4A90D9", "#EE4C7C", "#BE8700"]},
   // Regiones: se dibujan en dispersión, donde cualquier par puede quedar
   // contiguo, así que se exige separación entre TODOS los pares.
-  {nombre: "Regiones (claro)",  modo: "light", superficie: "#fafaf9", pares: "all", hex: ["#C4101B", "#2166AC", "#B87709"]},
-  {nombre: "Regiones (oscuro)", modo: "dark",  superficie: "#1e1e1c", pares: "all", hex: ["#EE4C7C", "#4A90D9", "#BE8700"]},
+  {nombre: "Regiones (claro)",  modo: "light", superficie: "#ffffff", pares: "all", hex: ["#C4101B", "#2166AC", "#B87709"]},
+  {nombre: "Regiones (oscuro)", modo: "dark",  superficie: "#0f0f0e", pares: "all", hex: ["#EE4C7C", "#4A90D9", "#BE8700"]},
   // Par divergente sube/baja: dos polos, deben separarse también bajo CVD.
-  {nombre: "Cambio (claro)",  modo: "light", superficie: "#fafaf9", pares: "all", hex: ["#C4101B", "#2166AC"]},
-  {nombre: "Cambio (oscuro)", modo: "dark",  superficie: "#1e1e1c", pares: "all", hex: ["#E8474F", "#4A90D9"]},
+  {nombre: "Cambio (claro)",  modo: "light", superficie: "#ffffff", pares: "all", hex: ["#C4101B", "#2166AC"]},
+  {nombre: "Cambio (oscuro)", modo: "dark",  superficie: "#0f0f0e", pares: "all", hex: ["#E8474F", "#4A90D9"]},
 ];
 
 let fallos = 0;

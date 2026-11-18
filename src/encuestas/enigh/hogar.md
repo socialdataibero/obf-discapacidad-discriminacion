@@ -2,6 +2,8 @@
 title: Jefatura del hogar
 ---
 
+<p class="capitulo-antetitulo">ENIGH</p>
+
 # Jefatura del hogar
 
 <p class="hero-entrada">Quién encabeza el hogar es una posición declarada en la encuesta, no una carencia: una jefatura femenina alta no es en sí misma buena ni mala señal. En México suele corresponder a hogares sin cónyuge varón.</p>

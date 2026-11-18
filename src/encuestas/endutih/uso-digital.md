@@ -2,6 +2,8 @@
 title: Quién usa internet y con qué
 ---
 
+<p class="capitulo-antetitulo">ENDUTIH</p>
+
 # Quién usa internet y con qué
 
 <p class="hero-entrada">La ENIGH mide si el hogar tiene conexión; la ENDUTIH, si la persona la usa. Esta página reúne los indicadores de acceso personal: internet, computadora y celular, y con qué tipo de equipo.</p>

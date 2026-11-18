@@ -103,3 +103,7 @@ sin expandir) y documenta en su encabezado los códigos que usa y por qué.
 
 Las rutas de descarga y el procedimiento de reconstrucción están en el README
 del proyecto.
+
+<span class="kicker">04 · Créditos</span>
+
+Ilustración de la portada: equipo de Social Data IBERO.

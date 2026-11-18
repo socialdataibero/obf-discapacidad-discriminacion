@@ -15,45 +15,18 @@ toc: false
     </div>
   </div>
 
-<div class="book-cover">
-  <div class="book-cover-inner">
-  <div class="book-cover-accent"><span class="book-cover-accent-shimmer"></span></div>
-<div class="book-cover-brillo" aria-hidden="true"></div>
-  <svg class="book-cover-brecha" viewBox="0 0 260 347" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <g class="brecha-grupo">
-  <rect class="brecha-barra brecha-barra-1" x="24" y="96" width="28" height="198"/>
-  <rect class="brecha-barra brecha-barra-2" x="62" y="152" width="28" height="142"/>
-  <rect class="brecha-barra brecha-barra-3" x="100" y="182" width="28" height="112"/>
-  <rect class="brecha-barra brecha-barra-4" x="138" y="202" width="96" height="92"/>
-  <g class="brecha-silla" transform="translate(150,194) scale(1.22)">
-  <g transform="translate(0,15)">
-  <circle class="brecha-venus" cx="29" cy="12" r="8.5"/>
-  <path class="brecha-venus" d="M 29 20.5 L 29 35 M 23 29 L 35 29"/>
-  </g>
-  <g transform="translate(0,-14)">
-  <path class="brecha-marco" d="M 17 68 L 17 54"/>
-  <path class="brecha-marco" d="M 17 68 L 38 68"/>
-  <path class="brecha-marco brecha-marco-fino" d="M 38 68 L 42 78 L 49 78"/>
-  <path class="brecha-marco brecha-marco-tenue" d="M 17 56 L 11 53"/>
-  <g class="brecha-rueda">
-  <circle class="brecha-aro" cx="23" cy="74" r="13"/>
-  <circle class="brecha-buje" cx="23" cy="74" r="3"/>
-  <path class="brecha-radio" d="M 23 61 L 23 87 M 10 74 L 36 74 M 14 65 L 32 83 M 32 65 L 14 83"/>
-  </g>
-  <circle class="brecha-rueda-chica" cx="46" cy="80" r="4.6"/>
-  </g>
-  </g>
-  <line class="brecha-eje" x1="18" y1="294" x2="242" y2="294"/>
-  </g>
-  </svg>
-  <div class="book-cover-text">
-  <span class="book-cover-eyebrow">Social Data Ibero</span>
-  <span class="book-cover-title">Mujeres con discapacidad en México</span>
-  <span class="book-cover-subtitle">La desigualdad de género y la de discapacidad no se suman: se multiplican</span>
-</div>
-  <span class="book-cover-year">2026</span>
-  <img class="book-cover-logo" src="./images/social_data_blanco.svg" alt="Social Data Ibero">
-</div>
+<div class="book-cover" aria-hidden="true">
+  <div class="libro">
+  <div class="libro-cuerpo">
+  <div class="tapa">
+  <span class="t-sello">Social Data Ibero</span>
+  <p class="t-titulo">Mujeres <em>con discapacidad</em> en México</p>
+  <img class="t-figura" src="./images/implante.svg" alt="">
+  <div class="t-pie"><span class="t-anio">MMXXVI</span><img class="t-logo" src="./images/social_data_gris.svg" alt=""></div>
+  </div>
+  <div class="hojas"></div>
+  </div>
+  </div>
 </div>
 </div>
 
@@ -63,36 +36,21 @@ toc: false
   <a class="instituciones-chip instituciones-chip--sdie" href="https://socialdata.ibero.mx" target="_blank" rel="noopener"><img src="./images/social_data_original.svg" alt="Social Data Ibero"></a>
 </div>
 
-<section class="book-meta-grid" aria-label="Información editorial">
-  <div class="book-meta-field book-meta-field--wide">
-    <span class="book-meta-label">Equipo</span>
-    <ul class="book-authors">
-      <li>Andrea Moctezuma Mendoza <a href="https://orcid.org/0000-0001-7181-3699" target="_blank" rel="noopener" aria-label="ORCID de Andrea Moctezuma Mendoza"><img class="orcid-icon" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt=""></a></li>
-      <li>Misael Saúl Avila López <a href="https://orcid.org/0009-0003-9606-354X" target="_blank" rel="noopener" aria-label="ORCID de Misael Saúl Avila López"><img class="orcid-icon" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt=""></a></li>
-      <li>Wilfrido A. Gómez-Arias <a href="https://orcid.org/0009-0002-2406-8555" target="_blank" rel="noopener" aria-label="ORCID de Wilfrido A. Gómez-Arias"><img class="orcid-icon" src="https://orcid.org/assets/vectors/orcid.logo.icon.svg" alt=""></a> <a href="mailto:wilfrido.gomez@ibero.mx" aria-label="Correo de Wilfrido A. Gómez-Arias (autor de correspondencia)"><svg class="mail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><polyline points="22,7 12,14 2,7"/></svg></a></li>
-    </ul>
+<section class="meta-rejilla" aria-label="Información editorial">
+  <div class="meta-autores">
+  <span class="meta-rotulo">Autores</span>
+  <ul class="autores">
+  <li><span class="autor-nombre">Andrea Moctezuma Mendoza</span><a class="autor-orcid" href="https://orcid.org/0000-0001-7181-3699" target="_blank" rel="noopener" aria-label="ORCID iD de Andrea Moctezuma Mendoza"><svg class="orcid-icono" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg></a></li>
+  <li><span class="autor-nombre">Misael Saúl Avila López</span><a class="autor-orcid" href="https://orcid.org/0009-0003-9606-354X" target="_blank" rel="noopener" aria-label="ORCID iD de Misael Saúl Avila López"><svg class="orcid-icono" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg></a></li>
+  <li><span class="autor-nombre">Wilfrido A. Gómez-Arias</span><a class="autor-orcid" href="https://orcid.org/0009-0002-2406-8555" target="_blank" rel="noopener" aria-label="ORCID iD de Wilfrido A. Gómez-Arias"><svg class="orcid-icono" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7C191.7 111.2 178 93 148 93h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"/></svg></a><a class="autor-correo" href="mailto:wilfrido.gomez@ibero.mx" aria-label="Correo de Wilfrido A. Gómez-Arias"><svg class="correo-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><polyline points="22,7 12,14 2,7"/></svg></a><span class="autor-nota">autor de correspondencia</span></li>
+  </ul>
   </div>
-  <div class="book-meta-field">
-    <span class="book-meta-label">Afiliación</span>
-    <span class="book-meta-value">Social Data Ibero</span>
-    <span class="book-meta-sub">Universidad Iberoamericana, Ciudad de México</span>
-  </div>
-  <div class="book-meta-field">
-    <span class="book-meta-label">Año</span>
-    <span class="book-meta-value">2026</span>
-  </div>
-  <div class="book-meta-field">
-    <span class="book-meta-label">Fuentes</span>
-    <span class="book-meta-value">INEGI</span>
-    <span class="book-meta-sub">Censo 2020 · ENIGH · ENDIREH · ENDUTIH · ENADIS</span>
-  </div>
-  <div class="book-meta-field">
-    <span class="book-meta-label">DOI</span>
-    <span class="book-meta-value book-meta-placeholder">por asignar</span>
-  </div>
-  <div class="book-meta-field">
-    <span class="book-meta-label">Licencia</span>
-    <span class="book-meta-value book-meta-placeholder">por definir</span>
+  <div class="meta-datos">
+  <div class="meta-campo meta-campo--largo"><span class="meta-rotulo">Afiliación</span><span class="meta-valor">Social Data Ibero</span><span class="meta-sub">Universidad Iberoamericana, Ciudad de México</span></div>
+  <div class="meta-campo"><span class="meta-rotulo">Año</span><span class="meta-valor">2026</span></div>
+  <div class="meta-campo meta-campo--largo"><span class="meta-rotulo">Fuentes</span><span class="meta-valor">INEGI</span><span class="meta-sub"><a class="meta-enlace" href="./metodologia/fuentes">Ver las referencias</a></span></div>
+  <div class="meta-campo"><span class="meta-rotulo">DOI</span><span class="meta-valor meta-pendiente">por asignar</span></div>
+  <div class="meta-campo"><span class="meta-rotulo">Licencia</span><span class="meta-valor meta-pendiente">por definir</span></div>
   </div>
 </section>
 
@@ -140,7 +98,6 @@ toc: false
 
 ---
 
-## Qué hay en este tablero
 
 ```js
 import {kpis, formatear, barrasComparadas, mapaEntidades} from "./components/graficas.js";
@@ -204,38 +161,15 @@ display(kpis([
 ]));
 ```
 
-<div class="grid grid-cols-2">
-  <div class="card">
-    <h3><span class="card-numero" aria-hidden="true">01</span>Censo 2020</h3>
-    <p>Cuántas personas hay en cada grupo, y trabajo y escolaridad con la única fuente que llega a nivel <strong>municipal</strong>.</p>
-    <p><a href="./encuestas/censo/numeralia-censo">Ir al Censo</a></p>
-  </div>
-  <div class="card">
-    <h3><span class="card-numero" aria-hidden="true">02</span>ENIGH</h3>
-    <p>Trabajo, ingreso, educación, jefatura del hogar, gastos por discapacidad y conectividad en <strong>tres ediciones</strong> con desagregación estatal.</p>
-    <p><a href="./encuestas/enigh/trabajo">Ir a la ENIGH</a></p>
-  </div>
-  <div class="card">
-    <h3><span class="card-numero" aria-hidden="true">03</span>ENDIREH</h3>
-    <p>Tipos de violencia contra las mujeres de 15 años o más y <strong>quién la ejerce</strong>, comparando mujeres con y sin discapacidad.</p>
-    <p><a href="./encuestas/endireh/autonomia">Ir a la ENDIREH</a></p>
-  </div>
-  <div class="card">
-    <h3><span class="card-numero" aria-hidden="true">04</span>ENDUTIH</h3>
-    <p>Quién usa internet y con qué equipo, internet para trabajar y capacitarse, y dinero, trámites y riesgos en línea, en <strong>2025</strong>.</p>
-    <p><a href="./encuestas/endutih/uso-digital">Ir a la ENDUTIH</a></p>
-  </div>
-  <div class="card">
-    <h3><span class="card-numero" aria-hidden="true">05</span>ENADIS</h3>
-    <p>A quién le <strong>negaron un derecho</strong>, y educación y trabajo según la única encuesta diseñada para medir discriminación.</p>
-    <p><a href="./encuestas/enadis/discriminacion">Ir a la ENADIS</a></p>
-  </div>
-  <div class="card">
-    <h3><span class="card-numero" aria-hidden="true">06</span>Metodología</h3>
-    <p>Qué aporta cada encuesta, hasta dónde llega su representatividad y cómo se define cada indicador y cada grupo.</p>
-    <p><a href="./metodologia/fuentes">Ir a las fuentes</a></p>
-  </div>
-</div>
+<h2 class="indice-rotulo">Contenido</h2>
+<ul class="indice-libro" aria-label="Contenido del tablero">
+  <li><a href="./encuestas/censo/numeralia-censo">Censo 2020</a><span>Cuántas personas hay en cada grupo, y trabajo y escolaridad con la única fuente que llega a nivel municipal.</span></li>
+  <li><a href="./encuestas/enigh/trabajo">ENIGH</a><span>Trabajo, ingreso, educación, jefatura del hogar, gastos por discapacidad y conectividad en tres ediciones con desagregación estatal.</span></li>
+  <li><a href="./encuestas/endireh/autonomia">ENDIREH</a><span>Tipos de violencia contra las mujeres de 15 años o más y quién la ejerce, comparando mujeres con y sin discapacidad.</span></li>
+  <li><a href="./encuestas/endutih/uso-digital">ENDUTIH</a><span>Quién usa internet y con qué equipo, internet para trabajar y capacitarse, y dinero, trámites y riesgos en línea, en 2025.</span></li>
+  <li><a href="./encuestas/enadis/discriminacion">ENADIS</a><span>A quién le negaron un derecho, y educación y trabajo según la única encuesta diseñada para medir discriminación.</span></li>
+  <li><a href="./metodologia/fuentes">Metodología</a><span>Qué aporta cada encuesta, hasta dónde llega su representatividad y cómo se define cada indicador y cada grupo.</span></li>
+</ul>
 
 ## Distribución de la población
 

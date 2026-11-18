@@ -5,9 +5,10 @@
 // N páginas compartan un solo renderer y el texto viva en un catálogo en vez
 // de repartido por los archivos .md.
 //
-// Anatomía de cada sección (la misma del Observatorio PISA): cabecera con
-// número y título igual al del índice, panel de filtros propio, figura con
-// título en rojo, subtítulo que dice qué selección se ve, pie de una frase y
+// Anatomía de cada sección (la de la Plantilla de Social Data IBERO): número
+// en rojo y título serif igual al del índice, panel de filtros propio en
+// grupos rotulados, figura sin tarjeta con título en tinta, subtítulo que dice
+// qué selección se ve, pie de una frase y
 // botón de descarga; y debajo, en este orden, «¿Qué quiere decir este
 // análisis?», «Fuentes y verificación» y «Ver los datos».
 

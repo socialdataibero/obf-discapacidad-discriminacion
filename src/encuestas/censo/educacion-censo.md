@@ -2,6 +2,8 @@
 title: Educación según el Censo
 ---
 
+<p class="capitulo-antetitulo">Censo 2020</p>
+
 # Educación según el Censo
 
 <p class="hero-entrada">El Censo mide escolaridad con una muestra mil veces más grande que cualquier encuesta y con desagregación municipal, así que sirve de verificación cruzada de los indicadores de ENIGH y ENADIS.</p>

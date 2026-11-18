@@ -2,6 +2,8 @@
 title: Trabajo e ingreso
 ---
 
+<p class="capitulo-antetitulo">ENIGH</p>
+
 # Trabajo e ingreso
 
 <p class="hero-entrada">Participación en el trabajo remunerado, jornada y condiciones de empleo, en tres ediciones de la ENIGH y con desagregación estatal.</p>

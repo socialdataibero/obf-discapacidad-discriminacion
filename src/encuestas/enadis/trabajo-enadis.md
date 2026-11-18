@@ -2,6 +2,8 @@
 title: Trabajo según la ENADIS
 ---
 
+<p class="capitulo-antetitulo">ENADIS</p>
+
 # Trabajo según la ENADIS
 
 <p class="hero-entrada">La ENADIS también mide condición de actividad, lo que permite contrastar sus cifras con las de la ENIGH y el Censo.</p>

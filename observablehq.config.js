@@ -4,8 +4,9 @@
 // discapacidad, mujeres vs hombres con discapacidad, y mujer con discapacidad
 // vs hombre sin discapacidad.
 //
-// Chrome y sistema visual tomados del Observatorio PISA (misma familia de
-// tableros de Social Data Ibero): cabecera de página, tema claro/oscuro,
+// Chrome y sistema visual de la Plantilla de Social Data IBERO (tipografía,
+// panel pegajoso compacto, tema claro/oscuro, menú), sobre la base del
+// Observatorio PISA: cabecera de página, tema claro/oscuro,
 // metadatos por página y arreglos de accesibilidad sobre lo que Framework
 // genera.
 import fs from "node:fs";
@@ -65,10 +66,12 @@ export default {
   title: TITULO_SITIO,
   root: "src",
   style: "custom-style.css",
-  // Sustituye el globalStylesheets por omisión de Framework, que precarga
-  // Source Serif 4 aunque esta hoja no la use en ningún selector.
+  // Tipografía de la Plantilla de Social Data IBERO: Newsreader para la
+  // lectura, los títulos y la tapa; Schibsted Grotesk para la interfaz, los
+  // rótulos y las cifras. Como hoja global, no con @import, y sustituye la
+  // Source Serif 4 que Framework precarga por omisión.
   globalStylesheets: [
-    "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
+    "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..700&family=Schibsted+Grotesk:wght@400..800&display=swap",
   ],
   toc: {label: "En esta página"},
   search: true,
@@ -134,21 +137,17 @@ export default {
         {name: "Trabajo", path: "/encuestas/enadis/trabajo-enadis"},
       ],
     },
-    {
-      name: "Metodología",
-      pages: [
-        {name: "Fuentes y cobertura", path: "/metodologia/fuentes"},
-        {name: "Definiciones", path: "/metodologia/definiciones"},
-      ],
-    },
+    // Metodología va como bloque propio al final del menú, sin encabezado de
+    // grupo, como Metodología y Referencias en la Plantilla: inicio arriba,
+    // los grupos por encuesta en medio y el método abajo.
+    {name: "Fuentes y cobertura", path: "/metodologia/fuentes"},
+    {name: "Definiciones", path: "/metodologia/definiciones"},
   ],
 
+  // Marca del menú como en la Plantilla: logo y el nombre del producto.
   home: `<span class="sidebar-brand">
   <span class="sidebar-brand-logo" aria-hidden="true">${logoSidebar}</span>
-  <span class="sidebar-brand-text">
-    <span class="sidebar-brand-title">Discriminación y género</span>
-    <span class="sidebar-brand-obs">Social Data Ibero</span>
-  </span>
+  <span class="sidebar-brand-text"><span class="sidebar-brand-title">${TITULO_SITIO}</span></span>
 </span>`,
 
   // `head` es función para recibir el título y la ruta de cada página. Todo
@@ -257,7 +256,7 @@ export default {
           ? '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 11.5A7.5 7.5 0 0 1 8.5 3a7.5 7.5 0 1 0 8.5 8.5z"/></svg>'
           : '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.6"/><path d="M10 1.6v2M10 16.4v2M18.4 10h-2M3.6 10h-2M15.9 4.1l-1.4 1.4M5.5 14.5l-1.4 1.4M15.9 15.9l-1.4-1.4M5.5 5.5 4.1 4.1"/></svg>') +
         "</span>" +
-        '<span class="boton-tema-texto">' + (oscuro ? "Oscuro" : "Claro") + "</span>";
+        '<span class="boton-tema-texto">Fondo oscuro</span>';
     };
     b.addEventListener("click", () => {
       const oscuro = document.documentElement.getAttribute("data-tema") === "oscuro";
@@ -279,6 +278,107 @@ export default {
     caja.className = "boton-tema-caja";
     caja.appendChild(b);
     marca.insertAdjacentElement("afterend", caja);
+  };
+
+  // Paneles de filtros pegajosos, compactos al fijarse (copiado de la
+  // Plantilla de Social Data IBERO). Un centinela de alto cero antes del panel
+  // dice cuando esta fijo. Al compactarse el panel NO cambia el largo de la
+  // pagina: una reserva justo despues toma el alto que el panel suelta. Sin
+  // eso, cerca del final de la seccion la pagina tiembla sola
+  // (npm run verificar:quieto).
+  let vigiaPanel = null;
+  let yEstable = scrollY;
+  addEventListener("scroll", () => { yEstable = scrollY; }, {passive: true});
+  const panelesCompactos = () => {
+    const posSiguiente = (panel) => {
+      const sig = panel.reserva.nextElementSibling;
+      const sec = panel.parentElement.getBoundingClientRect();
+      return sig ? sig.getBoundingClientRect().top - sec.top : sec.height;
+    };
+    const fijar = (panel, pegar) => {
+      if (panel.classList.contains("pegado") === pegar) return;
+      const reserva = panel.reserva;
+      if (!pegar) { panel.classList.remove("pegado", "abierto"); reserva.style.height = "0px"; reserva.style.marginTop = "0px"; return; }
+      // El anclaje de scroll se apaga solo durante la operacion: Chrome elige
+      // su ancla en el estado intermedio y bajaba la pagina el alto que solto
+      // el panel. El cambio neto es cero por construccion.
+      const raiz = document.documentElement;
+      const anclaPrevia = raiz.style.overflowAnchor;
+      raiz.style.overflowAnchor = "none";
+      const antes = posSiguiente(panel);
+      panel.classList.add("pegado");
+      reserva.style.height = "1px";
+      let margen = 0;
+      for (let i = 0; i < 3; i++) {
+        margen += antes - posSiguiente(panel);
+        reserva.style.marginTop = margen + "px";
+      }
+      void raiz.offsetHeight;
+      raiz.style.overflowAnchor = anclaPrevia;
+    };
+    // Se compacta solo cuando el contenido que sigue al panel ya llego a la
+    // barra compacta. Antes de eso el panel completo queda fijo y tapa la
+    // franja que soltaria al compactarse; si se compactara apenas se fija, la
+    // reserva quedaria a la vista como un hueco vacio bajo la barra.
+    const evaluar = (seccion, visible) => {
+      for (const [panel, centinela] of seccion.panelesDentro ?? []) {
+        if (!panel.classList.contains("pegado")) panel.alturaLlena = panel.offsetHeight;
+        const umbral = Math.max(0, (panel.alturaLlena || 0) - (panel.alturaCompacta || 56));
+        fijar(panel, visible && centinela.getBoundingClientRect().top < -umbral);
+        if (panel.classList.contains("pegado")) panel.alturaCompacta = panel.offsetHeight;
+      }
+    };
+    const seccionesVisibles = new Set();
+    let pendiente = false;
+    if (!vigiaPanel && "IntersectionObserver" in window) addEventListener("scroll", () => {
+      if (pendiente) return;
+      pendiente = true;
+      requestAnimationFrame(() => { pendiente = false; for (const s of seccionesVisibles) evaluar(s, true); });
+    }, {passive: true});
+    vigiaPanel ??= ("IntersectionObserver" in window) ? new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting) seccionesVisibles.add(e.target); else seccionesVisibles.delete(e.target);
+        evaluar(e.target, e.isIntersecting);
+      }
+    }, {threshold: [0, 1]}) : null;
+    let n = 0;
+    for (const panel of document.querySelectorAll("#observablehq-main .panel-filtros:not([data-compacto]):not([data-sin-pegar])")) {
+      panel.setAttribute("data-compacto", "");
+      if (!panel.id) panel.id = "panel-filtros-" + (++n) + "-" + Math.random().toString(36).slice(2, 7);
+      const boton = document.createElement("button");
+      boton.type = "button";
+      boton.className = "panel-boton";
+      boton.setAttribute("aria-expanded", "false");
+      boton.setAttribute("aria-controls", panel.id);
+      boton.textContent = "Filtros";
+      boton.addEventListener("click", () => {
+        const abierto = panel.classList.toggle("abierto");
+        boton.setAttribute("aria-expanded", String(abierto));
+        boton.textContent = abierto ? "Cerrar filtros" : "Filtros";
+      });
+      panel.prepend(boton);
+      // Al recibir el foco un control del panel fijo, el navegador lo trae a
+      // la vista con la posicion que tenia antes de fijarse. Se devuelve.
+      panel.addEventListener("focusin", () => {
+        if (!panel.classList.contains("pegado")) return;
+        const y = yEstable;
+        requestAnimationFrame(() => { if (Math.abs(scrollY - y) > 40) scrollTo({top: y, behavior: "instant"}); });
+      });
+      const centinela = document.createElement("div");
+      centinela.className = "panel-centinela";
+      centinela.setAttribute("aria-hidden", "true");
+      panel.before(centinela);
+      const reserva = document.createElement("div");
+      reserva.className = "panel-reserva";
+      reserva.setAttribute("aria-hidden", "true");
+      reserva.style.height = "0px";
+      panel.after(reserva);
+      panel.reserva = reserva;
+      const seccion = panel.parentElement;
+      seccion.panelesDentro ??= [];
+      seccion.panelesDentro.push([panel, centinela]);
+      vigiaPanel?.observe(seccion);
+    }
   };
 
   // Framework no expone una opción para traducir el buscador.
@@ -338,6 +438,7 @@ export default {
     medir();
     salto();
     botonTema();
+    panelesCompactos();
     buscadorEnEspanol();
     accesibilidadChrome();
     accesibilidadFiguras();
@@ -346,7 +447,7 @@ export default {
       let pendiente = null;
       new MutationObserver(() => {
         if (pendiente) return;
-        pendiente = setTimeout(() => { pendiente = null; accesibilidadFiguras(); }, 120);
+        pendiente = setTimeout(() => { pendiente = null; accesibilidadFiguras(); panelesCompactos(); }, 120);
       }).observe(main, {childList: true, subtree: true});
     }
     const cabecera = document.querySelector("#observablehq-sidebar > ol:first-child");

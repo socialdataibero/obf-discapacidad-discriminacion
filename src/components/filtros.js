@@ -173,6 +173,10 @@ export function panelFiltros(datos, {fuente, mostrarEntidad = null,
     if (!tipoDiscWrap) return;
     const mostrar = comparacion.value === "disc-sexo" && tiposDisc.length > 1;
     tipoDiscWrap.style.display = mostrar ? "" : "none";
+    // Si el dominio era el único campo de «Entre quiénes», el grupo entero se
+    // oculta: un rótulo de grupo sin controles se lee como un filtro roto.
+    const caja = tipoDiscWrap.closest(".panel-grupo");
+    if (caja) caja.hidden = ![...caja.querySelectorAll(".panel-campos > *")].some((c) => c.style.display !== "none");
   }
   // "Brazos o manos" o "Bañarse o vestirse" a secas leen como partes del
   // cuerpo, no como el dominio de dificultad que son. Con prefijo quedan
@@ -219,9 +223,18 @@ export function panelFiltros(datos, {fuente, mostrarEntidad = null,
   }
 
   const controles = [comparacion, anio, entidad, edad, decilInput].filter(Boolean);
+  // Grupos rotulados de lo grande a lo específico (Plantilla, R52): primero
+  // qué se compara, cuándo y dónde; después entre quiénes. Cada grupo es un
+  // fieldset con su legend, y los campos van en la misma rejilla para que las
+  // columnas queden alineadas entre grupos.
+  const grupoDonde = [comparacion, anio, entidad].filter(Boolean);
+  const grupoQuienes = [edad, decilInput, tipoDiscWrap].filter(Boolean);
+  const grupo = (leyenda, campos) => campos.length
+    ? html`<fieldset class="panel-grupo"><legend>${leyenda}</legend><div class="panel-campos">${campos}</div></fieldset>`
+    : "";
   const cont = html`<div class="panel-filtros">
-    ${controles}
-    ${tipoDiscWrap ?? ""}
+    ${grupo("Qué se compara y dónde", grupoDonde)}
+    ${grupo("Entre quiénes", grupoQuienes)}
     ${meta.nota ? html`<p class="panel-nota">${meta.nota}</p>` : ""}
   </div>`;
 

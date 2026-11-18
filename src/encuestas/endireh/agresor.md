@@ -2,6 +2,8 @@
 title: Quién ejerce la violencia
 ---
 
+<p class="capitulo-antetitulo">ENDIREH</p>
+
 # Quién ejerce la violencia
 
 <p class="hero-entrada">La misma violencia se lee distinto según quién la ejerce. Para una mujer con discapacidad que depende de alguien para bañarse, comer o salir, que ese alguien sea el agresor cambia por completo lo que significa denunciar o irse. Cada barra tiene su propio denominador: solo entran las mujeres expuestas a ese ámbito.</p>

@@ -2,6 +2,8 @@
 title: Tecnología y conectividad
 ---
 
+<p class="capitulo-antetitulo">ENIGH</p>
+
 # Tecnología y conectividad
 
 <p class="hero-entrada">Conexión, aparatos y servicios de comunicación del HOGAR, no de la persona: la ENIGH pregunta si la vivienda cuenta con ellos. El uso personal de internet se mide con la ENDUTIH, en sus propias páginas.</p>

@@ -46,7 +46,7 @@
   --brand-red-dark: #9c0d16;
   --brand-dark: #1d1d1b;
   --brand-gray: #6b6966;
-  --brand-light-gray: #f6f6f6;
+  --brand-light-gray: #f5f5f2;
 
   /* Capa semántica (consumida por el chrome: sidebar/header/footer).
      Da nombres de intención sobre la paleta de marca, para que los
@@ -60,8 +60,26 @@
      blanco y 5.2:1 sobre la superficie gris, y conserva el matiz cálido. */
   --text-secondary: #4a4845;
   --text-muted: var(--brand-gray);
-  --border-subtle: color-mix(in srgb, var(--brand-dark) 12%, transparent);
-  --border-strong: color-mix(in srgb, var(--brand-dark) 22%, transparent);
+  /* Bordes de tono y no de opacidad, como en la Plantilla: un borde
+     translúcido cambia de color según lo que tenga detrás. */
+  --border-subtle: #dedcd6;
+  --border-strong: #b4b1a9;
+  /* Nombres de la Plantilla (paleta.js de Plantilla, tokensCss) sobre los
+     tokens propios, para que las reglas nuevas lean lo mismo que el libro. */
+  --fondo: var(--surface-1);
+  --fondo-2: var(--surface-2);
+  --fondo-3: var(--surface-3);
+  --tinta: var(--text-primary);
+  --tinta-2: var(--text-secondary);
+  --tinta-3: var(--text-muted);
+  --borde: var(--border-subtle);
+  --borde-fuerte: var(--border-strong);
+  /* Rojo de texto chico sobre gris: #c4101b (4.9:1 sobre #f5f5f2). */
+  --rojo: #c4101b;
+  --rojo-fuerte: #9c0d16;
+  /* Ancho común de figura, panel de filtros y desplegables (R42). */
+  --ancho-figura: 1320px;
+  --radio: 8px;
 
   /* Elevación en dos capas: una sombra de contacto corta y muy tenue, y una
      difusa que separa la tarjeta del fondo. Una sola sombra grande se lee
@@ -71,20 +89,16 @@
   --radio-1: 8px;
   --radio-2: 12px;
 
-  /* Tinta de la portada del libro. La cubierta pinta su propio fondo oscuro
-     en los dos modos —representa un objeto real, no una superficie de la
-     interfaz— así que su texto es blanco SIEMPRE y no puede leer
-     --surface-1: en modo oscuro esa variable es casi negra y el título de la
-     cubierta desaparecería sobre su propio fondo. */
-  --tinta-portada: #ffffff;
-
-  /* El papel de esa misma cubierta: el reverso exacto de --tinta-portada, y
-     por eso tampoco se redefine en el bloque oscuro. Antes la cubierta leía
-     --brand-dark, que SÍ se invierte entre temas (#1d1d1b en claro, #ecebe8
-     en oscuro), así que en modo oscuro el fondo se volvía casi blanco
-     mientras la tinta seguía siendo blanca: el título, el año y el logo
-     desaparecían sobre su propia portada. */
-  --papel-portada: #1d1d1b;
+  /* Tinta y papel de la portada del libro (tapa clara «La escucha»). La
+     cubierta representa un objeto real, no una superficie de la interfaz,
+     así que conserva sus colores en los dos temas: ninguno de los dos se
+     redefine en el bloque oscuro. Si leyera --brand-dark o --surface-1, que
+     sí se invierten, de noche la tinta quedaría clara sobre el papel claro y
+     el título desaparecería. */
+  --tinta-portada: #1d1d1b;
+  --papel-portada: #f8f5ee;
+  /* El rojo de la tapa tampoco sigue al de marca, que de noche se aclara. */
+  --rojo-portada: #c4101b;
 
   /* Placa de los chips de instituciones (pie y portada). Fija a propósito y
      sin redefinir en oscuro: los logos de INIDE (gris sobre blanco) y de
@@ -129,9 +143,13 @@
   --tablero-superficie: var(--surface-3);
 
   /* Overrides de Observable Framework */
-  --sans-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  /* Tipografía de la Plantilla de Social Data IBERO: Newsreader para la
+     lectura y los títulos, Schibsted Grotesk para la interfaz, los rótulos y
+     las cifras. Se cargan en globalStylesheets de la configuración. */
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans-serif: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", Roboto,
     Helvetica, Arial, sans-serif;
-  --monospace: "JetBrains Mono", Menlo, Consolas, monospace;
+  --monospace: ui-monospace, Consolas, Menlo, monospace;
   --theme-foreground: var(--text-primary);
   --theme-foreground-focus: var(--brand-red);
   --theme-background-a: var(--surface-1);
@@ -213,8 +231,8 @@
        percibe, y el borde termina de definir el borde de cada bloque.
        En oscuro la capa elevada es la MÁS CLARA, al revés que en claro, donde
        la tarjeta es blanca sobre gris. */
-    --surface-1: #0a0a09;
-    --surface-2: #131312;
+    --surface-1: #0f0f0e;
+    --surface-2: #191918;
     --surface-3: #1e1e1c;
     --text-primary: #ecebe8;
     --text-secondary: #c9c7c2;
@@ -223,8 +241,11 @@
        borde al 14% es invisible. El sutil queda en 1.5:1 contra la tarjeta y
        el fuerte en 2:1, que es lo que hace legible el contorno de un bloque
        cuando su fondo apenas se separa del de la página. */
-    --border-subtle: color-mix(in srgb, #ecebe8 22%, transparent);
-    --border-strong: color-mix(in srgb, #ecebe8 38%, transparent);
+    --border-subtle: #3a3a37;
+    --border-strong: #5f5e59;
+    /* Rojo de texto en oscuro (R111). */
+    --rojo: #f27076;
+    --rojo-fuerte: #f27076;
 
     --sombra-1: 0 1px 2px rgb(0 0 0 / 0.5);
     --sombra-2: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.45);
@@ -268,12 +289,6 @@ h6 {
   letter-spacing: -0.01em;
 }
 
-h1 {
-  font-size: 2rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 3px solid var(--brand-red);
-  margin-bottom: 1rem;
-}
 
 h2 {
   font-size: 1.45rem;
@@ -321,33 +336,6 @@ a[href]:focus {
   text-decoration-color: currentColor;
 }
 
-/* --- 6. Details / Summary (reemplaza estilos inline de capítulos) --- */
-details {
-  margin: 0.75rem 0;
-}
-
-details summary {
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-family: var(--sans-serif);
-  font-weight: 500;
-  color: var(--brand-dark);
-  padding: 0.4rem 0;
-  transition: color 0.15s ease;
-}
-
-details summary:hover {
-  color: var(--brand-red);
-}
-
-details summary::marker {
-  color: var(--brand-red);
-}
-
-details[open] summary {
-  margin-bottom: 0.25rem;
-}
-
 /* --- 7. Bloques de código --- */
 pre {
   background-color: var(--brand-light-gray);
@@ -383,265 +371,6 @@ tt {
   line-height: 1.6;
   color: var(--theme-foreground-alt);
   padding: 0.3rem 0;
-}
-
-/* --- 9. Cards --- */
-/* Tarjeta: definición ÚNICA. Estaba repartida en cuatro bloques de esta hoja
-   —uno por tablero del que se heredó CSS— y aunque cada uno aportaba una
-   propiedad distinta y no se pisaban, bastaba con que dos tocaran la misma
-   para que ganara la de abajo en silencio. Si hace falta cambiar el aspecto de
-   una tarjeta, se cambia aquí. */
-.card {
-  /* Costado gris y no rojo. El acento de marca se acumulaba con el titulo en
-     rojo y con la cifra destacada, y de los tres el que sobraba era la franja.
-     El borde superior se quita del todo: el de 1 px que pone `card.css` de
-     Framework cierra la tarjeta por arriba sin dejar hueco. */
-  border-left: 4px solid var(--border-subtle);
-  border-radius: var(--radio-2);
-  box-shadow: var(--sombra-1);
-  /* Color explícito y no heredado: la tarjeta pinta su fondo, así que pinta
-     también su texto. Depender de --theme-foreground acopla su legibilidad a
-     un token que esta hoja no controla, y ahí apareció el negro sobre negro. */
-  color: var(--text-primary);
-}
-
-/* Título de las tarjetas de navegación de la portada, en rojo de marca como
-   los títulos de gráfica y los rótulos del bloque de fuentes: los tres son
-   encabezados de bloque y comparten el mismo código de color. */
-#observablehq-main .card > h3 {
-  margin: 0 0 0.4rem;
-  color: var(--brand-red);
-}
-:root[data-tema="oscuro"] #observablehq-main .card > h3 {
-  /* El rojo pleno da 4.32:1 sobre la tarjeta oscura; este escalón, 5.6:1. */
-  color: #f06a70;
-}
-
-/* Tarjetas de navegación de la portada, compactas: son un índice visual, no
-   un resumen. Con el texto a tamaño de párrafo cada una ocupaba media pantalla
-   y las ocho no cabían de un vistazo. */
-#observablehq-main .grid-cols-2 > .card {
-  padding: 0.7rem 0.85rem;
-}
-#observablehq-main .grid-cols-2 > .card > h3 {
-  font-size: 0.92rem;
-}
-#observablehq-main .grid-cols-2 > .card > p {
-  margin: 0 0 0.35rem;
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--text-secondary);
-}
-#observablehq-main .grid-cols-2 > .card > p:last-child {
-  margin-bottom: 0;
-  font-size: 0.78rem;
-}
-
-/* --- 10. Tablas --- */
-thead tr {
-  border-bottom: solid 2px var(--brand-red);
-}
-
-/* --- 11. Separadores --- */
-hr {
-  background: no-repeat center/100% 1px
-    linear-gradient(to right, transparent, var(--brand-gray), transparent);
-}
-
-/* --- 12. Sidebar --- */
-
-/* 12a. Base */
-#observablehq-sidebar {
-  font-family: var(--sans-serif);
-  background: var(--surface-2);
-  color: var(--text-primary);
-}
-
-/* 12b. Separadores entre secciones */
-#observablehq-sidebar > details,
-#observablehq-sidebar > section {
-  border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 0.5rem;
-  margin: 0.35rem 0;
-}
-
-#observablehq-sidebar > details:last-child,
-#observablehq-sidebar > section:last-child {
-  border-bottom: none;
-}
-
-/* 12c. Headers de sección */
-#observablehq-sidebar summary {
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  position: relative;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-#observablehq-sidebar summary::before {
-  content: "";
-  position: absolute;
-  left: -0.5rem;
-  top: 0.35rem;
-  bottom: 0.35rem;
-  width: 3px;
-  background: var(--brand-red);
-  border-radius: 2px;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-#observablehq-sidebar details[open] > summary::before,
-#observablehq-sidebar details.observablehq-section-active > summary::before {
-  opacity: 1;
-}
-
-#observablehq-sidebar details summary:hover {
-  color: var(--brand-red);
-  background: color-mix(in srgb, var(--brand-red) 4%, transparent);
-}
-
-/* Caret del chevron */
-#observablehq-sidebar details summary::after {
-  background: var(--brand-gray);
-  transition: transform 250ms ease, background 0.2s ease;
-}
-
-#observablehq-sidebar details summary:hover::after {
-  background: var(--brand-red);
-}
-
-/* 12d. Links de capítulo */
-#observablehq-sidebar .observablehq-link a {
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: color-mix(in srgb, var(--text-primary) 75%, transparent);
-  transition: color 0.15s ease, background-color 0.15s ease;
-}
-
-#observablehq-sidebar .observablehq-link a:hover {
-  color: var(--brand-red);
-  background: color-mix(in srgb, var(--brand-red) 5%, transparent);
-}
-
-/* 12e. Página activa */
-#observablehq-sidebar .observablehq-link-active a {
-  color: var(--brand-red);
-  font-weight: 600;
-  background: color-mix(in srgb, var(--brand-red) 6%, transparent);
-}
-
-#observablehq-sidebar .observablehq-link-active::before {
-  background: var(--brand-red);
-}
-
-/* 12f. Bloque de marca (home link sticky con logo + título + sutítulo) */
-/* Anulamos `position: sticky` del tema default: con un brand vertical alto
-   (logo 72px + título + subtítulo) el sticky robaría demasiado espacio del
-   sidebar al scrollear. `relative` preserva el contexto para el ::before
-   que pinta el fondo con `inset: 0 -0.5rem`. */
-#observablehq-sidebar > ol:first-child {
-  position: relative;
-  top: auto;
-  background: var(--surface-2);
-  border-bottom: 1px solid var(--border-subtle);
-  margin-bottom: 0.35rem;
-}
-
-#observablehq-sidebar > ol:first-child::before {
-  background: var(--surface-2);
-}
-
-/* El primer <li> contiene el <a href="/"> que envuelve el bloque de marca:
-   se anula el padding/hover de link normal y se deja respirar al brand. */
-#observablehq-sidebar > ol:first-child > li.observablehq-link {
-  padding: 0;
-  margin: 0;
-}
-
-/* El tema default de Observable Framework fija `height: calc(var(--observablehq-header-height) - 1rem)`
-   al <a> del primer <li> del sidebar (pensado para un brand de una sola línea). Lo anulamos
-   para que el bloque vertical (logo + título + subtítulo) pueda crecer a su altura natural. */
-#observablehq-sidebar > ol:first-child > li.observablehq-link a {
-  display: block;
-  height: auto;
-  padding: 1rem 0.5rem 0.9rem;
-  background: transparent;
-  border-radius: 6px;
-  transition: background-color 0.15s ease;
-}
-
-#observablehq-sidebar > ol:first-child > li.observablehq-link a:hover {
-  background: color-mix(in srgb, var(--brand-red) 6%, transparent);
-}
-
-.sidebar-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 0.25rem 0;
-  text-align: center;
-  min-width: 0;
-}
-
-.sidebar-brand-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 72px;
-  max-width: 80%;
-  flex-shrink: 0;
-}
-
-.sidebar-brand-logo svg {
-  display: block;
-  height: 100%;
-  width: auto;
-  max-width: 100%;
-}
-
-/* En modo oscuro el logo se pierde: su SVG lleva el negro de marca (#13110c)
-   escrito dentro, así que las letras y los nodos oscuros quedan invisibles
-   sobre el sidebar. Se recolorean SOLO esas piezas (la clase .cls-3 del
-   archivo) y no todo el logo, para conservar los dos rojos y el gris que le
-   dan identidad: una versión monocroma del logo perdería el rojo. */
-:root[data-tema="oscuro"] .sidebar-brand-logo svg .cls-3 {
-  fill: var(--text-primary);
-}
-
-.sidebar-brand-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-width: 0;
-  line-height: 1.2;
-}
-
-.sidebar-brand-title {
-  font-family: var(--sans-serif);
-  font-weight: 700;
-  /* Grande, para que domine sobre "Observatorio". */
-  font-size: 1.3rem;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-
-/* "Observatorio" bajo el "PISA": más pequeño, sin negritas y sin versalitas.
-   El contraste de tamaño y peso entre las dos líneas es lo que da el aire
-   moderno; poner las dos en mayúsculas y en negrita las igualaba y el
-   conjunto se leía como una sigla larga. */
-.sidebar-brand-obs {
-  font-family: var(--sans-serif);
-  font-size: 0.78rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--text-secondary);
-  margin-top: -0.1rem;
 }
 
 /* 12g. Búsqueda
@@ -719,19 +448,6 @@ hr {
   background: var(--brand-red);
 }
 
-/* 12i. Pager en español */
-#observablehq-footer nav a[rel="prev"]::before {
-  content: "Capítulo anterior";
-}
-
-#observablehq-footer nav a[rel="next"]::before {
-  content: "Siguiente capítulo";
-}
-
-#observablehq-footer nav a:hover {
-  border-color: var(--brand-red);
-}
-
 /* --- 14. Footer --- */
 #observablehq-footer {
   font-family: var(--sans-serif);
@@ -767,7 +483,7 @@ hr {
 
 .book-footer-col-title {
   margin: 0 0 0.35rem 0;
-  font-family: var(--monospace);
+  font-family: var(--sans-serif);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -803,7 +519,7 @@ hr {
 }
 
 .instituciones-eyebrow {
-  font-family: var(--monospace);
+  font-family: var(--sans-serif);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -916,24 +632,6 @@ hr {
 
 /* --- 17. Index / Home — portada, metadata editorial y citación --- */
 
-/* Los enlaces "Ir a X" de las tarjetas llevan la flecha puesta por CSS y no
-   en el texto: así el copy se lee bien solo (lector de pantalla, texto
-   copiado) y la flecha queda como lo que es, un detalle visual. */
-.card p a::after {
-  content: " \2192";
-}
-
-/* Numeración discreta de las tarjetas de navegación de la portada: un
-   contador visual y no semántico (aria-hidden), antes del título, en el
-   mismo tono monoespaciado tenue que los demás rótulos del tablero. */
-.card-numero {
-  margin-right: 0.5em;
-  font-family: var(--monospace);
-  font-size: 0.68rem;
-  font-weight: 500;
-  color: var(--text-muted);
-}
-
 /* Hero principal: contenido + portada animada lado a lado */
 .book-hero {
   display: grid;
@@ -954,20 +652,20 @@ hr {
 }
 
 .book-hero-eyebrow {
-  font-family: var(--monospace);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-family: var(--sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--brand-red);
   margin-bottom: 0.25rem;
 }
 
 .book-hero-title {
-  font-family: var(--sans-serif);
-  font-size: clamp(2rem, 3.5vw, 3rem);
-  font-weight: 700;
-  line-height: 1.05;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 1.2rem + 2.4vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.04;
   letter-spacing: -0.02em;
   color: var(--brand-dark);
   margin: 0;
@@ -976,7 +674,8 @@ hr {
 }
 
 .book-hero-subtitle {
-  font-size: clamp(1.05rem, 1vw + 0.7rem, 1.3rem);
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1vw + 0.75rem, 1.35rem);
   font-weight: 500;
   line-height: 1.4;
   color: color-mix(in srgb, var(--brand-dark) 78%, transparent);
@@ -984,8 +683,9 @@ hr {
 }
 
 .book-hero-abstract {
-  font-size: 1rem;
-  line-height: 1.65;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.6;
   color: color-mix(in srgb, var(--brand-dark) 70%, transparent);
   margin: 0.35rem 0 1rem;
   max-width: 60ch;
@@ -1034,568 +734,190 @@ a.book-cta-primary:focus-visible {
   box-shadow: 0 8px 22px color-mix(in srgb, var(--brand-red) 35%, transparent);
 }
 
-/* Bloque de metadata editorial */
-.book-meta-grid {
-  display: grid;
-  /* 240px y no los 190 de obs-data-book: allá el contenido ocupa todo el
-     ancho de la ventana, y aquí el tablero le cede espacio al sidebar, así
-     que con 190 entraban dos columnas espachurradas en vez de las tres o
-     cuatro holgadas del libro. Con el mínimo más alto, o caben cómodas o
-     el auto-fit las manda a una sola. */
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem 2rem;
-  margin: 0 0 2.5rem;
-  padding: 1.5rem 1.75rem;
-  border: 1px solid color-mix(in srgb, var(--brand-gray) 28%, transparent);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--brand-light-gray) 55%, transparent);
-}
-
-.book-meta-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-}
-
-.book-meta-field--wide {
-  grid-column: 1 / -1;
-}
-
-.book-meta-label {
-  font-family: var(--sans-serif);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--brand-gray);
-  margin: 0;
-}
-
-.book-meta-value {
-  font-size: 0.98rem;
-  font-weight: 500;
-  color: var(--brand-dark);
-  line-height: 1.4;
-  word-break: break-word;
-}
-
-.book-meta-sub {
-  font-size: 0.78rem;
-  /* Antes: tinta al 55 % (#80807f, 3.78:1). La tinta secundaria da 5.5:1. */
-  color: var(--text-muted);
-  line-height: 1.35;
-}
-
-.book-meta-placeholder {
-  font-style: italic;
-  color: color-mix(in srgb, var(--brand-gray) 95%, transparent);
-  font-weight: 400;
-}
-
-.book-meta-link {
-  color: var(--brand-red);
-  text-decoration: none;
-  font-weight: 500;
-  border-bottom: 1px dotted
-    color-mix(in srgb, var(--brand-red) 50%, transparent);
-  width: fit-content;
-  word-break: break-all;
-}
-
-.book-meta-link:hover {
-  color: var(--brand-red-dark);
-  border-bottom-style: solid;
-}
-
-.book-authors {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  max-width: none;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  column-gap: 0.75rem;
-  row-gap: 0.5rem;
-}
-
-.book-authors li {
-  flex: 1 1 auto;
-  min-width: max-content;
-  margin: 0;
-  line-height: 1.5;
-  font-size: 0.95rem;
-  color: var(--brand-dark);
-  white-space: nowrap;
-}
-
-.book-authors .orcid-icon {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  vertical-align: text-bottom;
-  margin-left: 0.2rem;
-  opacity: 0.85;
-  transition: opacity 0.15s ease;
-}
-
-.book-authors .mail-icon {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  vertical-align: text-bottom;
-  margin-left: 0.15rem;
-  color: var(--brand-red);
-  opacity: 0.85;
-  transition: opacity 0.15s ease;
-}
-
-.book-authors a:hover .orcid-icon,
-.book-authors a:hover .mail-icon {
-  opacity: 1;
-}
-
-/* Cómo citar */
-.book-citation {
-  margin: 0 0 2.5rem;
-  padding: 1.5rem 1.75rem;
-  border: 1px solid color-mix(in srgb, var(--brand-gray) 28%, transparent);
-  border-radius: 10px;
-  background: var(--surface-1);
-  position: relative;
-}
-
-.book-citation-header {
-  margin-bottom: 1rem;
-}
-
-.book-citation-header h2 {
-  font-size: 1.15rem;
-  font-weight: 700;
-  margin: 0 0 0.35rem;
-  color: var(--brand-dark);
-  border: none;
-  padding: 0;
-  letter-spacing: -0.005em;
-  text-transform: none;
-}
-
-.book-citation-header p {
-  font-size: 0.88rem;
-  color: color-mix(in srgb, var(--brand-dark) 65%, transparent);
-  margin: 0;
-  line-height: 1.5;
-}
-
-.book-citation-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem;
-  border-bottom: 1px solid
-    color-mix(in srgb, var(--brand-gray) 30%, transparent);
-  margin-bottom: 1rem;
-}
-
-.book-citation-tab {
-  appearance: none;
-  background: transparent;
-  border: none;
-  padding: 0.55rem 0.95rem;
-  font-family: var(--sans-serif);
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--text-muted); /* tinta al 60 % daba 4.48:1 */
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.book-citation-tab:hover {
-  color: var(--brand-red);
-}
-
-.book-citation-tab.is-active {
-  color: var(--brand-red);
-  border-bottom-color: var(--brand-red);
-  font-weight: 600;
-}
-
-.book-citation-tab:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--brand-red) 50%, transparent);
-  outline-offset: 2px;
-  border-radius: 3px;
-}
-
-.book-citation-panel {
-  position: relative;
-  padding: 0.25rem 0;
-}
-
-.book-citation-text {
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: var(--brand-dark);
-  padding-right: 5.5rem;
-}
-
-.book-citation-bibtex {
-  font-family: var(--monospace);
-  font-size: 0.82rem;
-  line-height: 1.55;
-  background: color-mix(in srgb, var(--brand-dark) 4%, transparent);
-  border-left: 3px solid var(--brand-red);
-  border-radius: 4px;
-  padding: 1rem 1.25rem 1rem 1.25rem;
-  margin: 0;
-  overflow-x: auto;
-  color: var(--brand-dark);
-  white-space: pre;
-}
-
-.book-citation-bibtex code {
-  background: none;
-  padding: 0;
-  font-size: inherit;
-  color: inherit;
-  font-family: inherit;
-}
-
-.book-citation-copy {
-  position: absolute;
-  top: 0;
-  right: 0;
-  appearance: none;
-  border: 1px solid color-mix(in srgb, var(--brand-gray) 45%, transparent);
-  background: var(--surface-1);
-  color: var(--brand-dark);
-  padding: 0.35rem 0.75rem;
-  font-size: 0.78rem;
-  font-weight: 600;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease,
-    border-color 0.15s ease;
-}
-
-.book-citation-copy:hover,
-.book-citation-copy:focus-visible {
-  background: var(--brand-red);
-  color: var(--surface-1);
-  border-color: var(--brand-red);
-}
-
-.book-citation-copy--code {
-  top: 0.85rem;
-  right: 0.85rem;
-}
-
-.book-citation-feedback {
-  font-size: 0.78rem;
-  color: var(--brand-red);
-  margin-top: 0.5rem;
-  min-height: 1em;
-}
-
 /* --- 18b. Portada del libro --- */
+/* Tapa «La escucha»: libro claro en perspectiva con la mujer de perfil con
+   implante coclear (ilustración del equipo de Social Data IBERO, corregida),
+   grande y cortada abajo como un retrato. Es un objeto, no una superficie de
+   la interfaz: conserva papel y tinta en los dos temas (--papel-portada,
+   --tinta-portada) y solo su sombra y su canto se ajustan de noche.
+   Las medidas internas van en cqw de la tapa, que mide 100 de ancho y 143 de
+   alto, para que título, figura y pie escalen juntos con el libro. */
 .book-cover {
-  perspective: 1100px;
-  align-self: start;
-  width: 100%;
-  max-width: 260px;
+  align-self: center;
   justify-self: start;
+  width: 100%;
+  max-width: 280px;
 }
 
-.book-cover-inner {
+.book-cover .libro {
+  width: 100%;
+  aspect-ratio: 0.7;
+  perspective: 1600px;
+}
+
+.book-cover .libro-cuerpo {
   position: relative;
   width: 100%;
-  aspect-ratio: 3 / 4;
-  background-color: var(--papel-portada);
-  background-image: radial-gradient(
-      ellipse at 50% 42%,
-      color-mix(in srgb, var(--brand-red) 16%, transparent) 0%,
-      transparent 55%
-    ),
-    radial-gradient(
-      circle at 85% 90%,
-      color-mix(in srgb, var(--brand-red) 10%, transparent) 0%,
-      transparent 45%
-    ),
-    radial-gradient(
-      color-mix(in srgb, var(--tinta-portada) 6%, transparent) 1px,
-      transparent 1.2px
-    ),
-    linear-gradient(160deg, #141413 0%, var(--papel-portada) 45%, #2a2a28 100%);
-  background-size: auto, auto, 14px 14px, auto;
-  background-position: center, center, 0 0, center;
-  border-radius: 4px 12px 12px 4px;
-  box-shadow: inset 0 0 60px color-mix(in srgb, #000 55%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--tinta-portada) 8%, transparent),
-    -4px 0 0 0 color-mix(in srgb, var(--papel-portada) 92%, transparent),
-    -6px 1px 0 0 color-mix(in srgb, var(--papel-portada) 75%, transparent),
-    6px 12px 32px color-mix(in srgb, var(--papel-portada) 45%, transparent),
-    0 18px 40px color-mix(in srgb, var(--brand-red) 10%, transparent);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.75rem, 1.2vw, 1.25rem);
-  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1rem, 1.8vw, 1.5rem);
-  overflow: hidden;
-  transform: rotateY(-4deg);
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  height: 100%;
   transform-style: preserve-3d;
+  transform: rotateY(-16deg) rotateX(3deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* El libro se endereza al pasar el mouse, y nada más: se probó una
-   flotación permanente y estorbaba justamente cuando alguien intenta leer
-   el título sin acercar el cursor. La cubierta se queda quieta; el
-   movimiento vive en las líneas y en el reflejo. */
-.book-cover:hover .book-cover-inner {
-  transform: rotateY(0deg) translateZ(4px);
+/* Se endereza al pasar el mouse, y nada más: el movimiento permanente detrás
+   de un título que se lee estorba. */
+.book-cover .libro:hover .libro-cuerpo {
+  transform: rotateY(-6deg) rotateX(1deg);
 }
 
-/* Reflejo que cruza la cubierta, como la luz sobre un libro real. Va en su
-   propio elemento y NO en ::after, que en esta misma tarjeta ya dibuja el
-   marco interno: reutilizarlo habría borrado el marco.
-
-   Pasa cada siete segundos, desfasado del destello de la franja roja para
-   que no parpadeen juntos. */
-.book-cover-brillo {
+.book-cover .tapa {
   position: absolute;
   inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(
-    100deg,
-    transparent 35%,
-    color-mix(in srgb, var(--tinta-portada) 12%, transparent) 48%,
-    transparent 62%
-  );
-  opacity: 0;
-  animation: cover-reflejo 7s ease-in-out infinite;
-}
-
-@keyframes cover-reflejo {
-  0%,
-  62% {
-    opacity: 0;
-    transform: translateX(-60%);
-  }
-  70% {
-    opacity: 1;
-  }
-  85%,
-  100% {
-    opacity: 0;
-    transform: translateX(60%);
-  }
-}
-
-/* Viñeta / brillo superior sobre todo el fondo */
-.book-cover-inner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--tinta-portada) 6%, transparent) 0%,
-      transparent 30%
-    ),
-    linear-gradient(
-      0deg,
-      color-mix(in srgb, #000 45%, transparent) 0%,
-      transparent 40%
-    );
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Marco interno tenue */
-.book-cover-inner::after {
-  content: "";
-  position: absolute;
-  inset: 14px;
-  border: 1px solid color-mix(in srgb, var(--tinta-portada) 8%, transparent);
-  border-radius: 2px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.book-cover-accent {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 6px;
-  background: linear-gradient(
-    90deg,
-    var(--brand-red-dark),
-    var(--brand-red) 50%,
-    var(--brand-red-dark)
-  );
   overflow: hidden;
-  z-index: 3;
-  box-shadow: 0 0 14px color-mix(in srgb, var(--brand-red) 55%, transparent);
+  border-radius: 3px 8px 8px 3px;
+  background: var(--papel-portada);
+  color: var(--tinta-portada);
+  box-shadow: 0 30px 60px -20px rgb(29 29 27 / 0.35),
+    0 12px 24px -12px rgb(29 29 27 / 0.25);
+  container-type: inline-size;
 }
 
-.book-cover-accent-shimmer {
+/* Lomo: sombra y brillo de la bisagra, en su propio pseudo-elemento. */
+.book-cover .tapa::before {
+  content: "";
   position: absolute;
-  inset: 0;
+  inset: 0 auto 0 0;
+  width: 7%;
+  z-index: 4;
+  pointer-events: none;
   background: linear-gradient(
     90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.55) 50%,
+    rgb(0 0 0 / 0.28) 0%,
+    rgb(0 0 0 / 0.08) 35%,
+    rgb(255 255 255 / 0.22) 48%,
+    rgb(0 0 0 / 0.06) 62%,
     transparent 100%
   );
-  transform: translateX(-100%);
-  animation: cover-shimmer 6s ease-in-out infinite;
 }
 
-@keyframes cover-shimmer {
-  0%,
-  20% {
-    transform: translateX(-100%);
-  }
-  60%,
-  100% {
-    transform: translateX(100%);
-  }
+/* Canto de las hojas, girado hacia el fondo del lado derecho. */
+.book-cover .hojas {
+  position: absolute;
+  top: 1.2%;
+  bottom: 1.2%;
+  right: -9px;
+  width: 12px;
+  transform: rotateY(90deg) translateZ(-6px);
+  transform-origin: left center;
+  background: repeating-linear-gradient(90deg, #f4f2ee 0 1px, #e3e0da 1px 2px);
+  border-radius: 0 2px 2px 0;
 }
 
-/* La clase va en el propio <img>: el SVG del logo trae id="Capa_1" y clases
-   .cls-N, y como el sidebar ya lo inlina en la misma página, inlinarlo otra
-   vez aquí haría colisionar esos identificadores. Servido como imagen, cada
-   uno queda en su propio documento. */
-img.book-cover-logo {
-  height: auto;
-  display: block;
+.book-cover .tapa > * {
+  position: absolute;
+  margin: 0;
 }
 
-/* Contenido */
-.book-cover-logo {
-  position: relative;
-  z-index: 4;
-  /* Bajo el año, como firma: más ancho que cuando iba arriba, porque ahora
-     es el logo completo con el nombre y no solo el isotipo. */
-  width: 132px;
-  height: auto;
-  margin-top: 0.85rem;
-  opacity: 0.92;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
-  animation: cover-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: 0.1s;
-}
-
-.book-cover-text {
-  position: relative;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.45rem;
-  animation: cover-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: 0.25s;
-}
-
-.book-cover-eyebrow {
-  font-family: var(--monospace);
-  font-size: 0.58rem;
-  font-weight: 500;
+.book-cover .t-sello {
+  top: 7cqw;
+  left: 9cqw;
+  right: 7cqw;
+  z-index: 3;
+  font: 600 2.5cqw var(--sans-serif);
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--brand-red);
-  padding: 0.15rem 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--brand-red) 55%, transparent);
-  border-radius: 2px;
-  background: color-mix(in srgb, var(--brand-red) 10%, transparent);
+  color: var(--rojo-portada);
 }
 
-.book-cover-title {
-  font-family: var(--sans-serif);
-  font-size: clamp(1.15rem, 1.3vw + 0.7rem, 1.5rem);
-  font-weight: 700;
+.book-cover .t-titulo {
+  top: 15cqw;
+  left: 9cqw;
+  right: 8cqw;
+  max-width: none;
+  z-index: 3;
+  font: 500 8.6cqw/1.03 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
   color: var(--tinta-portada);
-  letter-spacing: -0.015em;
-  line-height: 1.15;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45),
-    0 0 24px color-mix(in srgb, var(--brand-red) 35%, transparent);
-  padding: 0.15rem 0;
-  position: relative;
 }
 
-.book-cover-title::after {
-  content: "";
+/* La palabra clave en su propio renglón: con el balanceo solo, «con» se
+   quedaba arriba con «Mujeres» y el rojo se partía en dos líneas. */
+.book-cover .t-titulo em {
   display: block;
-  width: 36px;
-  height: 2px;
-  /* 0.45rem abajo y no 0.1: el trazo quedaba pegado al subtítulo y su halo
-     rojo se encimaba con la primera línea, justo sobre "discapacidad". El
-     margen inferior tiene que cubrir el desenfoque del box-shadow, no solo
-     el grosor del trazo. */
-  margin: 0.55rem auto 0.45rem;
-  background: var(--brand-red);
-  border-radius: 2px;
-  box-shadow: 0 0 8px color-mix(in srgb, var(--brand-red) 70%, transparent);
+  font-style: normal;
+  color: var(--rojo-portada);
 }
 
-.book-cover-subtitle {
-  font-family: var(--sans-serif);
-  font-size: clamp(0.62rem, 0.35vw + 0.55rem, 0.74rem);
-  font-weight: 400;
-  font-style: italic;
-  color: color-mix(in srgb, var(--tinta-portada) 75%, transparent);
-  line-height: 1.45;
-  max-width: 95%;
+/* Posición de la tapa 5 de la prueba: fig("implante", -4, 0, 84), es decir,
+   84 cqw de alto con la proporción del SVG (930 × 1272). El halo del color del
+   papel separa el contorno de la figura del título si llegan a tocarse. */
+.book-cover .t-figura {
+  left: -4cqw;
+  bottom: 0;
+  width: 61.42cqw;
+  max-width: none;
+  height: auto;
+  display: block;
+  z-index: 2;
+  filter: drop-shadow(0 0 0.7cqw var(--papel-portada))
+    drop-shadow(0 0 0.4cqw var(--papel-portada));
 }
 
-.book-cover-year {
-  position: relative;
-  z-index: 4;
-  font-family: var(--monospace);
-  font-size: 0.66rem;
-  font-weight: 500;
-  color: color-mix(in srgb, var(--tinta-portada) 70%, transparent);
+.book-cover .t-pie {
+  right: 7cqw;
+  bottom: 6.5cqw;
+  z-index: 3;
+  display: flex;
+  align-items: end;
+  gap: 3cqw;
+}
+
+.book-cover .t-anio {
+  font: 600 2.4cqw var(--sans-serif);
   letter-spacing: 0.22em;
-  padding-top: 0.4rem;
-  border-top: 1px solid color-mix(in srgb, var(--brand-gray) 25%, transparent);
-  animation: cover-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: 0.4s;
+  color: #4a4846;
 }
 
-@keyframes cover-rise {
+/* El logo va como <img> y no inlinado: el sidebar ya inlina el mismo SVG y
+   sus id y clases chocarían. */
+.book-cover .t-logo {
+  width: 21cqw;
+  height: auto;
+  display: block;
+}
+
+:root[data-tema="oscuro"] .book-cover .tapa {
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.7),
+    0 12px 24px -12px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+:root[data-tema="oscuro"] .book-cover .hojas {
+  background: repeating-linear-gradient(90deg, #d8d5cf 0 1px, #bdb9b2 1px 2px);
+}
+
+/* Entra una sola vez al cargar. `backwards` y no `both`: al terminar, la
+   transformación vuelve a la de la regla y el hover puede enderezar el libro. */
+@keyframes libro-llega {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(18px) rotateY(-28deg);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: rotateY(-16deg) rotateX(3deg);
   }
 }
 
-/* Accesibilidad: respeta prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .book-cover .libro-cuerpo {
+    animation: libro-llega 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .book-cover-inner,
-  .book-cover:hover .book-cover-inner {
+  .book-cover .libro-cuerpo {
     transition: none;
-  }
-  .book-cover-accent-shimmer {
-    animation: none;
-    display: none;
-  }
-  .book-cover-logo,
-  .book-cover-text,
-  .book-cover-year {
-    animation: none;
-  }
-  /* El reflejo es movimiento permanente; se apaga por completo. La
-     cubierta ya no flota, así que no hay transform que restituir. */
-  .book-cover-brillo {
-    animation: none;
-    opacity: 0;
   }
 }
 
@@ -1620,29 +942,6 @@ img.book-cover-logo {
     margin: 0 auto;
     justify-self: center;
   }
-  .book-cover-inner {
-    transform: rotateY(0deg);
-  }
-  .book-cover:hover .book-cover-inner {
-    transform: rotateY(0deg);
-  }
-  .book-meta-grid {
-    padding: 1.25rem 1.25rem;
-    gap: 1rem 1.5rem;
-  }
-  .book-citation {
-    padding: 1.25rem 1.25rem;
-  }
-  .book-citation-text {
-    padding-right: 0;
-  }
-  .book-citation-copy {
-    position: static;
-    margin-top: 0.75rem;
-  }
-  .book-citation-copy--code {
-    margin-top: 0.5rem;
-  }
 }
 
 /* --- 20. Figuras numeradas --- */
@@ -1655,14 +954,8 @@ figure > figcaption {
   font-size: 0.85rem;
   color: color-mix(in srgb, var(--brand-dark) 70%, transparent);
   line-height: 1.5;
-  padding: 0.5rem 0 0;
-  border-top: 1px solid color-mix(in srgb, var(--brand-gray) 25%, transparent);
+  padding: 0;
   margin-top: 0.75rem;
-}
-
-figure > figcaption strong {
-  color: var(--brand-red);
-  font-weight: 600;
 }
 
 figure .mermaid,
@@ -1672,95 +965,6 @@ figure svg {
   max-width: 100%;
 }
 
-/* ---------- Dashboards de anomalias: filtros ---------- */
-.panel-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 1.4rem;
-  align-items: flex-end;
-  padding: 0.8rem 1rem;
-  margin: 0.8rem 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  background: var(--surface-3);
-}
-.filtro {
-  display: flex;
-  flex-direction: column;
-  gap: 0.28rem;
-}
-.filtro-etiqueta {
-  font-size: 0.72rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-/* Los selectores del panel. Se listan las dos formas porque el panel mezcla
-   controles propios (`.filtro select`) con Inputs de Observable, que generan su
-   propia clase `inputs-XXXX-input` y no heredan nada de aquí.
-
-   `appearance: none` es lo que arregla el modo oscuro: con la apariencia
-   nativa, el navegador dibuja el widget con SUS colores —un gris medio— y
-   ninguna regla de fondo o borde lo toca. Al quitarla hay que reponer la
-   flecha, que se dibuja como imagen de fondo en SVG con el color de la tinta
-   codificado en la URL; por eso hay dos declaraciones, una por modo. */
-.filtro select,
-.panel-filtros [class*="inputs-"] select,
-.panel-filtros [class*="inputs-"] input[type="text"],
-.panel-filtros [class*="inputs-"] input[type="search"] {
-  appearance: none;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radio-1);
-  padding: 0.4rem 2rem 0.4rem 0.65rem;
-  font-size: 0.85rem;
-  font-family: inherit;
-  background-color: var(--surface-1);
-  /* Los Inputs de Observable fijan 360 px de ancho al <select>, y entre 600 y
-     1024 px eso desbordaba la ventana y aparecía una barra de scroll
-     horizontal en toda la página. El ancho pasa a ser flexible: mínimo
-     cómodo, máximo el del contenedor. */
-  min-width: min(11rem, 100%);
-  max-width: 100%;
-  width: auto;
-  color: var(--text-primary);
-}
-
-/* El <form> que Observable envuelve alrededor de cada Input también trae ancho
-   propio; sin esto el contenedor sigue midiendo 360 px aunque el select ya no. */
-.panel-filtros [class*="inputs-"] {
-  max-width: 100%;
-}
-.panel-filtros [class*="inputs-"] > label {
-  max-width: 100%;
-}
-
-.filtro select,
-.panel-filtros [class*="inputs-"] select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%236b6966' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.65rem center;
-  background-size: 0.7rem;
-  cursor: pointer;
-}
-
-:root[data-tema="oscuro"] .filtro select,
-:root[data-tema="oscuro"] .panel-filtros [class*="inputs-"] select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23a3a09b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-
-.filtro select:hover,
-.panel-filtros [class*="inputs-"] select:hover {
-  border-color: var(--border-strong);
-}
-.filtro select:focus {
-  outline: 2px solid color-mix(in srgb, var(--brand-red) 25%, transparent);
-  border-color: var(--brand-red);
-}
-.filtro select:disabled {
-  opacity: 0.45;
-}
-
 /* Kicker de sección ("01 · El panorama"). Definición ÚNICA: estaba en tres
    bloques distintos de esta hoja, cada uno con su propio `margin`, así que el
    espacio real lo fijaba el último por cascada (1rem) mientras los dos de
@@ -1768,15 +972,10 @@ figure svg {
 .kicker {
   display: block;
   margin: 1rem 0 0.2rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font: 700 0.8rem var(--sans-serif);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--brand-red);
-}
-/* Separa el número de sección del título que emite seccion() en graficas.js. */
-.kicker-num {
-  margin-right: 0.6em;
+  color: var(--rojo);
 }
 /* Subtítulo de año dentro de una sección que compara ediciones apilando un
    bloque de tarjetas por año (apoyos.md), en vez de facetar dentro de una
@@ -1800,87 +999,6 @@ figure svg {
    semántica. Antes se declaraban aquí, en un segundo `:root`, con un rojo
    distinto al del chrome; eso hacía que el sidebar y las gráficas usaran dos
    rojos y que el modo oscuro tuviera que redefinirse en dos lugares. */
-
-/* --- Fila de KPIs (patrón F: cifras arriba, gráfica enseguida) --- */
-.kpi-fila {
-  display: grid;
-  gap: 0.9rem;
-  margin: 1rem 0 1.3rem;
-  grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
-}
-.kpi-tarjeta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.28rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--tablero-borde);
-  border-radius: 10px;
-  border-left: 4px solid var(--border-subtle);
-  background: var(--tablero-superficie);
-  /* Color de texto explícito y no heredado: la tarjeta pinta su propio fondo,
-     así que tiene que pintar también su propio texto. Depender de
-     --theme-foreground acopla la legibilidad de la cifra a un token que esta
-     hoja no controla, y ahí es donde apareció el negro sobre negro. */
-  color: var(--brand-dark);
-  box-shadow: var(--sombra-1);
-}
-.kpi-etiqueta {
-  font-size: 0.72rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-.kpi-cifra {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-/* La tarjeta aparece al desplegar: colapsado es una línea de texto como sus
-   hermanos, y abierto es un bloque con su propio fondo. */
-.verificado[open] {
-  padding: 0.15rem 0.85rem 0.6rem;
-  border-left: 3px solid var(--border-strong);
-  border-radius: 0 var(--radio-1) var(--radio-1) 0;
-  background: var(--surface-3);
-}
-/* La cifra primaria se distingue solo por el color. El costado rojo que antes
-   la acompanaba se retiro, asi que `.kpi-destacado` hereda el gris de
-   `.kpi-tarjeta` y queda con la misma silueta que sus hermanas de la fila. */
-.kpi-destacado .kpi-cifra {
-  color: var(--tablero-rojo);
-}
-.kpi-nota {
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--text-muted);
-}
-
-/* --- Tabla de respaldo de cada gráfica (relevo de accesibilidad) --- */
-.tabla-datos {
-  margin: 0.4rem 0 1.4rem;
-  font-size: 0.88rem;
-}
-.tabla-datos summary {
-  cursor: pointer;
-  color: var(--tablero-rojo);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.25rem 0;
-}
-.tabla-datos table {
-  margin-top: 0.5rem;
-  width: 100%;
-}
-.tabla-datos th {
-  text-align: left;
-  font-size: 0.78rem;
-}
-.tabla-datos td {
-  font-variant-numeric: tabular-nums;
-}
 
 /* --- Animación de entrada de las gráficas --- */
 .grafica-anim {
@@ -2014,68 +1132,6 @@ h2.toc-anchor {
 /* El objetivo es que la página se lea de un vistazo, sin scroll largo: se
    comprimen los espacios verticales de las piezas que rodean a la gráfica. */
 
-/* KPIs compactos: la cifra sigue siendo lo dominante, pero la tarjeta deja de
-   ocupar el alto de un párrafo. */
-.kpi-fila {
-  gap: 0.6rem;
-  margin: 0.6rem 0 0.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-}
-.kpi-tarjeta {
-  padding: 0.6rem 0.75rem;
-  gap: 0.15rem;
-}
-.kpi-cifra {
-  font-size: 1.45rem;
-}
-.kpi-nota {
-  font-size: 0.78rem;
-  line-height: 1.3;
-}
-
-.panel-filtros {
-  padding: 0.6rem 0.8rem;
-  margin: 0.5rem 0;
-  gap: 0.7rem 1.1rem;
-}
-
-/* La tabla de respaldo va cerrada y discreta: es un relevo de accesibilidad,
-   no un bloque que deba competir por el espacio de la gráfica. */
-.tabla-datos {
-  margin: 0.25rem 0 0;
-}
-.tabla-datos summary {
-  font-size: 0.78rem;
-}
-
-/* La nota de la tarjeta de KPI se mantiene en un solo renglón: con nombres de
-   serie largos ("Mujeres con discapacidad") el texto crecía a tres líneas y
-   descuadraba la altura de la fila de tarjetas. Si no cabe, se recorta con
-   puntos suspensivos y el texto completo queda en el title. */
-.kpi-nota {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* --- Secciones con filtros propios ---------------------------------------- */
-/* Cada sección (principal, indicadores relacionados, territorio) trae su panel
-   y se repinta sola. Se separan con una línea sutil para que se lea dónde
-   termina el alcance de un panel y empieza el del siguiente. */
-.seccion-tablero {
-  margin: 0 0 1.4rem;
-}
-.seccion-tablero + .seccion-tablero {
-  border-top: 1px solid var(--tablero-borde);
-  padding-top: 0.5rem;
-}
-.seccion-tablero .kicker {
-  margin-top: 0.6rem;
-}
-.seccion-cuerpo {
-  margin-top: 0.3rem;
-}
-
 /* --- Filtros fijos al hacer scroll ---------------------------------------- */
 /* El problema que resuelve: con cinco o seis gráficas por sección, llegar a la
    última obligaba a bajar tanto que el panel de filtros salía de la pantalla.
@@ -2114,59 +1170,6 @@ h2.toc-anchor {
   container-type: inline-size;
 }
 
-/* El panel pegajoso se define UNA sola vez, más abajo en esta hoja. Antes
-   había dos bloques con este mismo selector y fondos distintos
-   (--surface-1 aquí, --tablero-superficie allá): ganaba el de abajo y el de
-   arriba no tenía ningún efecto. */
-
-/* El kicker de la sección también acompaña, arriba del panel, para no perder
-   de vista de qué sección son los filtros que se están tocando. */
-.seccion-tablero .kicker {
-  position: sticky;
-  top: 0;
-  z-index: 6;
-  background: var(--surface-1);
-  padding-top: 0.5rem;
-  padding-bottom: 0.1rem;
-  margin-top: 0.6rem;
-}
-/* Cuando hay kicker, el panel se pega justo debajo de él. */
-.seccion-tablero .kicker + .panel-filtros {
-  top: 1.9rem;
-}
-
-/* En pantallas bajas el panel pegajoso se come demasiado alto: ahí se libera. */
-@media (max-height: 620px) {
-  .seccion-tablero .panel-filtros,
-  .seccion-tablero .kicker {
-    position: static;
-    box-shadow: none;
-  }
-}
-
-/* --- Desplegable "¿Qué quiere decir este análisis?" ------------------------ */
-/* Va cerrado y discreto, junto a la tabla de datos: no compite con la gráfica,
-   pero está a un clic para quien no viene de la encuesta. */
-.explica-analisis {
-  margin: 0.3rem 0 0;
-}
-.explica-analisis summary {
-  cursor: pointer;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--tablero-rojo);
-  padding: 0.25rem 0;
-}
-.explica-analisis p {
-  margin: 0.3rem 0 0.2rem;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--brand-dark);
-  max-width: 68ch;
-  padding-left: 0.7rem;
-  border-left: 2px solid var(--tablero-borde);
-}
-
 /* ===========================================================================
    TABLERO PISA: clases propias de este proyecto
    ---------------------------------------------------------------------------
@@ -2176,39 +1179,6 @@ h2.toc-anchor {
    abajo: volver a declararlas las anularía por cascada, que es exactamente
    el error que ya costó una sesión de trabajo.
    ========================================================================= */
-
-/* --- Encabezado de página ------------------------------------------------ */
-.hero-pagina {
-  margin: 0 0 1.6rem;
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--tablero-borde);
-}
-.hero-pagina h1 {
-  margin: 0.35rem 0 0.5rem;
-  line-height: 1.15;
-}
-.hero-entrada {
-  margin: 0;
-  max-width: 62ch;
-  font-size: 1.02rem;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-/* --- Cabecera de sección ------------------------------------------------- */
-.seccion-cabeza {
-  margin: 2rem 0 0.6rem;
-}
-.seccion-titulo {
-  margin: 0 0 0.3rem;
-  font-size: 1.15rem;
-}
-.seccion-entrada {
-  margin: 0.35rem 0 0;
-  max-width: 68ch;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
 
 /* Ancla del índice lateral. El TOC de Framework se arma en el build estático,
    antes de que el JS del navegador pinte nada, así que no ve los títulos que
@@ -2227,75 +1197,6 @@ h2.toc-anchor {
   border: 0;
 }
 
-/* --- Panel de filtros: piezas nuevas ------------------------------------- */
-/* El panel se hereda; lo que se agrega es la fila de campos y la ranura del
-   buscador, que se reconstruye al cambiar de nivel de análisis. */
-/* Todos los campos del panel viven en la MISMA rejilla —los homologados y los
-   propios de cada gráfica— para que compartan línea base y ancho de columna.
-   Antes el buscador colgaba en su propia fila y los selectores de eje y de
-   área quedaban fuera de la tarjeta, encima de la gráfica: se leían como tres
-   controles sin relación entre sí. */
-.panel-campos {
-  display: grid;
-  /* `auto-fill` y no `auto-fit`: con auto-fit una sola columna se estira a
-     todo el ancho del panel y un selector de dos opciones acababa midiendo
-     700 px. Con auto-fill la rejilla conserva las columnas vacías y cada
-     control mantiene un ancho razonable. */
-  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
-  gap: 0.9rem 1.2rem;
-  align-items: end;
-  width: 100%;
-}
-/* Los Input de Observable traen su propio layout de fila (label a la
-   izquierda); dentro de la rejilla se enderezan a columna para que la etiqueta
-   quede encima del control, como en los campos propios del tablero. */
-.panel-campos > form,
-.panel-campos > .filtro,
-.panel-campos > .filtro-extra {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0.28rem;
-  margin: 0;
-  min-width: 0;
-  /* Tope en el ancho del contenedor, no `none`. Los Inputs de Observable fijan
-     360 px al <select> y su <form>, y con `max-width: none` ese ancho ganaba:
-     entre 600 y 1024 px el panel desbordaba la ventana y aparecía una barra de
-     scroll horizontal en toda la página. */
-  max-width: 100%;
-}
-.panel-campos > form > label,
-.panel-campos > .filtro-extra > label {
-  width: auto;
-  font-size: 0.72rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--text-muted);
-  padding: 0;
-}
-.panel-campos > form select,
-.panel-campos > .filtro-extra select {
-  width: 100%;
-  min-width: 0;
-}
-/* Salto de renglón antes de los selectores propios de la gráfica: ocupa
-   todas las columnas con alto cero y compensa el hueco de la rejilla. */
-.panel-campos > .panel-salto {
-  grid-column: 1 / -1;
-  height: 0;
-  margin-top: -0.9rem;
-}
-.panel-campos-denso {
-  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
-}
-/* Las casillas de área sí van en fila: son tres opciones cortas y apiladas
-   robarían tres renglones a la tarjeta. */
-.panel-campos > form > div[class*="inputs-"] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 0.9rem;
-}
 /* El buscador ocupa el ancho completo por debajo de la rejilla: su lista de
    chips crece hacia abajo y en una columna estrecha se desbordaría. */
 .filtro-ranura {
@@ -2323,19 +1224,6 @@ h2.toc-anchor {
   .filtro-busca {
     grid-template-columns: 1fr;
   }
-}
-
-/* Filtros pegajosos: con cinco gráficas por página, llegar a la última saca el
-   panel de la pantalla y comparar obliga a subir, cambiar y volver a bajar.
-   Requiere el container-type normal sobre #observablehq-main que ya está
-   más arriba en esta hoja: sin él, sticky no funciona en ningún descendiente. */
-.seccion-tablero .panel-filtros {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  /* Opaco a propósito: con fondo translúcido las gráficas se ven por debajo. */
-  background: var(--tablero-superficie);
-  box-shadow: var(--sombra-2);
 }
 
 /* El panel flota por encima de la gráfica, así que al saltar a una sección
@@ -2436,57 +1324,6 @@ h2.toc-anchor {
 .busca-limpiar:hover {
   border-color: var(--tablero-rojo);
   color: var(--tablero-rojo);
-}
-
-/* --- Figuras -------------------------------------------------------------- */
-/* Por prefijo de clase y no por lista: toda figura que devuelva una función
-   de graficas.js o graficas-estudios.js lleva la tarjeta con el costado gris.
-   La lista explícita dejaba sin tarjeta a las diez figuras de los estudios
-   (apilada, dumbbell, cuadrantes, forest, rejilla, riesgo, rangos, curvas,
-   paralelas) y nada avisaba. */
-figure[class^="grafica-"],
-figure[class*=" grafica-"],
-.medida-ancho {
-  margin: 1.1rem 0 0.6rem;
-  padding: 0.9rem 1rem 0.7rem;
-  border: 1px solid var(--tablero-borde);
-  border-left: 4px solid var(--tablero-borde);
-  border-radius: 10px;
-  background: var(--surface-1);
-  color: var(--brand-dark);
-  box-shadow: var(--sombra-1);
-  overflow-x: auto;
-}
-/* Título de toda figura de la librería. Por prefijo de clase y no por lista:
-   cada función nueva quedaba fuera y su título salía con el tamaño por
-   omisión. Va en rojo de marca, como los rótulos del bloque de fuentes, para
-   que se lea como el encabezado del bloque y no como una línea más del
-   texto. */
-#observablehq-main figure[class^="grafica-"] > h3,
-#observablehq-main figure[class*=" grafica-"] > h3 {
-  margin: 0 0 0.15rem;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--brand-red);
-}
-.grafica-sub {
-  margin: 0 0 0.5rem;
-  font-size: 0.86rem;
-  color: var(--text-muted);
-}
-figure[class^="grafica-"] > figcaption,
-figure[class*=" grafica-"] > figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-/* Framework mete .card h2 ~ svg { margin-top: 1rem } y su reset de
-   :first-child no alcanza al título de Plot cuando hay un envoltorio en medio. */
-figure[class^="grafica-"] figure > h2,
-figure[class*=" grafica-"] figure > h2 {
-  margin-top: 0;
-  margin-bottom: 0.15rem;
 }
 
 /* El ranking dibuja 88 filas: necesita alto propio, no el tope de las demás. */
@@ -2623,57 +1460,6 @@ figure[class*=" grafica-"] figure > h2 {
   font-variant-numeric: tabular-nums;
 }
 
-/* --- Gráfico de la portada de libro -------------------------------------- */
-/* La portada dibuja el dato del proyecto, no un adorno: son las trayectorias
-   ternarias reales de doce países a lo largo de los ciclos de PISA — las
-   mismas "cometas" que el tablero muestra en el panorama—, con el punto rojo
-   en el ciclo más reciente de cada uno.
-
-   Se sirve con <img> y no inlinado: `${...}` dentro de HTML crudo escaparía el
-   contenido, y además evita que los `id` y clases del SVG choquen con los del
-   logo que ya vive en el sidebar.
-
-   El alto del grupo se controla con UNA sola variable para poder ajustarlo a
-   ojo sin desalinear nada, igual que en los tableros hermanos. */
-.book-cover {
-  --gap-alto-pisa: 8;
-}
-.book-cover-grafico {
-  position: absolute;
-  /* El SVG ya viene encuadrado sobre la nube de datos y centrado en su propio
-     viewBox, así que aquí solo se le da la caja: se ancla al tercio superior
-     de la portada, que es el espacio libre por encima del bloque de texto. */
-  /* Ocupa solo el tercio superior: por debajo empieza el bloque de texto
-     (logo, banda de nombre, título) y el gráfico no debe pisarlo. */
-  /* La caja termina donde empieza el logo: el enjambre se dibuja en la franja
-     libre de arriba y no compite con el bloque de texto. El alto se ajustó a
-     ojo contra la captura, que es la única forma de verlo. */
-  top: calc(var(--gap-alto-pisa) * 1px);
-  left: 7%;
-  right: 7%;
-  width: 86%;
-  height: 27%;
-  /* `contain` respeta la proporción del ternario. Con `cover` o con un
-     preserveAspectRatio "none" las trayectorias se deformarían y las
-     direcciones dejarían de corresponder a los vértices del triángulo. */
-  object-fit: contain;
-  pointer-events: none;
-  z-index: 2;
-  /* Atenuado: el título y el subtítulo van encima, y a opacidad plena las
-     marcas competían con ellos. */
-  opacity: 0.82;
-}
-
-/* El subtítulo de ESTA portada es más largo que el del tablero del que se
-   heredó el bloque, y a su tamaño original se desbordaba por los lados de la
-   cubierta. Se ajusta solo aquí, sin tocar la regla compartida. */
-.book-cover-subtitle {
-  font-size: 0.72rem;
-  line-height: 1.45;
-  padding: 0 1.4rem;
-  text-wrap: balance;
-}
-
 /* La especialización y la pendiente dibujan una fila por país: necesitan alto
    propio, no el tope compartido de las demás gráficas. */
 .grafica-especializacion .grafica-anim svg,
@@ -2717,36 +1503,6 @@ figure[class*=" grafica-"] figure > h2 {
   max-height: none;
 }
 
-/* La matriz es la única gráfica del tablero que no cabe en el ancho de la
-   columna de texto: son nueve columnas de celdas más la de trayectoria. Se le
-   permite salirse hacia los dos lados hasta el ancho de la ventana, con un
-   tope para que en pantallas muy anchas no se estire sin sentido. Framework
-   pone `container-type: normal` en #observablehq-main (más arriba en esta
-   hoja), así que los márgenes negativos se calculan contra el viewport. */
-/* Selector por prefijo: toda figura que una función de graficas.js o
-   graficas-estudios.js devuelva con clase grafica-* desborda la columna. La
-   lista explícita dejó fuera a las diez figuras nuevas de los estudios, que
-   quedaban en 640 px dentro de una columna de 980. */
-#observablehq-main figure[class^="grafica-"],
-#observablehq-main figure[class*=" grafica-"],
-#observablehq-main .medida-ancho {
-  width: var(--ancho-desbordado);
-  max-width: none;
-  margin-left: calc((100% - var(--ancho-desbordado)) / 2);
-  margin-right: calc((100% - var(--ancho-desbordado)) / 2);
-}
-@media (max-width: 900px) {
-  /* En pantallas angostas no hay nada que ganar desbordando: se deja en el
-     ancho de la columna y la tarjeta ya trae overflow-x para recorrerla. */
-  #observablehq-main figure[class^="grafica-"],
-  #observablehq-main figure[class*=" grafica-"],
-  #observablehq-main .medida-ancho {
-    width: auto;
-    margin-left: 0;
-    margin-right: 0;
-  }
-}
-
 /* La regla con la que base.js mide el ancho de las gráficas. Comparte con la
    tarjeta de figura todo lo que decide su ancho —el desbordamiento de la
    columna, el tope, los rellenos y los bordes laterales— y aquí se le quita
@@ -2787,22 +1543,6 @@ figure[class*=" grafica-"] figure > h2 {
   max-width: none;
 }
 
-/* El panel de filtros acompaña el ancho de su gráfica: una tarjeta de filtros
-   estrecha encima de una gráfica ancha se lee como si fueran dos bloques sin
-   relación. */
-.seccion-tablero .panel-filtros {
-  width: var(--ancho-desbordado);
-  margin-left: calc((100% - var(--ancho-desbordado)) / 2);
-  margin-right: calc((100% - var(--ancho-desbordado)) / 2);
-}
-@media (max-width: 900px) {
-  .seccion-tablero .panel-filtros {
-    width: auto;
-    margin-left: 0;
-    margin-right: 0;
-  }
-}
-
 /* Un campo oculto del panel de filtros NO se pinta.
    `hidden` es un atributo, y su regla del user-agent (`display: none`) tiene
    especificidad 0-0-1: cualquier selector propio que fije `display` la vence.
@@ -2813,44 +1553,6 @@ figure[class*=" grafica-"] figure > h2 {
    ganar a cualquier estilo de componente, presente o futuro. */
 .panel-filtros [hidden] {
   display: none !important;
-}
-
-/* --- Botón de descarga de una gráfica -------------------------------------
-   Va bajo el pie de la figura, en la misma familia visual que el desplegable
-   de explicación y el bloque de fuentes: texto, no icono, para que se lea sin
-   depender de reconocer un símbolo. */
-.descarga {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0.35rem 0 0;
-  font-size: 0.72rem;
-}
-.descarga-etiqueta {
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--brand-red);
-}
-.descarga-boton {
-  padding: 0.16rem 0.5rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: var(--surface-1);
-  color: var(--text-secondary);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-.descarga-boton:hover {
-  border-color: var(--brand-red);
-  color: var(--brand-red);
-}
-.descarga-aviso {
-  color: var(--text-muted);
-}
-:root[data-tema="oscuro"] .descarga-etiqueta {
-  color: #f06a70;
 }
 
 /* --- Accesibilidad transversal --------------------------------------------
@@ -2927,8 +1629,6 @@ input:focus-visible,
    colores, así que un bloque que se distinguía solo por su fondo desaparece:
    se le devuelve un borde de sistema. */
 @media (forced-colors: active) {
-  .card,
-  .kpi-tarjeta,
   .panel-filtros,
   .explica-analisis,
   .leyenda-bivariada {
@@ -2951,128 +1651,10 @@ input:focus-visible,
   line-height: 0;
 }
 
-/* --- Botón de tema claro / oscuro ------------------------------------------
-   Vive en el sidebar, bajo la marca. El script de observablehq.config.js lo
-   inserta y mantiene su `aria-pressed`; aquí solo va su aspecto. */
-.boton-tema-caja {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  padding: 0.1rem 0.75rem 0.6rem;
-}
-
-.boton-tema {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-  padding: 0.34rem 0.7rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  /* Superficie elevada y no --surface-1: el sidebar ya usa esa misma, y con el
-     fondo del botón igual al de su contenedor solo lo delataba el borde, que
-     en modo oscuro casi no se veía. Con la capa 3 el botón se lee como una
-     pieza puesta encima, en los dos temas. */
-  background: var(--surface-3);
-  color: var(--text-secondary);
-  font-family: inherit;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-}
-
-.boton-tema:hover {
-  color: var(--brand-red);
-  border-color: var(--brand-red);
-  background: color-mix(in srgb, var(--brand-red) 6%, var(--surface-1));
-}
-
-.boton-tema-icono {
-  display: block;
-  width: 1rem;
-  height: 1rem;
-}
-.boton-tema-icono svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* El icono gira al cambiar de estado. Es el único movimiento del sidebar y
-   dura menos de medio segundo: confirma que el clic surtió efecto sin
-   distraer de la lectura. */
-.boton-tema[aria-pressed="true"] .boton-tema-icono {
-  animation: giraTema 0.4s ease;
-}
-.boton-tema[aria-pressed="false"] .boton-tema-icono {
-  animation: giraTema 0.4s ease;
-}
-@keyframes giraTema {
-  from {
-    transform: rotate(-90deg) scale(0.6);
-    opacity: 0.3;
-  }
-  to {
-    transform: rotate(0) scale(1);
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .boton-tema .boton-tema-icono {
-    animation: none;
-  }
-}
-
-/* En modo de altos contrastes el botón se distingue solo por su borde, así que
-   se le da uno del sistema. */
-@media (forced-colors: active) {
-  .boton-tema {
-    border: 1px solid ButtonText;
-  }
-}
-
 /* --- Pie "Verificado con fuente" ------------------------------------------
    Debajo de cada gráfica. Tres líneas como máximo: de dónde salen los datos,
    contra qué se cotejaron (con el resultado) y qué leer. Se distingue de la
    figcaption de Plot porque esta habla del DATO y no de la forma. */
-/* Resumen del bloque colapsable de fuentes. Misma forma que el desplegable de
-   explicación y la tabla de respaldo, para que los tres se lean como la misma
-   familia de controles. */
-/* Mismo aspecto que «¿Qué quiere decir este análisis?» y «Ver los datos»: los
-   tres son el mismo tipo de control y colapsados tienen que verse iguales. La
-   tarjeta gris solo aparece al desplegar. */
-.verificado > summary {
-  cursor: pointer;
-  padding: 0.25rem 0;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--tablero-rojo);
-  /* Sin marcador propio: el triángulo lo pone el navegador, igual que en los
-     otros dos desplegables. Dibujarlo con ::before daba un glifo distinto y
-     un tamaño distinto, y los tres se veían de familias diferentes. */
-}
-.verificado[open] > summary {
-  margin-bottom: 0.35rem;
-}
-:root[data-tema="oscuro"] .verificado > summary {
-  color: #f06a70;
-}
-
-.verificado {
-  margin: 0.3rem 0 0.2rem;
-  /* Un solo tamaño para todo el bloque, en rem y no en em: encadenar em
-     sobre el 0.8rem del contenedor daba tres tamaños distintos según el
-     anidamiento. */
-  font-size: 0.8rem;
-  line-height: 1.55;
-  color: var(--text-secondary);
-  /* Las cifras de las tablas (I.B1.2b.24, 362.6, 57.24) se leen mejor con
-     cifras de ancho fijo: sin esto los dígitos bailan dentro de la frase. */
-  font-variant-numeric: tabular-nums;
-}
-
 /* Rejilla de dos columnas: rótulo y contenido. Con el rótulo en línea el
    texto envolvía por debajo de él y las tres entradas se leían como un solo
    párrafo. La primera columna se dimensiona con el rótulo más largo. */
@@ -3087,14 +1669,13 @@ input:focus-visible,
   border-top: 1px solid var(--border-subtle);
 }
 
+/* Rótulo en gris y sin mayúsculas, como dl.ficha de la Plantilla: el rojo ya
+   lo lleva el número de la sección (un acento por bloque). */
 .verificado-etiqueta {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.7;
-  /* Rojo de marca: da 5.1:1 sobre la superficie de la tarjeta. */
-  color: var(--brand-red);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--tinta-2);
 }
 
 .verificado-cuerpo > * {
@@ -3140,38 +1721,6 @@ input:focus-visible,
     grid-template-columns: 1fr;
     gap: 0.1rem;
   }
-}
-
-:root[data-tema="oscuro"] .verificado-etiqueta,
-:root[data-tema="oscuro"] #observablehq-main figure[class^="grafica-"] > h3,
-:root[data-tema="oscuro"] #observablehq-main figure[class*=" grafica-"] > h3 {
-  /* El rojo de marca da 4.32:1 sobre la tarjeta oscura; este escalón llega a
-     5.6:1 conservando el matiz. */
-  color: #f06a70;
-}
-
-/* El estado "verificado" ya no se distingue por color sino por la marca de
-   texto de abajo: los tres rótulos comparten el rojo de marca. */
-.verificado-ok .verificado-etiqueta::before {
-  /* Marca de verificación en TEXTO, no solo color: quien no distingue el
-     verde la sigue viendo. */
-  content: "✓ ";
-}
-.verificado-pendiente .verificado-etiqueta::before {
-  content: "○ ";
-}
-.verificado-resultado {
-  color: var(--text-primary);
-}
-.verificado a {
-  color: var(--text-primary);
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-underline-offset: 2px;
-}
-.verificado a:hover {
-  color: var(--brand-red);
-  text-decoration-color: var(--brand-red);
 }
 
 /* Zoom del mapa: el SVG se transforma dentro de un marco que recorta lo que
@@ -3276,15 +1825,12 @@ input:focus-visible,
 /* --- Ver también: enlaces cruzados al final de cada página de contenido --- */
 .ver-tambien {
   margin: 2.5rem 0 1rem;
-  padding: 1.1rem 1.25rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  background: var(--surface-2);
+  padding: 1.1rem 0 0;
+  max-width: var(--ancho-figura);
 }
 .ver-tambien-titulo {
   margin: 0 0 0.7rem;
-  font-size: 0.95rem;
-  font-weight: 700;
+  font: 600 1.3rem/1.2 var(--serif);
   color: var(--text-primary);
   border-bottom: none;
   padding-bottom: 0;
@@ -3321,7 +1867,7 @@ input:focus-visible,
    ========================================================================= */
 
 .sidebar-brand-sub {
-  font-family: var(--monospace);
+  font-family: var(--sans-serif);
   font-size: 0.62rem;
   font-weight: 500;
   text-transform: uppercase;
@@ -3347,149 +1893,6 @@ input:focus-visible,
 .book-footer-inst {
   font-size: 0.72rem;
   color: var(--text-muted);
-}
-
-.book-cover-brecha .brecha-grupo {
-  transform: translateY(calc(var(--gap-alto) * 1px));
-}
-
-.book-cover-brecha {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 2;
-  /* Atenuado: el titulo y el subtitulo van encima del grafico, y a
-     opacidad plena las barras y las lineas competian con ellos. */
-  opacity: 0.72;
-}
-
-/* La portada dibuja el hallazgo central del tablero: cuatro grupos cuya
-   participación laboral desciende, y en el último —mujeres con discapacidad—
-   una silla de ruedas con el símbolo de mujer sentado en el asiento. La barra
-   se ensancha para alojarla: en una gráfica de barras el ancho no codifica
-   nada, solo el alto lleva el valor, así que ensancharla no falsea el dato y
-   da el espacio que la figura necesita. */
-.book-cover-brecha .brecha-barra {
-  transform-box: fill-box;
-  transform-origin: bottom;
-  animation: brecha-crecer 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.book-cover-brecha .brecha-barra-1 {
-  fill: color-mix(in srgb, #ffffff 32%, transparent);
-  animation-delay: 0.2s;
-}
-
-.book-cover-brecha .brecha-barra-2 {
-  fill: color-mix(in srgb, #ffffff 22%, transparent);
-  animation-delay: 0.5s;
-}
-
-.book-cover-brecha .brecha-barra-3 {
-  fill: color-mix(in srgb, var(--brand-red) 46%, transparent);
-  animation-delay: 0.8s;
-}
-
-.book-cover-brecha .brecha-barra-4 {
-  fill: var(--brand-red);
-  animation-delay: 1.1s;
-}
-
-@keyframes brecha-crecer {
-  from {
-    transform: scaleY(0);
-  }
-  to {
-    transform: scaleY(1);
-  }
-}
-
-/* La silla entra cuando las cuatro barras terminaron, para que se lea como
-   consecuencia y no como fondo. */
-.book-cover-brecha .brecha-silla {
-  opacity: 0;
-  animation: brecha-aparecer 1.1s ease-out 1.9s both;
-}
-
-@keyframes brecha-aparecer {
-  to {
-    opacity: 1;
-  }
-}
-
-/* La silla va en la tinta del fondo, troquelada sobre el rojo de la barra; el
-   símbolo de mujer queda en blanco para que no se pierda dentro de ella. */
-.book-cover-brecha .brecha-marco,
-.book-cover-brecha .brecha-aro,
-.book-cover-brecha .brecha-rueda-chica {
-  fill: none;
-  stroke: var(--brand-dark);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.book-cover-brecha .brecha-marco-fino {
-  stroke-width: 2.1;
-}
-
-.book-cover-brecha .brecha-marco-tenue {
-  stroke-width: 1.8;
-}
-
-.book-cover-brecha .brecha-rueda-chica {
-  stroke-width: 2;
-}
-
-.book-cover-brecha .brecha-buje {
-  fill: none;
-  stroke: var(--brand-dark);
-  stroke-width: 1.4;
-}
-
-.book-cover-brecha .brecha-radio {
-  fill: none;
-  stroke: color-mix(in srgb, var(--brand-dark) 45%, transparent);
-  stroke-width: 1;
-}
-
-.book-cover-brecha .brecha-venus {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 3.2;
-  stroke-linecap: round;
-}
-
-/* La rueda gira despacio, lo justo para que la portada no quede del todo
-   quieta sin distraer de la lectura del título. */
-.book-cover-brecha .brecha-rueda {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: brecha-girar 14s linear infinite;
-}
-
-@keyframes brecha-girar {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.book-cover-brecha .brecha-eje {
-  stroke: color-mix(in srgb, #ffffff 24%, transparent);
-  stroke-width: 1.2;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .book-cover-brecha .brecha-barra,
-  .book-cover-brecha .brecha-silla,
-  .book-cover-brecha .brecha-rueda {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
 }
 
 .card .big {
@@ -3597,14 +2000,6 @@ input:focus-visible,
   max-height: 300px;
 }
 
-/* KPIs más compactos: la cifra sigue siendo lo dominante, pero la tarjeta
-   deja de ocupar el alto de un párrafo. */
-.tablero-tema .kpi-fila,
-.kpi-fila {
-  gap: 0.6rem;
-  margin: 0.6rem 0 0.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-}
 
 /* Entrada y kickers con menos aire. */
 .entrada-tema {
@@ -3735,43 +2130,6 @@ input:focus-visible,
   max-height: none;
 }
 
-/* --- Figura del tablero --------------------------------------------------- */
-/* Misma tarjeta que las figuras del Observatorio PISA: costado sutil, título
-   en rojo de marca, subtítulo con la selección vigente y pie de una frase.
-   Se declara aparte de `figure[class^="grafica-"]` porque aquí la clase es
-   una sola y no una familia que crezca con cada función de la librería. */
-.grafica-tablero {
-  margin: 1.1rem 0 0.6rem;
-  padding: 0.9rem 1rem 0.7rem;
-  border: 1px solid var(--tablero-borde);
-  border-left: 4px solid var(--tablero-borde);
-  border-radius: 10px;
-  background: var(--surface-1);
-  color: var(--text-primary);
-  box-shadow: var(--sombra-1);
-  overflow-x: auto;
-}
-#observablehq-main .grafica-tablero > h3 {
-  margin: 0 0 0.15rem;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--brand-red);
-}
-.grafica-tablero > .grafica-sub {
-  margin: 0 0 0.5rem;
-  font-size: 0.86rem;
-  color: var(--text-muted);
-}
-.grafica-tablero > figcaption {
-  margin-top: 0.5rem;
-  font-size: 0.78rem;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-/* Plot escribe su propio <figure> dentro; el de fuera ya pone el marco. */
-.grafica-tablero figure {
-  margin: 0;
-}
 /* Cada indicador secundario es una columna de la rejilla: figura, explicación,
    fuentes y tabla van juntos y no se parten entre columnas. */
 .bloque-indicador {
@@ -3783,3 +2141,259 @@ input:focus-visible,
 .bloque-indicador .grafica-tablero {
   margin-top: 0;
 }
+
+/* =========================================================================
+   ESTILO NUEVO DE SOCIAL DATA IBERO (Plantilla, noviembre de 2026)
+   ---------------------------------------------------------------------------
+   Fuente: Framework/Plantilla (REGLAS.md secciones 2 a 9, src/estilo.css y el
+   chrome de su observablehq.config.js). Las definiciones viejas de cada pieza
+   (panel con borde, tarjetas de figura, KPIs, desplegables rojos, sidebar
+   centrado) se BORRARON arriba; aquí está la única definición vigente.
+   Estilo limpio: figuras y filtros sin caja ni líneas grises, separados con
+   aire; filtros en franja gris clara sin borde; un solo acento rojo por
+   bloque (número de sección, rótulo de grupo del panel, antetítulo).
+   ========================================================================= */
+
+/* --- Base ---------------------------------------------------------------- */
+#observablehq-main a[href] { text-underline-offset: 0.16em; }
+/* Una sola línea entre secciones (Framework dibuja la suya con un fondo). */
+#observablehq-main hr {
+  border: 0; border-top: 1px solid var(--borde); background: none; height: 0;
+  padding: 0; margin: 3rem 0 2.6rem; max-width: var(--ancho-figura);
+}
+thead tr { border-bottom: 1px solid var(--borde-fuerte); }
+/* Títulos y prosa de las páginas escritas en Markdown (portada, Metodología). */
+#observablehq-main > h2 { font: 600 1.6rem/1.2 var(--serif); letter-spacing: -0.01em; color: var(--tinta); }
+#observablehq-main > p:not([class]),
+#observablehq-main > ul:not([class]) > li,
+#observablehq-main > ol:not([class]) > li { font: 1.06rem/1.65 var(--serif); color: var(--tinta); }
+
+/* --- Menú lateral -------------------------------------------------------- */
+#observablehq-sidebar { background: var(--fondo-2); color: var(--tinta); font-family: var(--sans-serif); }
+#observablehq-sidebar a[href] { color: var(--tinta-2); }
+#observablehq-sidebar .observablehq-link-active a[href],
+#observablehq-sidebar a[href]:hover { color: var(--rojo); }
+#observablehq-sidebar summary { color: var(--tinta-2); font-weight: 600; }
+#observablehq-sidebar summary:hover { color: var(--rojo); }
+/* La marca del menú ocupa el alto que necesita (Framework le fija uno). */
+#observablehq-sidebar > ol:first-child > li > a { height: auto; display: block; padding-top: 0.2rem; padding-bottom: 0.4rem; white-space: normal; }
+.sidebar-brand { display: flex; flex-direction: column; gap: 0.55rem; padding: 0.3rem 0 0.2rem; }
+.sidebar-brand-logo svg { display: block; width: 9.2rem; height: auto; }
+:root[data-tema="oscuro"] .sidebar-brand-logo { background: var(--placa-logo); border-radius: 6px; padding: 0.35rem 0.5rem; width: fit-content; }
+.sidebar-brand-title { font: 600 0.98rem/1.25 var(--serif); color: var(--tinta); }
+
+.boton-tema-caja { list-style: none; margin: 0.5rem 0 0.2rem; }
+.boton-tema {
+  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.32rem 0.7rem;
+  font: 600 0.8rem var(--sans-serif); color: var(--tinta-2); background: var(--fondo);
+  border: 1px solid var(--borde-fuerte); border-radius: 999px; cursor: pointer;
+}
+.boton-tema[aria-pressed="true"] { color: var(--tinta); border-color: var(--rojo); }
+.boton-tema:hover { color: var(--tinta); border-color: var(--tinta-3); }
+.boton-tema-icono svg { display: block; width: 1rem; height: 1rem; }
+@media (forced-colors: active) { .boton-tema { border: 1px solid ButtonText; } }
+
+/* Framework escribe estos rótulos en inglés desde su hoja. */
+#observablehq-footer nav a[rel="prev"]::before { content: "Página anterior"; }
+#observablehq-footer nav a[rel="next"]::before { content: "Página siguiente"; }
+
+/* --- Encabezado de página ------------------------------------------------ */
+/* Claro, sin portada oscura y sin «Parte N»: antetítulo rojo con la encuesta,
+   h1 en serif y entradilla en serif (R17). */
+#observablehq-main .capitulo-antetitulo {
+  display: block; font: 700 0.76rem var(--sans-serif); letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--rojo); margin: 0.6rem 0 0.5rem; max-width: none;
+}
+#observablehq-main > h1 {
+  font: 600 clamp(2rem, 4.2vw, 3rem)/1.08 var(--serif); letter-spacing: -0.015em;
+  margin: 0 0 0.7rem; max-width: 54rem; border: 0; padding: 0; color: var(--tinta);
+}
+#observablehq-main .hero-entrada { font: 400 1.14rem/1.5 var(--serif); color: var(--tinta-2); margin: 0 0 2.2rem; max-width: 46rem; }
+
+/* --- Sección ------------------------------------------------------------- */
+.seccion-tablero { margin: 0 0 1rem; max-width: var(--ancho-figura); }
+.seccion-cabecera { margin: 0 0 1.1rem; }
+.seccion-numero { display: block; font: 700 0.8rem var(--sans-serif); letter-spacing: 0.08em; color: var(--rojo); margin-bottom: 0.25rem; }
+#observablehq-main .seccion-titulo { font: 600 clamp(1.5rem, 2.6vw, 2rem)/1.14 var(--serif); letter-spacing: -0.01em; color: var(--tinta); margin: 0; max-width: 46rem; }
+#observablehq-main .seccion-entrada { font: 1.05rem/1.5 var(--serif); color: var(--tinta-2); margin: 0.5rem 0 0; max-width: 46rem; }
+.seccion-cuerpo { margin-top: 1.5rem; }
+/* Varias figuras en una sección: aire entre ellas, sin cajas. */
+.seccion-cuerpo .grid { gap: 2.6rem 2rem; margin: 0 0 2.6rem; }
+.seccion-cuerpo .grid:last-child { margin-bottom: 0; }
+
+/* --- Panel de filtros ---------------------------------------------------- */
+/* Franja gris clara sin borde. Grupos rotulados (fieldset + legend) con el
+   rótulo de grupo en rojo y el formato del número de sección; rótulo de cada
+   campo ARRIBA en gris, columnas alineadas entre grupos y controles del mismo
+   alto (R52, R66). */
+.panel-filtros {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.7rem;
+  margin: 0; padding: 0.9rem 1rem 1rem; max-width: var(--ancho-figura);
+  background: var(--fondo-2); color: var(--tinta); border: 0; border-radius: var(--radio);
+  font-family: var(--sans-serif);
+}
+.panel-grupo { border: 0; margin: 0; padding: 0; min-width: 0; }
+.panel-grupo > legend {
+  padding: 0; margin-bottom: 0.4rem; font: 700 0.8rem var(--sans-serif);
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--rojo);
+}
+.panel-campos { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.6rem 0.9rem; align-items: end; }
+/* Los Inputs de Observable traen la etiqueta a la izquierda y un ancho fijo
+   de 240 px: se enderezan a columna y toman el ancho de su celda. */
+/* Con .panel-filtros delante: la hoja de Inputs se carga después y su
+   form.inputs-xxxx (margen de 13 px) empata en especificidad. */
+.panel-filtros .panel-campos > form,
+.panel-filtros .panel-campos > .filtro-tipo-disc > form {
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.22rem;
+  margin: 0; min-width: 0; width: auto; max-width: 100%;
+}
+.panel-campos > .filtro-tipo-disc { min-width: 0; }
+.panel-filtros .panel-campos form > label { width: auto; max-width: none; margin: 0; padding: 0; font: 600 0.8rem/1.3 var(--sans-serif); color: var(--tinta-2); }
+.panel-filtros .panel-campos form > div { width: 100%; min-width: 0; }
+.panel-filtros select {
+  appearance: none; box-sizing: border-box; height: 2.35rem; width: 100%; min-width: 0; max-width: 100%;
+  padding: 0 2rem 0 0.6rem; font: 0.92rem var(--sans-serif); color: var(--tinta);
+  background-color: var(--fondo); border: 1px solid var(--borde-fuerte); border-radius: 6px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%234a4845' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.65rem center; background-size: 0.7rem;
+}
+:root[data-tema="oscuro"] .panel-filtros select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23c9c7c2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.panel-filtros select:hover { border-color: var(--tinta-3); }
+.panel-filtros select:disabled { color: var(--tinta-2); background-color: var(--fondo-3); opacity: 1; }
+.panel-filtros .panel-nota { margin: 0; color: var(--tinta-2); }
+.panel-boton { display: none; }
+.panel-centinela { height: 0; }
+.panel-reserva { height: 0; margin: 0; }
+
+/* Fijo arriba: solo los controles (los rótulos siguen para el lector de
+   pantalla). La reserva que sigue al panel conserva el largo de la página
+   (R67) y el script del head compacta solo cuando el contenido que sigue
+   llega a la barra compacta (R183). */
+.panel-filtros.pegado { padding: 0.45rem 0.8rem; gap: 0.35rem; flex-direction: row; flex-wrap: wrap; border-radius: 0 0 var(--radio) var(--radio); box-shadow: 0 1px 0 var(--borde); }
+.panel-filtros.pegado .panel-grupo { flex: 1 1 auto; }
+.panel-filtros.pegado .panel-grupo > legend,
+.panel-filtros.pegado .panel-campos form > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; margin: 0; }
+.panel-filtros.pegado .panel-nota { display: none; }
+.panel-filtros.pegado .panel-campos { grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0.35rem 0.5rem; }
+.panel-filtros.pegado select { height: 2rem; font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .panel-campos { grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); }
+  .panel-filtros.pegado .panel-boton {
+    display: inline-flex; align-items: center; height: 2rem; padding: 0 0.9rem; font: 600 0.85rem var(--sans-serif);
+    color: var(--tinta); background: var(--fondo); border: 1px solid var(--borde-fuerte); border-radius: 999px; cursor: pointer;
+  }
+  .panel-filtros.pegado:not(.abierto) .panel-grupo { display: none; }
+  .panel-filtros.pegado.abierto { flex-direction: column; }
+}
+
+/* --- Figura -------------------------------------------------------------- */
+/* Sin tarjeta: la gráfica ocupa el ancho de la columna (tope 1,320 px) y se
+   alinea a la izquierda con su título, que va en tinta oscura (R40, R42). */
+#observablehq-main figure.grafica-tablero {
+  margin: 1.6rem 0 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  max-width: var(--ancho-figura); color: var(--tinta); overflow-x: auto; overflow-y: hidden;
+}
+.seccion-cuerpo > figure.grafica-tablero:first-child,
+.bloque-indicador > figure.grafica-tablero:first-child { margin-top: 0; }
+#observablehq-main .grafica-tablero > h3 { font: 700 1.24rem/1.25 var(--sans-serif); color: var(--tinta); margin: 0; max-width: none; }
+#observablehq-main .grafica-tablero > .grafica-sub { font: 0.94rem/1.4 var(--sans-serif); color: var(--tinta-2); margin: 0.25rem 0 0.9rem; max-width: 62rem; }
+#observablehq-main .grafica-tablero > figcaption { font: 0.84rem/1.45 var(--sans-serif); color: var(--tinta-2); margin: 0.7rem 0 0; padding: 0; border: 0; max-width: 62rem; }
+.grafica-tablero figure { margin: 0; }
+
+.descarga { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.8rem; font: 0.8rem var(--sans-serif); color: var(--tinta-2); }
+.descarga-etiqueta { font-weight: 600; }
+.descarga-boton {
+  font: 600 0.78rem var(--sans-serif); color: var(--tinta-2); background: transparent;
+  border: 1px solid var(--borde-fuerte); border-radius: 999px; padding: 0.2rem 0.7rem; cursor: pointer;
+}
+.descarga-boton:hover { color: var(--tinta); border-color: var(--tinta-3); }
+.descarga-aviso { color: var(--tinta-2); }
+
+/* --- Desplegables y tabla ------------------------------------------------ */
+/* Tres desplegables hermanos («¿Qué quiere decir este análisis?», «Fuentes y
+   verificación», «Ver los datos»): idénticos cerrados, marcador nativo y UNA
+   sola regla de summary (R46). El primero de cada grupo abre la línea. */
+.desplegable { margin: 0; max-width: var(--ancho-figura); border-bottom: 1px solid var(--borde); }
+:not(.desplegable) + .desplegable { margin-top: 1.6rem; border-top: 1px solid var(--borde); }
+/* El último del grupo no cierra con línea: la pone el separador de sección, y
+   sumadas se veían dos (R46). */
+.desplegable:not(:has(+ .desplegable)) { border-bottom: 0; }
+.desplegable > summary { cursor: pointer; padding: 0.7rem 0.1rem; font: 600 0.95rem/1.4 var(--sans-serif); color: var(--tinta); }
+.desplegable > summary:hover { color: var(--rojo); }
+.explica-analisis > p { font: 1rem/1.6 var(--serif); color: var(--tinta); max-width: 46rem; margin: 0.1rem 0.1rem 1.1rem; }
+.verificado { font: 0.86rem/1.5 var(--sans-serif); color: var(--tinta-2); }
+.verificado > .verificado-fila:last-child { padding-bottom: 1.1rem; }
+.tabla-marco { overflow: auto; max-height: 26rem; margin: 0.1rem 0 1.1rem; border: 1px solid var(--borde); border-radius: var(--radio); }
+#observablehq-main .tabla-marco table { margin: 0; max-width: none; width: 100%; border-collapse: collapse; font: 0.86rem var(--sans-serif); color: var(--tinta); }
+.tabla-marco th { position: sticky; top: 0; background: var(--fondo-2); color: var(--tinta); text-align: left; font-weight: 700; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--borde-fuerte); white-space: nowrap; }
+.tabla-marco td { padding: 0.35rem 0.7rem; border-bottom: 1px solid var(--borde); }
+#observablehq-main details > summary { cursor: pointer; }
+
+/* --- Envoltorios de gráfica en la portada, sin caja ---------------------- */
+#observablehq-main .card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; color: var(--tinta); font: inherit; }
+
+/* --- Portada: metadatos editoriales (Plantilla, portada.js metadatos()) --- */
+/* Autores en su propio renglón y los cinco datos en UN renglón en
+   escritorio. Sin caja: dos filetes y aire. */
+.meta-rejilla { display: flex; flex-direction: column; gap: 1.6rem; margin: 0 0 3rem; padding: 1.6rem 0; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); max-width: var(--ancho-figura); }
+/* La banda de instituciones ya cierra con su filete: sin esto se veían dos. */
+.instituciones-fila--hero + .meta-rejilla { border-top: 0; padding-top: 0.4rem; }
+.meta-rotulo { display: block; font: 700 0.8rem/1.3 var(--sans-serif); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rojo); }
+.meta-autores .meta-rotulo { margin-bottom: 0.45rem; }
+ul.autores { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 2.6rem; max-width: none; }
+ul.autores li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.3rem; margin: 0; max-width: none; }
+.autor-nombre { font: 500 1.22rem/1.3 var(--serif); color: var(--tinta); margin-right: 0.15rem; }
+.autor-orcid, .autor-correo { display: inline-flex; padding: 0.2rem; border-radius: 4px; }
+#observablehq-main .autor-correo { color: var(--rojo); }
+.orcid-icono, .correo-icono { width: 1.1rem; height: 1.1rem; display: block; }
+.autor-nota { font: 400 0.8rem/1.3 var(--sans-serif); color: var(--tinta-2); margin-left: 0.15rem; }
+.meta-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem 2rem; }
+@media (min-width: 1100px) { .meta-datos { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.5fr) minmax(0, 1.5fr) minmax(0, 0.85fr) minmax(0, 0.75fr); } }
+.meta-campo { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.meta-valor { font: 400 1rem/1.45 var(--sans-serif); color: var(--tinta); overflow-wrap: anywhere; font-variant-numeric: lining-nums; }
+.meta-sub { font: 0.86rem/1.4 var(--sans-serif); color: var(--tinta-2); }
+.meta-pendiente { color: var(--tinta-2); font-style: italic; }
+#observablehq-main .meta-enlace { color: var(--rojo); text-decoration: underline; text-decoration-thickness: 1px; }
+#observablehq-main .meta-enlace:hover { text-decoration-thickness: 2px; }
+@media (max-width: 640px) {
+  ul.autores { flex-direction: column; gap: 0.55rem; }
+  .autor-nota { flex-basis: 100%; margin: 0; }
+  .meta-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 1.2rem 1.2rem; }
+  .meta-campo--largo { grid-column: 1 / -1; }
+}
+
+/* --- Portada: «Cómo citar», sin caja ------------------------------------- */
+/* Mismo aspecto que .cita-bloque de la Plantilla sobre el marcado de este
+   proyecto: pestañas con filete, la activa en rojo, y el cuadro de la cita
+   en gris claro. */
+.book-citation { max-width: 62rem; margin: 0 0 2rem; }
+.book-citation-header { margin-bottom: 1rem; }
+#observablehq-main .book-citation-header h2 { font: 600 1.6rem/1.2 var(--serif); margin: 0 0 0.2rem; color: var(--tinta); border: 0; padding: 0; }
+.book-citation-header p { color: var(--tinta-2); margin: 0; font-size: 0.95rem; }
+.book-citation-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; border-bottom: 1px solid var(--borde); }
+.book-citation-tab { font: 600 0.88rem var(--sans-serif); color: var(--tinta-2); background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 0.5rem 0.9rem; cursor: pointer; margin-bottom: -1px; }
+.book-citation-tab:hover { color: var(--tinta); }
+.book-citation-tab.is-active { color: var(--rojo); border-bottom-color: var(--rojo); }
+.book-citation-panel { display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; padding: 1rem 1.1rem; background: var(--fondo-2); color: var(--tinta); border-radius: 0 0 var(--radio) var(--radio); }
+.book-citation-panel[hidden] { display: none; }
+.book-citation-text { font: 1rem/1.55 var(--serif); margin: 0; overflow-wrap: anywhere; min-width: 0; flex: 1; }
+#observablehq-main .book-citation-bibtex { font: 0.84rem/1.5 var(--monospace); white-space: pre-wrap; background: transparent; color: var(--tinta); padding: 0; margin: 0; max-width: none; min-width: 0; flex: 1; border: 0; overflow-x: auto; }
+.book-citation-bibtex code { background: none; padding: 0; font: inherit; color: inherit; }
+.book-citation-copy { flex: none; font: 600 0.8rem var(--sans-serif); color: var(--tinta); background: var(--fondo); border: 1px solid var(--borde-fuerte); border-radius: 999px; padding: 0.3rem 0.85rem; cursor: pointer; }
+.book-citation-copy:hover { border-color: var(--rojo); }
+.book-citation-feedback { min-height: 1.3rem; font-size: 0.84rem; color: var(--tinta-2); margin-top: 0.4rem; }
+@media (max-width: 560px) { .book-citation-panel { flex-direction: column; } }
+
+/* --- Portada: índice de contenido (R185) --------------------------------- */
+/* Rótulo «Contenido» en tinta (no en rojo), número rojo por entrada (sale de
+   un contador), título serif sin subrayado y descripción gris, sin cajas. */
+#observablehq-main .indice-rotulo { font: 700 0.8rem/1.3 var(--sans-serif); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta); margin: 0 0 1.1rem; }
+.indice-libro { counter-reset: indice; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.6rem 2rem; max-width: var(--ancho-figura); margin: 0 0 3rem; padding: 0; list-style: none; }
+.indice-libro li { counter-increment: indice; max-width: none; margin: 0; }
+.indice-libro li::before { content: counter(indice, decimal-leading-zero); display: block; font: 700 0.8rem/1.3 var(--sans-serif); letter-spacing: 0.08em; color: var(--rojo); margin-bottom: 0.25rem; }
+#observablehq-main .indice-libro li a[href] { font: 600 1.18rem/1.25 var(--serif); color: var(--tinta); text-decoration: none; }
+#observablehq-main .indice-libro li a[href]:is(:hover, :focus-visible) { color: var(--rojo); text-decoration: underline; text-decoration-thickness: 1px; }
+.indice-libro li > span { display: block; font: 0.88rem/1.45 var(--sans-serif); color: var(--tinta-2); margin-top: 0.2rem; }

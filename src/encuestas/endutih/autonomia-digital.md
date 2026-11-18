@@ -2,6 +2,8 @@
 title: Dinero, trámites y riesgos en línea
 ---
 
+<p class="capitulo-antetitulo">ENDUTIH</p>
+
 # Dinero, trámites y riesgos en línea
 
 <p class="hero-entrada">Manejar dinero, hacer trámites y buscar información por internet son formas de autonomía que dependen de la conexión. El último bloque reúne los riesgos de estar en línea: fraude, privacidad y calidad del servicio.</p>

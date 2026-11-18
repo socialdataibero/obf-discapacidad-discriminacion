@@ -11,7 +11,8 @@
     "verificar:filtros": "node scripts/verificar_filtros.mjs",
     "verificar:a11y": "node scripts/verificar_a11y.mjs",
     "verificar:paleta": "node scripts/verificar_paleta.mjs",
-    "verificar:todo": "npm run verificar && npm run build && npm run verificar:render && npm run verificar:filtros && npm run verificar:a11y && npm run verificar:paleta",
+    "verificar:quieto": "node scripts/verificar_quieto.mjs",
+    "verificar:todo": "npm run verificar && npm run build && npm run verificar:render && npm run verificar:filtros && npm run verificar:a11y && npm run verificar:paleta && npm run verificar:quieto",
     "verificar": "python src/data/verificar_fuentes.py",
     "paginas": "node scripts/generar_paginas.mjs"
   },

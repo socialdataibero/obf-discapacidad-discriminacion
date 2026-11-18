@@ -2,6 +2,8 @@
 title: Tipos de violencia
 ---
 
+<p class="capitulo-antetitulo">ENDIREH</p>
+
 # Tipos de violencia
 
 <p class="hero-entrada">ENDIREH entrevista únicamente a mujeres de 15 años o más, así que esta sección compara mujeres con y sin discapacidad; no hay hombres como término de comparación. El desglose por edad no es opcional aquí: sin él, las cifras se invierten.</p>

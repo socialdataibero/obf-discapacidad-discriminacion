@@ -2,6 +2,8 @@
 title: Ingreso y apoyos
 ---
 
+<p class="capitulo-antetitulo">ENIGH</p>
+
 # Ingreso y apoyos
 
 <p class="hero-entrada">De dónde viene el dinero del hogar y cuánto aporta cada persona. Un mismo ingreso total no significa lo mismo según su origen: el que viene de programas sociales depende de que esos programas sigan existiendo, y el del trabajo no. Lo que SALE del bolsillo del hogar —aparatos, cuidados, transporte— vive en la sección de Gastos.</p>
