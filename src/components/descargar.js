@@ -43,116 +43,152 @@ function descargarBlob(blob, nombre) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-// Estilos que hay que copiar al SVG suelto. Un SVG extraído del documento
-// pierde las reglas de la hoja: los ejes de Plot heredan `font-family` y
-// `font-size` del contenedor, así que fuera de la página saldrían con la
-// fuente por omisión del visor.
-function estilosDe(nodo) {
-  const c = getComputedStyle(nodo);
-  return `font-family:${c.fontFamily};font-size:${c.fontSize};color:${c.color}`;
+// Lo que no viaja en la descarga: los botones. El aviso de muestra chica sí
+// viaja: la imagen descargada también tiene que decirlo.
+const OMITIR = ".descarga";
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const visible = (c) => c && c !== "transparent" && !/rgba\([^)]*,\s*0\)$/.test(c);
+
+// Fuentes del sitio incrustadas en el SVG. Un SVG abierto como imagen (que
+// es como se rasteriza el PNG) no ve las fuentes de la página: sin esto la
+// descarga salía con la fuente del sistema. Se leen de la hoja de Google
+// Fonts del sitio y se guardan como data: URL; solo el subconjunto latino.
+let fuentesCss = null;
+function fuentes() {
+  if (fuentesCss) return fuentesCss;
+  const href = document.querySelector("link[rel='stylesheet'][href*='fonts.googleapis.com']")?.href;
+  fuentesCss = !href ? Promise.resolve("") : (async () => {
+    const css = await (await fetch(href)).text();
+    const bloques = css.split("/*").filter((b) => /^\s*latin\s*\*\//.test(b)).map((b) => b.slice(b.indexOf("@font-face")));
+    const caras = await Promise.all(bloques.map(async (b) => {
+      const url = b.match(/url\((https:[^)]+)\)/)?.[1];
+      if (!url) return "";
+      const datos = await (await fetch(url)).blob();
+      const data = await new Promise((ok) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.readAsDataURL(datos); });
+      return b.replace(url, data);
+    }));
+    return caras.join("\n");
+  })().catch((err) => { console.warn("descarga sin fuentes incrustadas", err); return ""; });
+  return fuentesCss;
 }
 
-// Serializa la figura a un SVG único: un lienzo con el texto de contexto y,
-// dentro, los SVG de la gráfica y de su leyenda en su posición real.
-function figuraASvg(figura, {fondo, tinta, tenue}) {
+// Línea base de un renglón de texto: el rectángulo que da el navegador es el
+// de la fuente (ascendente + descendente); la base queda en la proporción de
+// sus métricas.
+const lienzoMedidas = document.createElement("canvas").getContext("2d");
+function lineaBase(cs, r) {
+  lienzoMedidas.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const m = lienzoMedidas.measureText("Hg");
+  const asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+  return r.top + (asc && desc ? r.height * asc / (asc + desc) : r.height * 0.8);
+}
+
+// Serializa la figura a un SVG único: una copia fiel de lo que se ve en
+// pantalla. Cada SVG va en su posición real (paneles lado a lado, leyendas
+// junto a su gráfica), cada texto HTML donde está y con su fuente, tamaño,
+// peso y color, y los fondos y bordes de los elementos HTML. No se
+// reconstruye la figura con otra lógica: cada forma nueva la rompería.
+// Antes solo se copiaban los <svg> y tres textos (título, subtítulo, pie):
+// la leyenda de categorías de Plot es HTML (un <svg> por muestra y el rótulo
+// como texto), así que salía con los cuadritos de color y sin sus nombres.
+function figuraASvg(figura, {fondo, tenue}, css) {
   const caja = figura.getBoundingClientRect();
-  const MARGEN = 16;
-  const ALTO_CREDITO = 22;
-  // El ancho del lienzo es el del CONTENIDO, no el de la parte visible. En
-  // pantallas estrechas la gráfica es más ancha que su tarjeta y se recorre en
-  // horizontal: con `caja.width` la descarga salía cortada justo por donde el
-  // lector hubiera dejado el scroll.
-  const anchoUtil = Math.max(caja.width, figura.scrollWidth);
-  const ancho = Math.ceil(anchoUtil) + MARGEN * 2;
+  const cf = getComputedStyle(figura);
+  // Coordenadas dentro del CONTENIDO de la figura: con la tarjeta desplazada
+  // en horizontal, `scrollLeft` devuelve cada pieza a su lugar.
+  const X = (r) => r.left - caja.left + figura.scrollLeft;
+  const Y = (r) => r.top - caja.top;
+  const ancho = Math.ceil(Math.max(caja.width, figura.scrollWidth));
+  const fondos = [], bordes = [], graficas = [], textos = [];
+  let abajo = 0;
+  const crece = (r) => { abajo = Math.max(abajo, Y(r) + r.height); };
+
+  for (const el of figura.querySelectorAll("*")) {
+    if (el.closest(OMITIR)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === "hidden" || +cs.opacity === 0) continue;
+    if (el.tagName.toLowerCase() === "svg") {
+      if (el.parentElement.closest("svg")) continue;
+      const copia = el.cloneNode(true);
+      copia.setAttribute("x", X(r));
+      copia.setAttribute("y", Y(r));
+      copia.setAttribute("width", r.width);
+      copia.setAttribute("height", r.height);
+      if (!copia.getAttribute("viewBox")) copia.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
+      // Un SVG suelto pierde lo que hereda de la página: fuente, tamaño y color.
+      copia.setAttribute("style", `font-family:${cs.fontFamily};font-size:${cs.fontSize};color:${cs.color};overflow:visible`);
+      graficas.push(new XMLSerializer().serializeToString(copia));
+      crece(r);
+      continue;
+    }
+    if (el.closest("svg")) continue;
+    if (visible(cs.backgroundColor)) {
+      fondos.push(`<rect x="${X(r)}" y="${Y(r)}" width="${r.width}" height="${r.height}" rx="${parseFloat(cs.borderTopLeftRadius) || 0}" fill="${cs.backgroundColor}"/>`);
+      crece(r);
+    }
+    for (const [lado, x1, y1, x2, y2] of [["Top", 0, 0, 1, 0], ["Bottom", 0, 1, 1, 1], ["Left", 0, 0, 0, 1], ["Right", 1, 0, 1, 1]]) {
+      const w = parseFloat(cs[`border${lado}Width`]), estilo = cs[`border${lado}Style`];
+      if (!w || estilo === "none" || !visible(cs[`border${lado}Color`])) continue;
+      const guion = estilo === "dashed" ? ` stroke-dasharray="${w * 3} ${w * 2}"` : estilo === "dotted" ? ` stroke-dasharray="${w} ${w}"` : "";
+      bordes.push(`<line x1="${X(r) + x1 * r.width}" y1="${Y(r) + y1 * r.height}" x2="${X(r) + x2 * r.width}" y2="${Y(r) + y2 * r.height}" stroke="${cs[`border${lado}Color`]}" stroke-width="${w}"${guion} />`);
+    }
+  }
+
+  // Texto HTML: palabra por palabra se mide dónde quedó y se juntan las del
+  // mismo renglón, así el corte de línea es el mismo que en pantalla.
+  const recorrido = document.createTreeWalker(figura, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) => (n.nodeValue.trim() && n.parentElement && !n.parentElement.closest(`svg, ${OMITIR}`)
+      ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+  });
+  const rango = document.createRange();
+  for (let n = recorrido.nextNode(); n; n = recorrido.nextNode()) {
+    const cs = getComputedStyle(n.parentElement);
+    if (cs.visibility === "hidden") continue;
+    const mayus = cs.textTransform === "uppercase";
+    let renglon = null;
+    const cerrar = () => {
+      if (!renglon) return;
+      const t = mayus ? renglon.t.toUpperCase() : renglon.t;
+      const espaciado = cs.letterSpacing !== "normal" ? ` letter-spacing="${cs.letterSpacing}"` : "";
+      textos.push(`<text x="${X(renglon.r).toFixed(1)}" y="${(lineaBase(cs, renglon.r) - caja.top).toFixed(1)}" font-family="${esc(cs.fontFamily)}" font-size="${cs.fontSize}" font-weight="${cs.fontWeight}" font-style="${cs.fontStyle}" fill="${cs.color}"${espaciado}>${esc(t)}</text>`);
+      crece(renglon.r);
+      renglon = null;
+    };
+    for (const m of n.nodeValue.matchAll(/\S+/g)) {
+      rango.setStart(n, m.index);
+      rango.setEnd(n, m.index + m[0].length);
+      const r = rango.getClientRects()[0];
+      if (!r || r.width < 0.5) continue;
+      if (renglon && Math.abs(r.top - renglon.r.top) < 2) renglon.t += " " + m[0];
+      else { cerrar(); renglon = {t: m[0], r}; }
+    }
+    cerrar();
+  }
+
+  // Margen alrededor de la figura y, abajo, el crédito separado por una línea.
+  const M = 24;
+  const y = Math.ceil(abajo) + 14;
+  const credito = [
+    `<line x1="0" y1="${y}" x2="${ancho}" y2="${y}" stroke="${tenue}" stroke-opacity="0.35"/>`,
+    `<text x="0" y="${y + 20}" font-family="${esc(cf.fontFamily)}" font-size="11" font-weight="600" fill="${ROJO}">${esc(CREDITO)}</text>`,
+  ];
+  const alto = y + 20 + M * 2;
+  const anchoTotal = ancho + M * 2;
 
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("xmlns", ns);
   svg.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
-
-  const piezas = [];
-  let y = MARGEN;
-
-  // Texto: título, subtítulo y pie. Se reconstruyen como <text> con
-  // ajuste manual de línea, porque un <foreignObject> no se rasteriza en
-  // todos los visores ni al convertir a PNG.
-  const escribir = (texto, {tam, peso, color, anchoMax}) => {
-    if (!texto) return;
-    const palabras = texto.split(/\s+/);
-    const porLinea = Math.max(20, Math.floor(anchoMax / (tam * 0.5)));
-    let linea = [];
-    const lineas = [];
-    for (const p of palabras) {
-      linea.push(p);
-      if (linea.join(" ").length > porLinea) {
-        lineas.push(linea.join(" "));
-        linea = [];
-      }
-    }
-    if (linea.length) lineas.push(linea.join(" "));
-    for (const l of lineas) {
-      y += tam * 1.35;
-      piezas.push(
-        `<text x="${MARGEN}" y="${y.toFixed(1)}" font-family="Schibsted Grotesk, system-ui, sans-serif" ` +
-        `font-size="${tam}" font-weight="${peso}" fill="${color}">${
-          l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        }</text>`
-      );
-    }
-    y += 4;
-  };
-
-  const anchoTexto = anchoUtil;
-  // El título va en el color con que se ve en pantalla (tinta oscura en el
-  // estilo de la Plantilla), no en un rojo fijo: la descarga copia la figura.
-  const h3 = figura.querySelector(":scope > h3");
-  escribir(h3?.textContent?.trim(), {tam: 16, peso: 700, color: h3 ? getComputedStyle(h3).color : ROJO, anchoMax: anchoTexto});
-  escribir(figura.querySelector(":scope > .grafica-sub")?.textContent?.trim(), {tam: 12, peso: 400, color: tenue, anchoMax: anchoTexto});
-  y += 6;
-
-  // Los SVG de la figura (la gráfica y, si existe, su leyenda), en orden y
-  // conservando su tamaño real.
-  for (const g of figura.querySelectorAll("svg")) {
-    const r = g.getBoundingClientRect();
-    if (r.width < 4 || r.height < 4) continue;
-    const copia = g.cloneNode(true);
-    // `r.left - caja.left` mide desde el borde visible, así que con la tarjeta
-    // desplazada da un valor negativo; `scrollLeft` lo devuelve a su posición
-    // dentro del contenido.
-    copia.setAttribute("x", MARGEN + (r.left - caja.left) + figura.scrollLeft);
-    copia.setAttribute("y", y);
-    copia.setAttribute("width", r.width);
-    copia.setAttribute("height", r.height);
-    if (!copia.getAttribute("viewBox")) {
-      copia.setAttribute("viewBox", `0 0 ${r.width} ${r.height}`);
-    }
-    copia.setAttribute("style", estilosDe(g));
-    piezas.push(new XMLSerializer().serializeToString(copia));
-    y += r.height + 6;
-  }
-
-  // La leyenda del mapa bivariado es HTML (una rejilla de nueve celdas con
-  // sus cortes), no un SVG: sin este bloque la descarga traía el mapa sin
-  // forma de leer el color. Se redibuja como rectángulos y texto.
-  y += 4;
-  // `:scope >`: Plot deja un <figcaption> vacío dentro de su propia figura,
-  // y la búsqueda sin él lo tomaba a él y la descarga salía sin pie.
-  escribir(figura.querySelector(":scope > figcaption")?.textContent?.replace(/\s+/g, " ").trim(),
-           {tam: 11, peso: 400, color: tenue, anchoMax: anchoTexto});
-
-  // Crédito, separado por una línea.
-  y += 10;
-  piezas.push(`<line x1="${MARGEN}" y1="${y}" x2="${ancho - MARGEN}" y2="${y}" stroke="${tenue}" stroke-opacity="0.35"/>`);
-  y += ALTO_CREDITO;
-  piezas.push(
-    `<text x="${MARGEN}" y="${y.toFixed(1)}" font-family="Schibsted Grotesk, system-ui, sans-serif" ` +
-    `font-size="11" font-weight="600" fill="${ROJO}">${CREDITO}</text>`
-  );
-
-  const alto = Math.ceil(y + MARGEN);
-  svg.setAttribute("viewBox", `0 0 ${ancho} ${alto}`);
-  svg.setAttribute("width", ancho);
+  svg.setAttribute("viewBox", `0 0 ${anchoTotal} ${alto}`);
+  svg.setAttribute("width", anchoTotal);
   svg.setAttribute("height", alto);
+  const piezas = [
+    css ? `<style><![CDATA[${css}]]></style>` : "",
+    `<rect width="${anchoTotal}" height="${alto}" fill="${visible(cf.backgroundColor) ? cf.backgroundColor : fondo}"/>`,
+    `<g transform="translate(${M},${M})">`, ...fondos, ...bordes, ...graficas, ...textos, ...credito, "</g>",
+  ];
 
   // El contenido se arma con el parser de XML y se adopta nodo a nodo, en vez
   // de asignar `innerHTML`. Las piezas salen de esta misma función y de
@@ -160,12 +196,6 @@ function figuraASvg(figura, {fondo, tinta, tenue}) {
   // cadena construida a mano es un patrón que hay que evitar por norma: si
   // mañana alguien mete en el título texto que venga de un CSV, el escape
   // deja de ser una garantía local.
-  const fondoRect = document.createElementNS(ns, "rect");
-  fondoRect.setAttribute("width", ancho);
-  fondoRect.setAttribute("height", alto);
-  fondoRect.setAttribute("fill", fondo);
-  svg.appendChild(fondoRect);
-
   const doc = new DOMParser().parseFromString(
     `<svg xmlns="${ns}" xmlns:xlink="http://www.w3.org/1999/xlink">${piezas.join("")}</svg>`,
     "image/svg+xml"
@@ -174,7 +204,7 @@ function figuraASvg(figura, {fondo, tinta, tenue}) {
   for (const hijo of [...doc.documentElement.childNodes]) {
     svg.appendChild(document.importNode(hijo, true));
   }
-  return {texto: new XMLSerializer().serializeToString(svg), ancho, alto};
+  return {texto: new XMLSerializer().serializeToString(svg), ancho: anchoTotal, alto};
 }
 
 // Colores del tema actual, leídos del documento: la imagen descargada tiene
@@ -248,7 +278,7 @@ export function descargar() {
     const titulo = figura.querySelector("h3")?.textContent?.trim() ?? "grafica";
     aviso.textContent = "Preparando…";
     try {
-      const {texto, ancho, alto} = figuraASvg(figura, paleta());
+      const {texto, ancho, alto} = figuraASvg(figura, paleta(), await fuentes());
       if (boton.dataset.formato === "svg") {
         descargarBlob(new Blob([texto], {type: "image/svg+xml;charset=utf-8"}),
                       nombreArchivo(titulo, "svg"));
