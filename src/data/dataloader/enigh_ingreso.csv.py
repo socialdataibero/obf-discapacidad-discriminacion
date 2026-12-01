@@ -88,6 +88,7 @@ _enigh = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_enigh)
 
 BASE_ENIGH = _enigh.BASE_ENIGH
+di = _enigh.di  # kit de Datos-INEGI (scripts/datos_inegi), ya importado por enigh.csv.py
 
 # Rango de claves por macrotema. Se expresan como rango numérico porque el
 # catálogo las numera de corrido dentro de cada tema, y escribir las 87 a
@@ -126,13 +127,14 @@ def indicadores(pob, year):
               "tipo_discapacidad", "decil"]
     filas = []
 
-    ruta = os.path.join(BASE_ENIGH, f"Bases{year}", f"ingresos{year}.csv")
+    ruta = os.path.join(BASE_ENIGH, str(year), f"enigh_{year}_ingresos.parquet")
     if not os.path.exists(ruta):
         print(f"[aviso] ENIGH {year}: falta {ruta}; se omite ingreso.",
               file=sys.stderr)
         return filas
 
-    ing = pd.read_csv(ruta, low_memory=False, dtype={"folioviv": str})
+    ing = di.leer_csv(f"enigh/{year}/enigh_{year}_ingresos.parquet",
+                      low_memory=False, dtype={"folioviv": str})
     ing.columns = (ing.columns.str.replace("﻿", "", regex=False)
                    .str.lower().str.strip())
     for k in ("folioviv", "foliohog"):

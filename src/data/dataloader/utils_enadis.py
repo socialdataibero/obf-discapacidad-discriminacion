@@ -41,14 +41,14 @@ Diferencias de cuestionario entre ediciones que hay que respetar:
 """
 
 import os
+import sys
 import pandas as pd
 
-# Los microdatos crudos no se versionan (pesan y son públicos). Se leen de la
-# carpeta local del analista; ver README para la ruta de descarga del INEGI.
-BASE_ENADIS = os.environ.get(
-    "ENADIS_DIR",
-    r"Z:\SocialDataIbero\AnalisisSueltos\Enadis",
-)
+# Los microdatos crudos no se versionan (pesan y son públicos). Se leen de
+# Datos-INEGI (kit en scripts/datos_inegi), igual que el CSV original del INEGI.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "..", "scripts", "datos_inegi"))
+import datos_inegi as di  # noqa: E402
 
 ANIOS = [2017, 2022]
 
@@ -97,12 +97,12 @@ RANGOS_EDAD = [
 
 
 def _ruta(year, tabla):
-    return os.path.join(BASE_ENADIS, f"Enadis{year}", "Bases", f"{tabla}_{year}.csv")
+    return f"enadis/{year}/enadis_{year}_{tabla}.parquet"
 
 
 def cargar(year, tabla):
     """Lee una tabla de ENADIS con las columnas en minúsculas."""
-    df = pd.read_csv(_ruta(year, tabla), encoding="latin-1", low_memory=False)
+    df = di.leer_csv(_ruta(year, tabla), encoding="latin-1", low_memory=False)
     df.columns = df.columns.str.lower().str.strip()
     return df
 

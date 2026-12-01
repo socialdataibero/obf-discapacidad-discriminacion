@@ -52,10 +52,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from utils_enadis import ENTIDADES, TIPOS_DISC, escribir  # noqa: E402
 
-RUTA_CENSO = os.environ.get(
-    "CENSO_PERSONAS",
-    r"Z:\SocialDataIbero\AnalisisSueltos\JCF\data\raw\censo2020\Personas00.CSV",
-)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "..", "scripts", "datos_inegi"))
+import datos_inegi as di  # noqa: E402
+
+# Personas00.CSV regenerado byte a byte desde Datos-INEGI (copia en caché
+# temporal); CENSO_PERSONAS sigue sirviendo para apuntar a otro archivo.
+RUTA_CENSO = (os.environ.get("CENSO_PERSONAS")
+              or di.csv_original("censo/2020/censo_2020_ampliado_personas.parquet"))
 
 COLS_DIS = [
     "DIS_VER", "DIS_OIR", "DIS_CAMINAR", "DIS_RECORDAR",

@@ -35,10 +35,13 @@ import error_muestral as _em  # noqa: E402
 from utils_enadis import ENTIDADES, RANGOS_EDAD, TIPOS_DISC, escribir  # noqa: E402
 import deflactor  # noqa: E402
 
-BASE_ENIGH = os.environ.get(
-    "ENIGH_DIR",
-    r"Z:\SocialDataIbero\AnalisisSueltos\Obindi\enigh",
-)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "..", "scripts", "datos_inegi"))
+import datos_inegi as di  # noqa: E402
+
+# Bases de la ENIGH: tablas parquet de Datos-INEGI (kit en scripts/datos_inegi),
+# que se leen igual que el CSV original del INEGI.
+BASE_ENIGH = os.path.join(di.raiz(), "enigh")
 
 # Solo las ediciones con tabla de población (ver encabezado).
 ANIOS_ENIGH = [2020, 2022, 2024]
@@ -125,8 +128,8 @@ def _calcular_decil(ing_cor_percapita, factor):
 
 
 def cargar_poblacion(year):
-    ruta = os.path.join(BASE_ENIGH, f"Bases{year}", f"poblacion{year}.csv")
-    df = pd.read_csv(ruta, low_memory=False, dtype={"folioviv": str})
+    df = di.leer_csv(f"enigh/{year}/enigh_{year}_poblacion.parquet",
+                     low_memory=False, dtype={"folioviv": str})
     # El BOM del archivo se pega a la primera columna y rompe `folioviv`.
     df.columns = (df.columns.str.replace("\ufeff", "", regex=False)
                   .str.lower().str.strip())
@@ -187,9 +190,8 @@ def cargar_poblacion(year):
     # para calcular el decil de ingreso (ver _calcular_decil más abajo). Antes
     # este merge era condicional a que faltara `factor`; ahora es incondicional
     # porque el decil se necesita en las 3 ediciones.
-    ruta_hog = os.path.join(
-        BASE_ENIGH, f"Bases{year}", f"concentradohogar{year}.csv")
-    hog = pd.read_csv(ruta_hog, low_memory=False, dtype={"folioviv": str})
+    hog = di.leer_csv(f"enigh/{year}/enigh_{year}_concentradohogar.parquet",
+                      low_memory=False, dtype={"folioviv": str})
     hog.columns = (hog.columns.str.replace("﻿", "", regex=False)
                    .str.lower().str.strip())
     for c in ("factor", "ing_cor", "tot_integ"):
@@ -385,8 +387,8 @@ def cargar_ingresos_laborales(year):
     trabajo subordinado e independiente. Se promedia sobre los meses con
     captación para llegar a un mensual comparable.
     """
-    ruta = os.path.join(BASE_ENIGH, f"Bases{year}", f"ingresos{year}.csv")
-    ing = pd.read_csv(ruta, low_memory=False, dtype={"folioviv": str})
+    ing = di.leer_csv(f"enigh/{year}/enigh_{year}_ingresos.parquet",
+                      low_memory=False, dtype={"folioviv": str})
     ing.columns = (ing.columns.str.replace("\ufeff", "", regex=False)
                    .str.lower().str.strip())
 

@@ -93,6 +93,7 @@ ANIO = _endireh.ANIO
 COLS_DISC = _endireh.COLS_DISC
 DISC_POSITIVOS = _endireh.DISC_POSITIVOS
 BASE_ENDIREH = _endireh.BASE_ENDIREH
+di = _endireh.di  # kit de Datos-INEGI (scripts/datos_inegi), ya importado por endireh.csv.py
 
 # Un ámbito por bloque: la sección de donde salen las columnas de agresor, el
 # prefijo con el que empiezan, el catálogo de códigos, la columna que define
@@ -186,7 +187,7 @@ def _cols_agresor(df, amb):
     compara contra el catálogo oficial de la sección, que es la única fuente
     que distingue una lista de personas de una escala de sí/no.
     """
-    dir_cat = os.path.join(BASE_ENDIREH, str(ANIO),
+    dir_cat = os.path.join(di.raiz(), "endireh", str(ANIO), "documentacion",
                            f"conjunto_de_datos_{amb['seccion']}", "catalogos")
     cols = []
     for c in df.columns:

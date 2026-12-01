@@ -111,11 +111,13 @@ def _normalizar_entidad(nombre):
     # que dejarla pasar y que luego no pinte en el mapa.
     raise ValueError(f"Entidad no reconocida en ENDIREH: {nombre!r}")
 
-BASE_ENDIREH = os.environ.get(
-    "ENDIREH_DIR",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                 "..", "raw", "endireh"),
-)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "..", "scripts", "datos_inegi"))
+import datos_inegi as di  # noqa: E402
+
+# Bases de ENDIREH: tablas parquet de Datos-INEGI (kit en scripts/datos_inegi),
+# que se leen igual que el CSV original del INEGI.
+BASE_ENDIREH = os.path.join(di.raiz(), "endireh")
 
 ANIO = 2021
 
@@ -138,16 +140,8 @@ INDICADORES_VD = [
 
 
 def _tabla(anio, nombre):
-    patron = os.path.join(
-        BASE_ENDIREH, str(anio), f"conjunto_de_datos_{nombre}",
-        "conjunto_de_datos", "*.csv")
-    encontrados = glob.glob(patron)
-    if not encontrados:
-        raise SystemExit(
-            f"No se encontró la tabla {nombre} de ENDIREH {anio}. "
-            "Revisa la descarga; ver README."
-        )
-    return pd.read_csv(encontrados[0], encoding="latin-1", low_memory=False)
+    return di.leer_csv(f"endireh/{anio}/endireh_{anio}_{nombre.lower()}.parquet",
+                       encoding="latin-1", low_memory=False)
 
 
 def _rango_edad(edad):

@@ -109,11 +109,8 @@ _spec = importlib.util.spec_from_file_location("enigh_base", _ruta)
 _enigh = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_enigh)
 
-BASE_GASTOS = os.environ.get(
-    "ENIGH_GASTOS_DIR",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                 "..", "raw", "enigh_gastos"),
-)
+di = _enigh.di  # kit de Datos-INEGI (scripts/datos_inegi), ya importado por enigh.csv.py
+BASE_GASTOS = _enigh.BASE_ENIGH
 
 # Taxi de sitio y aplicaciones de viaje. La unión es el indicador comparable
 # entre ediciones (ver la nota de ruptura de serie en el docstring).
@@ -212,13 +209,14 @@ def indicadores(pob, year):
         g["universo"] = "Personas de 18 años o más cuyo hogar gasta en esto"
         filas.append(g)
 
-    ruta_gas = os.path.join(BASE_GASTOS, str(year), "gastoshogar.csv")
+    ruta_gas = os.path.join(BASE_GASTOS, str(year), f"enigh_{year}_gastoshogar.parquet")
     if not os.path.exists(ruta_gas):
         print(f"[aviso] ENIGH {year}: falta {ruta_gas}; se omite transporte.",
               file=sys.stderr)
         return filas
 
-    gas = pd.read_csv(ruta_gas, low_memory=False, dtype={"folioviv": str})
+    gas = di.leer_csv(f"enigh/{year}/enigh_{year}_gastoshogar.parquet",
+                      low_memory=False, dtype={"folioviv": str})
     gas.columns = (gas.columns.str.replace("﻿", "", regex=False)
                    .str.lower().str.strip())
     gas["clave_n"] = _norm_claves(gas["clave"])

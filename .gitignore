@@ -44,3 +44,6 @@ src/data/dataloader/*.quarto_ipynb
 src/data/dataloader/*.qmd
 src/data/dataloader/*.html
 src/data/dataloader/*.pdf
+
+# El manifiesto del kit de Datos-INEGI sí se versiona (R189 de la Plantilla).
+!scripts/datos_inegi/manifiesto.csv

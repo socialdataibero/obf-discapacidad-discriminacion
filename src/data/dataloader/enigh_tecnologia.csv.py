@@ -58,11 +58,8 @@ _spec = importlib.util.spec_from_file_location("enigh_base", _ruta)
 _enigh = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_enigh)
 
-BASE_HOG = os.environ.get(
-    "ENIGH_HOGARES_DIR",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                 "..", "raw", "enigh_hogares"),
-)
+di = _enigh.di  # kit de Datos-INEGI (scripts/datos_inegi), ya importado por enigh.csv.py
+BASE_HOG = _enigh.BASE_ENIGH
 
 INDICADORES = [
     ("conex_inte", "Hogar con conexión a internet"),
@@ -81,7 +78,7 @@ def main():
 
     filas = []
     for year in _enigh.ANIOS_ENIGH:
-        ruta = os.path.join(BASE_HOG, str(year), "hogares.csv")
+        ruta = os.path.join(BASE_HOG, str(year), f"enigh_{year}_hogares.parquet")
         if not os.path.exists(ruta):
             print(f"[aviso] ENIGH {year}: falta {ruta}; se omite.",
                   file=sys.stderr)
@@ -89,7 +86,8 @@ def main():
 
         pob = _enigh.cargar_poblacion(year)
         pob = _enigh.explotar_tipo_discapacidad(pob)
-        hog = pd.read_csv(ruta, low_memory=False, dtype=str)
+        hog = di.leer_csv(f"enigh/{year}/enigh_{year}_hogares.parquet",
+                          low_memory=False, dtype=str)
         hog.columns = (hog.columns.str.replace("\ufeff", "", regex=False)
                        .str.lower().str.strip())
 

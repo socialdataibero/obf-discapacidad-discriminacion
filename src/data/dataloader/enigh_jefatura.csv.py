@@ -73,6 +73,7 @@ _enigh = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_enigh)
 
 BASE_ENIGH = _enigh.BASE_ENIGH
+di = _enigh.di  # kit de Datos-INEGI (scripts/datos_inegi), ya importado por enigh.csv.py
 
 # Mismas siete categorías que usa la página de Educación, para que las dos
 # se lean con la misma escala. Verificado contra los microdatos: cada par
@@ -102,14 +103,15 @@ def indicadores(pob, year):
               "tipo_discapacidad", "decil"]
     filas = []
 
-    ruta_hog = os.path.join(BASE_ENIGH, f"Bases{year}",
-                            f"concentradohogar{year}.csv")
+    ruta_hog = os.path.join(BASE_ENIGH, str(year),
+                            f"enigh_{year}_concentradohogar.parquet")
     if not os.path.exists(ruta_hog):
         print(f"[aviso] ENIGH {year}: falta concentradohogar; se omite.",
               file=sys.stderr)
         return filas
 
-    hog = pd.read_csv(ruta_hog, low_memory=False, dtype={"folioviv": str})
+    hog = di.leer_csv(f"enigh/{year}/enigh_{year}_concentradohogar.parquet",
+                      low_memory=False, dtype={"folioviv": str})
     hog.columns = (hog.columns.str.replace("﻿", "", regex=False)
                    .str.lower().str.strip())
     for k in ("folioviv", "foliohog"):
@@ -171,9 +173,10 @@ def indicadores(pob, year):
                        f"Jefatura de {etiqueta} años")
 
     # --- Cuánto aporta al ingreso del hogar --------------------------------
-    ruta_ing = os.path.join(BASE_ENIGH, f"Bases{year}", f"ingresos{year}.csv")
+    ruta_ing = os.path.join(BASE_ENIGH, str(year), f"enigh_{year}_ingresos.parquet")
     if os.path.exists(ruta_ing) and "numren" in jefes.columns:
-        ing = pd.read_csv(ruta_ing, low_memory=False, dtype={"folioviv": str})
+        ing = di.leer_csv(f"enigh/{year}/enigh_{year}_ingresos.parquet",
+                          low_memory=False, dtype={"folioviv": str})
         ing.columns = (ing.columns.str.replace("﻿", "", regex=False)
                        .str.lower().str.strip())
         for k in ("folioviv", "foliohog"):

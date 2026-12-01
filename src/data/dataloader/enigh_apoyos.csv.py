@@ -111,11 +111,8 @@ _enigh = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_enigh)
 
 BASE_ENIGH = _enigh.BASE_ENIGH
-BASE_GASTOS = os.environ.get(
-    "ENIGH_GASTOS_DIR",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                 "..", "raw", "enigh_gastos"),
-)
+di = _enigh.di  # kit de Datos-INEGI (scripts/datos_inegi), ya importado por enigh.csv.py
+BASE_GASTOS = BASE_ENIGH
 
 BECAS = {
     "Recibe la beca de discapacidad": {
@@ -263,9 +260,10 @@ def indicadores(pob, year):
         filas.append(g)
 
     # --- Becas, desde la tabla de ingresos ---------------------------------
-    ruta_ing = os.path.join(BASE_ENIGH, f"Bases{year}", f"ingresos{year}.csv")
+    ruta_ing = os.path.join(BASE_ENIGH, str(year), f"enigh_{year}_ingresos.parquet")
     if os.path.exists(ruta_ing):
-        ing = pd.read_csv(ruta_ing, low_memory=False, dtype={"folioviv": str})
+        ing = di.leer_csv(f"enigh/{year}/enigh_{year}_ingresos.parquet",
+                          low_memory=False, dtype={"folioviv": str})
         ing.columns = (ing.columns.str.replace("﻿", "", regex=False)
                        .str.lower().str.strip())
         ing["clave_n"] = _norm_claves(ing["clave"])
@@ -286,10 +284,11 @@ def indicadores(pob, year):
               file=sys.stderr)
 
     # --- Gasto asociado a la discapacidad: tasa + monto promedio -----------
-    ruta_gas = os.path.join(BASE_GASTOS, str(year), "gastoshogar.csv")
+    ruta_gas = os.path.join(BASE_GASTOS, str(year), f"enigh_{year}_gastoshogar.parquet")
     claves_g = [c.upper() for c in GASTOS_DISC.get(year, [])]
     if claves_g and os.path.exists(ruta_gas):
-        gas = pd.read_csv(ruta_gas, low_memory=False, dtype={"folioviv": str})
+        gas = di.leer_csv(f"enigh/{year}/enigh_{year}_gastoshogar.parquet",
+                          low_memory=False, dtype={"folioviv": str})
         gas.columns = (gas.columns.str.replace("﻿", "", regex=False)
                        .str.lower().str.strip())
         gas["clave_n"] = _norm_claves(gas["clave"])

@@ -33,30 +33,26 @@ dibujar gráficas vacías.
 
 ## Reconstruir los datos
 
-Los microdatos son públicos pero pesan varios gigabytes y **no se versionan**.
-Para regenerar `src/data/indicadores.csv` hay que tenerlos en disco y correr
-los data loaders de `src/data/dataloader/`.
-
-| Fuente | Ruta esperada | Variable de entorno |
-|---|---|---|
-| ENADIS 2017 y 2022 | `…/AnalisisSueltos/Enadis/Enadis{año}/Bases/` | `ENADIS_DIR` |
-| ENIGH 2020-2024 | `…/AnalisisSueltos/Obindi/enigh/Bases{año}/` | `ENIGH_DIR` |
-| Censo 2020 ampliado | `…/JCF/data/raw/censo2020/Personas00.CSV` | `CENSO_PERSONAS` |
-| ENDIREH 2021 | `src/data/raw/endireh/2021/` | `ENDIREH_DIR` |
-
-Descarga de ENDIREH (la única que este proyecto trajo desde cero):
+Los microdatos no se versionan. Viven una sola vez en la carpeta compartida
+`Datos-INEGI` (parquet verificado contra los archivos originales del INEGI) y
+los loaders de `src/data/dataloader/` los leen con el kit `scripts/datos_inegi/`,
+que devuelve exactamente lo mismo que leer el CSV o DBF original: ENADIS 2017 y
+2022, ENIGH 2020-2024, Censo 2020 ampliado, ENDIREH 2021 (con sus catálogos) y
+ENDUTIH 2025. Quien clone el repositorio los baja del INEGI con:
 
 ```bash
-curl -L -o endireh_2021.zip \
-  https://www.inegi.org.mx/contenidos/programas/endireh/2021/datosabiertos/conjunto_de_datos_endireh_2021_csv.zip
+python scripts/datos_inegi/obtener_datos.py
 ```
+
+Ese script comprueba que cada archivo tenga el mismo SHA-256 con que se hizo el
+análisis antes de convertirlo (ver `scripts/datos_inegi/LEEME.md`).
 
 Generación:
 
 ```bash
 python src/data/dataloader/enadis.csv.py  > /tmp/enadis.csv
 python src/data/dataloader/enigh.csv.py   > /tmp/enigh.csv
-python src/data/dataloader/censo.csv.py   > /tmp/censo.csv   # ~3.3 GB, usa DuckDB
+python src/data/dataloader/censo.csv.py   > /tmp/censo.csv   # regenera el CSV de 3.3 GB en la caché temporal, usa DuckDB
 python src/data/dataloader/endireh.csv.py > /tmp/endireh.csv
 ```
 

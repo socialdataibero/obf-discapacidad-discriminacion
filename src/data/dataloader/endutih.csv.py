@@ -80,12 +80,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import error_muestral as _em  # noqa: E402
 from utils_enadis import TIPOS_DISC, escribir  # noqa: E402
 
-# Los microdatos crudos no se versionan: pesan 280 MB y son públicos.
-BASE_ENDUTIH = os.environ.get(
-    "ENDUTIH_DIR",
-    os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                 "..", "raw", "endutih"),
-)
+# Los microdatos crudos no se versionan: pesan 280 MB y son públicos. Se leen
+# de Datos-INEGI (kit en scripts/datos_inegi), igual que el DBF original.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                "..", "..", "..", "scripts", "datos_inegi"))
+import datos_inegi as di  # noqa: E402
 
 ANIO = 2025
 LLAVES_UNION = ["UPM", "VIV_SEL", "HOGAR", "NUM_REN"]
@@ -203,20 +202,8 @@ def _texto(serie):
 
 def cargar():
     """Une las dos tablas de usuario y arma las llaves del tablero."""
-    from dbfread import DBF
-
-    carpeta = os.path.join(BASE_ENDUTIH, str(ANIO), "conjuntos_de_datos")
-    if not os.path.isdir(carpeta):
-        raise SystemExit(
-            "No se encontraron los microdatos de ENDUTIH %d en %s. "
-            "Descárgalos del INEGI (endutih%d_bd_dbf.zip) y descomprime ahí."
-            % (ANIO, carpeta, ANIO)
-        )
-
-    usu = pd.DataFrame(iter(DBF(os.path.join(carpeta, "ti25usu.dbf"),
-                                encoding="latin-1")))
-    usu2 = pd.DataFrame(iter(DBF(os.path.join(carpeta, "ti25usu2.dbf"),
-                                 encoding="latin-1")))
+    usu = pd.DataFrame(iter(di.leer_dbf(f"endutih/{ANIO}/endutih_{ANIO}_usuario.parquet")))
+    usu2 = pd.DataFrame(iter(di.leer_dbf(f"endutih/{ANIO}/endutih_{ANIO}_usuario2.parquet")))
 
     for c in LLAVES_UNION:
         usu[c] = _texto(usu[c])
